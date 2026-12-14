@@ -173,8 +173,10 @@ function createSessionCookie(req, user) {
   pruneSessions();
   const sid = crypto.createHmac("sha256", SESSION_SECRET).update(crypto.randomBytes(16)).digest("hex");
   SESSIONS.set(sid, { userId: user.id, role: user.role, exp: Date.now() + 8 * 3600 * 1000 });
-  const secureAttr = req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
-  return `sk_session=${sid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800${secureAttr}`;
+  const isHttps = req.headers["x-forwarded-proto"] === "https" || Boolean(process.env.SPACE_ID);
+  const sameSite = process.env.SPACE_ID ? "None" : "Lax";
+  const secureAttr = isHttps ? "; Secure" : "";
+  return `sk_session=${sid}; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=28800${secureAttr}`;
 }
 
 function invalidateUserSessions(userId) {
@@ -324,7 +326,9 @@ const MIME = {
 
 const SEC_HEADERS = {
   "X-Content-Type-Options": "nosniff",
-  "X-Frame-Options": "SAMEORIGIN",
+  ...(process.env.SPACE_ID
+    ? { "Content-Security-Policy": "frame-ancestors 'self' https://huggingface.co https://*.hf.space" }
+    : { "X-Frame-Options": "SAMEORIGIN" }),
   "Referrer-Policy": "strict-origin-when-cross-origin",
 };
 

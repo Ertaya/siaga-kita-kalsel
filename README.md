@@ -1,3 +1,13 @@
+---
+title: SIAGA KITA Kalimantan Selatan
+emoji: 🚨
+colorFrom: red
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # SIAGA KITA — Google Stitch Pack & Web Realization
 
 Proyek ini mengonversi folder sumber `C:\Users\asus\Downloads\web Siaga kita` (`RDP lengkap` PHP 8 + MySQL + 2 mockup WhatsApp) menjadi paket lengkap yang **siap diterima Google Stitch** sekaligus **realisasi web fungsional** (prototipe HTML interaktif + kode PHP siap deploy).
