@@ -13,10 +13,11 @@ import { fileURLToPath } from "node:url";
 import { KABUPATEN_KALSEL, DEFAULT_SUNGAI, DEFAULT_USERS_SEED, createSeedDatabase } from "./data/seed.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const PUBLIC_DIR = path.resolve(__dirname, "public");
-const DATA_DIR = path.resolve(__dirname, "data");
-const UPLOADS_DIR = path.resolve(__dirname, "uploads");
-const CACHE_DIR = path.resolve(__dirname, "cache");
+const DATA_DIR = IS_VERCEL ? "/tmp/siaga-data" : path.resolve(__dirname, "data");
+const UPLOADS_DIR = IS_VERCEL ? "/tmp/siaga-uploads" : path.resolve(__dirname, "uploads");
+const CACHE_DIR = IS_VERCEL ? "/tmp/siaga-cache" : path.resolve(__dirname, "cache");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const DB_BAK = path.join(DATA_DIR, "db.json.bak");
 const PORT = Number(process.env.PORT || 3000);
@@ -127,11 +128,38 @@ function saveDb(db) {
 let DB = loadDb();
 saveDb(DB);
 
-// Security: Multi-Level RBAC Sessions + Audit Ring Buffer + Rate Limiter
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(24).toString("hex");
+// Security: Multi-Level RBAC Sessions (Stateless HMAC for Serverless + Session Cap) + Audit Ring Buffer
+const SESSION_SECRET =
+  process.env.SESSION_SECRET ||
+  (IS_VERCEL
+    ? crypto.createHash("sha256").update(`sk:${process.env.VERCEL_PROJECT_ID || process.env.VERCEL_URL || "siaga-kita-kalsel"}`).digest("hex")
+    : crypto.randomBytes(24).toString("hex"));
 const SESSIONS = new Map();
 const RATE_BUCKETS = new Map();
 const VALID_ROLES = new Set(["pengguna", "pegawai", "admin"]);
+
+function signStatelessToken(payloadObj) {
+  const b64 = Buffer.from(JSON.stringify(payloadObj)).toString("base64url");
+  const sig = crypto.createHmac("sha256", SESSION_SECRET).update(b64).digest("base64url");
+  return `${b64}.${sig}`;
+}
+
+function verifyStatelessToken(token) {
+  if (!token || !token.includes(".")) return null;
+  const [b64, sig] = token.split(".");
+  if (!b64 || !sig) return null;
+  const expected = crypto.createHmac("sha256", SESSION_SECRET).update(b64).digest("base64url");
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(b64, "base64url").toString("utf-8"));
+    if (!data || Date.now() > Number(data.exp || 0)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
 
 function roleHome(role) {
   if (role === "admin") return "/admin";
@@ -171,9 +199,10 @@ function addAudit(actor, aksi, target, detail = "") {
 
 function createSessionCookie(req, user) {
   pruneSessions();
-  const sid = crypto.createHmac("sha256", SESSION_SECRET).update(crypto.randomBytes(16)).digest("hex");
-  SESSIONS.set(sid, { userId: user.id, role: user.role, exp: Date.now() + 8 * 3600 * 1000 });
-  const isHttps = req.headers["x-forwarded-proto"] === "https" || Boolean(process.env.SPACE_ID);
+  const exp = Date.now() + 8 * 3600 * 1000;
+  const sid = signStatelessToken({ uid: user.id, role: user.role, exp });
+  SESSIONS.set(sid, { userId: user.id, role: user.role, exp });
+  const isHttps = req.headers["x-forwarded-proto"] === "https" || Boolean(process.env.SPACE_ID) || IS_VERCEL;
   const sameSite = process.env.SPACE_ID ? "None" : "Lax";
   const secureAttr = isHttps ? "; Secure" : "";
   return `sk_session=${sid}; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=28800${secureAttr}`;
@@ -186,7 +215,7 @@ function invalidateUserSessions(userId) {
 }
 
 function getClientIp(req) {
-  if (process.env.TRUST_PROXY === "1" && req.headers["x-forwarded-for"]) {
+  if ((process.env.TRUST_PROXY === "1" || IS_VERCEL) && req.headers["x-forwarded-for"]) {
     return String(req.headers["x-forwarded-for"]).split(",")[0].trim();
   }
   return String(req.socket?.remoteAddress || "127.0.0.1");
@@ -243,13 +272,23 @@ function pruneSessions() {
 function getSessionUser(req) {
   const cookies = parseCookies(req);
   const sid = cookies.sk_session || cookies.sk_admin;
-  if (!sid || !SESSIONS.has(sid)) return null;
-  const s = SESSIONS.get(sid);
-  if (Date.now() > s.exp) {
-    SESSIONS.delete(sid);
+  if (!sid) return null;
+  let userId = null;
+  if (SESSIONS.has(sid)) {
+    const s = SESSIONS.get(sid);
+    if (Date.now() > s.exp) {
+      SESSIONS.delete(sid);
+      return null;
+    }
+    userId = s.userId;
+  } else if (IS_VERCEL) {
+    const decoded = verifyStatelessToken(sid);
+    if (!decoded) return null;
+    userId = decoded.uid;
+  } else {
     return null;
   }
-  const user = DB.users.find((u) => u.id === s.userId && u.aktif);
+  const user = DB.users.find((u) => u.id === userId && u.aktif);
   if (!user) {
     SESSIONS.delete(sid);
     return null;
@@ -343,6 +382,17 @@ function sendJson(res, status, data, extraHeaders = {}) {
 }
 
 function readJsonBody(req, limitBytes = 64 * 1024) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === "object" && !Buffer.isBuffer(req.body)) return Promise.resolve(req.body);
+    try {
+      const str = Buffer.isBuffer(req.body) ? req.body.toString("utf-8") : String(req.body);
+      return Promise.resolve(str ? JSON.parse(str) : {});
+    } catch {
+      const err = new Error("Format JSON tidak valid.");
+      err.status = 400;
+      return Promise.reject(err);
+    }
+  }
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
@@ -802,7 +852,7 @@ function handleUpdateSungai(sungaiId, b, actor) {
   return { status: 200, body: { ok: true, item: s } };
 }
 
-const server = http.createServer(async (req, res) => {
+export async function handleRequest(req, res) {
   try {
     const urlObj = new URL(req.url || "/", "http://localhost");
     const pathname = urlObj.pathname.replace(/\/+$/, "") || "/";
@@ -1668,8 +1718,11 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, code, { error: code < 500 ? err.message : "Terjadi kesalahan pada server. Silakan coba lagi." });
     }
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`SIAGA KITA Web App v2.2 (Multi-Level RBAC + Smooth) aktif di http://${HOST}:${PORT}`);
-});
+if (!IS_VERCEL) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, HOST, () => {
+    console.log(`SIAGA KITA Web App v2.2 (Multi-Level RBAC + Smooth) aktif di http://${HOST}:${PORT}`);
+  });
+}
