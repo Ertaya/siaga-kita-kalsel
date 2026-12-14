@@ -1,0 +1,20 @@
+{
+  "name": "siaga-kita-stitch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "description": "Google Stitch design pack, integration script, and interactive prototype for SIAGA KITA (Kalimantan Selatan)",
+  "scripts": {
+    "start": "node web/server.mjs",
+    "lint:design": "npx -y @google/design.md lint DESIGN.md",
+    "push:stitch": "node scripts/push-to-stitch.mjs",
+    "export:stitch": "node scripts/export-stitch-screens.mjs",
+    "preview": "node scripts/preview-server.mjs"
+  },
+  "devDependencies": {
+    "@google/stitch-sdk": "latest"
+  }
+}

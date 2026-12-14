@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak Darurat &amp; Tombol Panik — SIAGA KITA</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Kontak Darurat</span></div>
+        <h1>Kontak Darurat &amp; Penyelamat</h1>
+        <p>Hubungi layanan darurat Kalimantan Selatan, BPBD, Basarnas, dan tim penyelamat 24 jam dengan satu ketukan.</p>
+      </div>
+      <span class="sk-badge sk-badge-green" style="padding:7px 14px;font-size:0.82rem;">● Posko Induk Aktif 24/7</span>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <div id="kontakErr" aria-live="polite"></div>
+    <section class="sk-emergency-grid" id="priorityGrid"></section>
+
+    <section class="sk-card">
+      <div class="sk-section-head">
+        <div>
+          <h2 style="font-size:1.2rem;">Nomor Layanan Darurat Nasional &amp; BPBD Kabupaten/Kota</h2>
+          <small style="color:var(--sk-text-subtle)">Seluruh panggilan 112, 110, 113, 115, 117, dan 118 bebas pulsa 24 jam</small>
+        </div>
+      </div>
+      <div class="sk-table-wrap">
+        <table class="sk-table">
+          <thead>
+            <tr><th>Instansi / Layanan</th><th>Kategori</th><th>Nomor Darurat</th><th>Keterangan</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="kontakBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="sk-modal-backdrop" id="panicModal" role="dialog" aria-modal="true" aria-labelledby="panicModalTitle">
+    <div class="sk-modal">
+      <h3 id="panicModalTitle">🚨 Mode Panggilan Darurat Aktif</h3>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--sk-text-muted);">
+        Tetap tenang. Hubungi layanan penyelamatan segera dan salin koordinat GPS Anda untuk dibacakan atau dikirim via WhatsApp ke keluarga/petugas.
+      </p>
+      <div id="panicGps" class="sk-alert sk-alert-warn" aria-live="polite">📍 Mengambil koordinat GPS Anda…</div>
+      <div style="display:grid;gap:9px;">
+        <a class="sk-btn sk-btn-crimson sk-btn-full" href="tel:112">📞 Panggil Darurat Terpadu (112)</a>
+        <a class="sk-btn sk-btn-navy sk-btn-full" href="tel:115">🚤 Panggil Basarnas / SAR (115)</a>
+        <button type="button" class="sk-btn sk-btn-green sk-btn-full" id="btnCopyGps" style="display:none">📋 Salin Koordinat &amp; Tautan Peta GPS</button>
+        <a class="sk-btn sk-btn-outline sk-btn-full" href="/lapor">📷 Kirim Laporan Cepat + Lokasi</a>
+        <button type="button" class="sk-btn sk-btn-ghost sk-btn-full" onclick="document.getElementById('panicModal').classList.remove('open')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sk-footer"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/kontak");
+    SIAGA.bindModal("panicModal");
+
+    const phoneSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>`;
+    let gpsShareMsg = "";
+
+    // Delegated safe copy handler (no inline onclick XSS!)
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        const old = btn.textContent;
+        btn.textContent = "✓ Tersalin";
+        setTimeout(() => (btn.textContent = old), 1600);
+      } catch {
+        alert("Nomor: " + btn.dataset.copy);
+      }
+    });
+
+    SIAGA.apiJson("/api/data").then((d) => {
+      const kontak = d.kontak || [];
+      const prio = kontak.filter((k) => k.prioritas).slice(0, 3);
+      const rest = kontak.filter((k) => !k.prioritas);
+
+      document.getElementById("priorityGrid").innerHTML = prio.map((c) => {
+        const tel = String(c.nomor).replace(/[^0-9+]/g, "");
+        return `<div class="sk-contact-card">
+          <div>
+            <div class="sk-contact-head">
+              <h2>${SIAGA.esc(c.nama)}</h2>
+              <span class="sk-badge sk-badge-navy">${SIAGA.esc(c.badge)}</span>
+            </div>
+            <a class="sk-contact-call" href="tel:${SIAGA.esc(tel)}" style="margin-top:14px;">
+              <span class="sk-phone-circle">${phoneSvg}</span>
+              <span>
+                <span class="sk-phone-number">${SIAGA.esc(c.nomor)}</span>
+                <span class="sk-phone-hint">${SIAGA.esc(c.keterangan)}</span>
+              </span>
+            </a>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="sk-btn sk-btn-sm sk-btn-crimson" href="tel:${SIAGA.esc(tel)}">📞 Hubungi Sekarang</a>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" data-copy="${SIAGA.esc(c.nomor)}">📋 Salin Nomor</button>
+          </div>
+        </div>`;
+      }).join("") + `
+        <div class="sk-panic-card">
+          <span class="sk-badge sk-badge-awas">KEADAAN DARURAT KRITIS</span>
+          <h2>Tombol Panik</h2>
+          <button type="button" class="sk-panic-btn" id="btnPanic">🚨 Tombol Panik</button>
+          <p style="margin:0;font-size:0.8rem;color:var(--sk-primary);font-weight:600;">Panggil Darurat 112 &amp; ambil koordinat GPS Anda secara instan</p>
+        </div>`;
+
+      document.getElementById("kontakBody").innerHTML = rest.map((k) => {
+        const tel = String(k.nomor).replace(/[^0-9+]/g, "");
+        return `<tr>
+          <td><strong>${SIAGA.esc(k.nama)}</strong></td>
+          <td><span class="sk-badge sk-badge-navy">${SIAGA.esc(k.badge || "Layanan")}</span></td>
+          <td class="tabular" style="font-weight:800;font-size:1rem;">${SIAGA.esc(k.nomor)}</td>
+          <td style="color:var(--sk-text-muted)">${SIAGA.esc(k.keterangan)}</td>
+          <td style="white-space:nowrap;">
+            <a class="sk-btn sk-btn-sm sk-btn-crimson" href="tel:${SIAGA.esc(tel)}">📞 Panggil</a>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" data-copy="${SIAGA.esc(k.nomor)}">Salin</button>
+          </td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("btnPanic").onclick = () => {
+        const modal = document.getElementById("panicModal");
+        const gpsEl = document.getElementById("panicGps");
+        const copyBtn = document.getElementById("btnCopyGps");
+        modal.classList.add("open");
+        SIAGA.beepAlert();
+        navigator.geolocation?.getCurrentPosition(
+          (p) => {
+            const lat = p.coords.latitude.toFixed(5), lng = p.coords.longitude.toFixed(5);
+            gpsShareMsg = `DARURAT! Lokasi saya di Kalimantan Selatan: https://maps.google.com/?q=${lat},${lng} (${lat}, ${lng})`;
+            gpsEl.className = "sk-alert sk-alert-ok";
+            gpsEl.innerHTML = `📍 Koordinat GPS Anda: <strong>${lat}, ${lng}</strong>`;
+            copyBtn.style.display = "inline-flex";
+          },
+          () => {
+            gpsEl.className = "sk-alert sk-alert-warn";
+            gpsEl.textContent = "📍 GPS belum diizinkan — Anda tetap bisa langsung menghubungi 112 atau 115 sekarang.";
+          }
+        );
+      };
+    }).catch((err) => {
+      document.getElementById("kontakErr").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ Gagal memuat daftar kontak: ${SIAGA.esc(err.message)}</div>`;
+    });
+
+    document.getElementById("btnCopyGps").onclick = async function () {
+      if (!gpsShareMsg) return;
+      try {
+        await navigator.clipboard.writeText(gpsShareMsg);
+        this.textContent = "✓ Koordinat GPS Tersalin!";
+      } catch {
+        alert(gpsShareMsg);
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Administrator Sistem BPBD — SIAGA KITA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <main id="main-content">
+    <!-- 403 ACCESS DENIED FOR NON-ADMIN -->
+    <section class="sk-container" id="deniedView" style="display:none;"></section>
+
+    <!-- LOGIN VIEW (No prefilled password — supports all 3 roles & auto-routes) -->
+    <section class="sk-container-narrow" id="loginView" style="max-width:460px;padding-top:44px;display:none;">
+      <div id="loginErr" aria-live="polite"></div>
+      <form class="sk-card" id="loginForm">
+        <div style="text-align:center;margin-bottom:20px;">
+          <div id="loginLogo" style="display:inline-block;margin-bottom:6px;"></div>
+          <h1 style="margin:0;font-size:1.48rem;font-weight:800;">Login Administrator BPBD</h1>
+          <p style="margin:6px 0 0;font-size:0.86rem;color:var(--sk-text-muted);">Masuk dengan akun <strong>Level 3 (Admin)</strong> untuk kendali penuh sistem &amp; manajemen pengguna.</p>
+        </div>
+        <div class="sk-field">
+          <label class="sk-label" for="u">Username</label>
+          <input class="sk-input" id="u" autocomplete="username" placeholder="Masukkan username admin" required>
+        </div>
+        <div class="sk-field">
+          <label class="sk-label" for="p">Password</label>
+          <input class="sk-input" id="p" type="password" autocomplete="current-password" placeholder="Masukkan password admin" required>
+        </div>
+        <button type="submit" class="sk-btn sk-btn-navy sk-btn-full">Masuk ke Dashboard</button>
+        <p style="text-align:center;margin:14px 0 0;font-size:0.8rem;color:var(--sk-text-subtle);">
+          Pegawai atau Warga? <a href="/masuk" style="text-decoration:underline;font-weight:700">Buka Portal Masuk Multi-Level →</a>
+        </p>
+      </form>
+    </section>
+
+    <!-- LEVEL 3 ADMIN DASHBOARD -->
+    <section class="sk-container" id="dashView" style="display:none;">
+      <div id="adminAlert" aria-live="polite"></div>
+
+      <div class="sk-section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="sk-role-pill role-admin" style="margin-bottom:8px;">🛡️ Level 3 · Administrator Sistem BPBD</span>
+          <h1 style="margin:0;font-size:1.82rem;font-weight:800;">Dashboard Administrator SIAGA KITA</h1>
+          <p style="margin:4px 0 0;color:var(--sk-text-muted);font-size:0.91rem;">Kendali penuh laporan, titik bencana, posko evakuasi, TMA sungai, jenis simbol, akun multi-level, dan log audit.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="sk-btn sk-btn-outline" href="/pegawai">Lihat Panel Pegawai</a>
+          <a class="sk-btn sk-btn-outline" href="/live">Live Monitor</a>
+          <button type="button" class="sk-btn sk-btn-crimson" id="btnLogout">Keluar</button>
+        </div>
+      </div>
+
+      <section class="sk-admin-kpis" data-reveal>
+        <div class="sk-admin-kpi kpi-red"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Bencana Aktif</div><div class="sk-admin-kpi-val" id="akAktif">0</div></div>
+        <div class="sk-admin-kpi kpi-amber"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Laporan Menunggu</div><div class="sk-admin-kpi-val" id="akMenunggu">0</div></div>
+        <div class="sk-admin-kpi"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Total Akun Terdaftar</div><div class="sk-admin-kpi-val" id="akUsers">0</div></div>
+        <div class="sk-admin-kpi kpi-green"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Posko Evakuasi Siap</div><div class="sk-admin-kpi-val" id="akPosko">0</div></div>
+      </section>
+
+      <div class="sk-chips" id="adminTabs" role="tablist" aria-label="Menu panel administrator">
+        <button type="button" class="sk-chip active" role="tab" aria-selected="true" data-tab="laporan">📢 Laporan</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="bencana">🚨 Data Bencana</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="evakuasi">🏕️ Titik Evakuasi</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="sungai">🌊 TMA Sungai</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="jenis">🎨 Simbol &amp; Jenis</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="users">👥 Pengguna &amp; Log Audit</button>
+      </div>
+
+      <!-- TAB 1: LAPORAN -->
+      <section id="tab-laporan">
+        <div class="sk-search-row">
+          <label for="admSearchLap" class="sr-only">Cari laporan</label>
+          <input class="sk-input" id="admSearchLap" placeholder="🔍 Cari kode, pelapor, kabupaten, atau lokasi…">
+          <div class="sk-chips" id="lapFilter" style="margin:0;">
+            <button type="button" class="sk-chip active" data-s="semua">Semua</button>
+            <button type="button" class="sk-chip" data-s="menunggu">Menunggu</button>
+            <button type="button" class="sk-chip" data-s="diverifikasi">Diverifikasi</button>
+            <button type="button" class="sk-chip" data-s="ditindaklanjuti">Ditindaklanjuti</button>
+            <button type="button" class="sk-chip" data-s="selesai">Selesai</button>
+          </div>
+        </div>
+        <div id="laporanList" style="display:grid;gap:14px;"></div>
+      </section>
+
+      <!-- TAB 2: BENCANA CRUD -->
+      <section id="tab-bencana" style="display:none;">
+        <form class="sk-card" id="bencanaForm" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:1.15rem;" id="bfHeading">+ Tambah Titik Bencana Aktif</h2>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" id="bfCancelEdit" style="display:none;">Batal Edit</button>
+          </div>
+          <input type="hidden" id="bfEditId" value="">
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="bfJenis">Jenis Bencana</label><select class="sk-select" id="bfJenis"></select></div>
+            <div class="sk-field"><label class="sk-label" for="bfJudul">Judul Kejadian</label><input class="sk-input" id="bfJudul" required placeholder="Contoh: Banjir Sungai Barito"></div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="bfKab">Kabupaten/Kota</label><select class="sk-select" id="bfKab"></select></div>
+            <div class="sk-field"><label class="sk-label" for="bfLokasi">Lokasi Detail</label><input class="sk-input" id="bfLokasi" placeholder="Alamat / Kecamatan"></div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="bfRadius">Radius Dampak (km)</label><input class="sk-input" id="bfRadius" type="number" step="0.5" min="0.5" max="100" value="3"></div>
+            <div class="sk-field"><label class="sk-label" for="bfTingkat">Tingkat Siaga</label><select class="sk-select" id="bfTingkat"><option value="waspada">Waspada</option><option value="siaga">Siaga</option><option value="awas">Awas</option></select></div>
+          </div>
+          <div class="sk-field"><label class="sk-label" for="bfDes">Deskripsi</label><textarea class="sk-textarea" id="bfDes" rows="2"></textarea></div>
+          <div class="sk-field">
+            <span class="sk-label">Klik Peta untuk Titik Bencana</span>
+            <div class="sk-pick-map-wrap"><div class="sk-pinpoint-tag" id="admPinLbl">Klik Peta (-3.3186, 114.5944)</div><div id="admMap" class="sk-map-sm"></div></div>
+            <input type="hidden" id="bfLat" value="-3.3186"><input type="hidden" id="bfLng" value="114.5944">
+          </div>
+          <button type="submit" class="sk-btn sk-btn-navy" id="bfSubmitBtn">Simpan Titik Bencana</button>
+        </form>
+
+        <div class="sk-card">
+          <div class="sk-table-wrap">
+            <table class="sk-table">
+              <thead><tr><th>Jenis</th><th>Judul &amp; Wilayah</th><th>Tingkat</th><th>Aktif</th><th>Aksi</th></tr></thead>
+              <tbody id="bencanaBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EVAKUASI CRUD -->
+      <section id="tab-evakuasi" style="display:none;">
+        <form class="sk-card" id="addEvakForm" style="margin-bottom:18px;">
+          <h2 style="margin:0 0 12px;font-size:1.12rem;">+ Tambah Posko Evakuasi Resmi</h2>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="aeNama">Nama Posko</label><input class="sk-input" id="aeNama" required placeholder="Contoh: Posko BPBD Pelaihari"></div>
+            <div class="sk-field"><label class="sk-label" for="aeKab">Kabupaten/Kota</label><select class="sk-select" id="aeKab"></select></div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="aeAlamat">Alamat</label><input class="sk-input" id="aeAlamat" required placeholder="Alamat lengkap"></div>
+            <div class="sk-field"><label class="sk-label" for="aeKap">Kapasitas &amp; Kontak</label>
+              <div style="display:flex;gap:8px;">
+                <input class="sk-input" id="aeKap" type="number" min="10" value="200" style="width:120px" aria-label="Kapasitas">
+                <input class="sk-input" id="aeKontak" value="0511-4777112" aria-label="Kontak">
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="sk-btn sk-btn-green">+ Tambah Posko</button>
+        </form>
+
+        <div class="sk-card">
+          <h2 style="margin:0 0 14px;font-size:1.15rem;">Moderasi &amp; Kapasitas Titik Evakuasi</h2>
+          <div class="sk-table-wrap">
+            <table class="sk-table">
+              <thead><tr><th>Posko &amp; Wilayah</th><th>Status</th><th>Terisi</th><th>Kapasitas</th><th>Aksi</th></tr></thead>
+              <tbody id="evakAdmBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TMA SUNGAI -->
+      <section id="tab-sungai" style="display:none;">
+        <div class="sk-news-grid" id="admSungaiGrid"></div>
+      </section>
+
+      <!-- TAB 5: JENIS BENCANA -->
+      <section id="tab-jenis" style="display:none;">
+        <div class="sk-card">
+          <h2 style="margin:0 0 14px;font-size:1.15rem;">Daftar Jenis &amp; Simbol Bencana (Khusus Admin)</h2>
+          <div class="sk-table-wrap" style="margin-bottom:18px;">
+            <table class="sk-table">
+              <thead><tr><th>Simbol</th><th>Nama</th><th>Warna</th><th>Aksi</th></tr></thead>
+              <tbody id="jenisBody"></tbody>
+            </table>
+          </div>
+          <form id="jenisForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+            <div><label class="sk-label" for="jfIkon">Simbol Emoji</label><input class="sk-input" id="jfIkon" placeholder="⚡" style="width:90px" required></div>
+            <div style="flex:1;min-width:200px;"><label class="sk-label" for="jfNama">Nama Jenis Baru</label><input class="sk-input" id="jfNama" placeholder="Contoh: Cuaca Ekstrem" required></div>
+            <div><label class="sk-label" for="jfWarna">Warna</label><input type="color" id="jfWarna" value="#C81E25" style="width:52px;height:42px;border:1px solid var(--sk-border);border-radius:8px;"></div>
+            <button type="submit" class="sk-btn sk-btn-crimson">+ Tambah Jenis</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 6: MULTI-LEVEL USER MANAGEMENT & AUDIT LOG (ADMIN EXCLUSIVE) -->
+      <section id="tab-users" style="display:none;">
+        <form class="sk-card" id="addUserForm" style="margin-bottom:18px;">
+          <h2 style="margin:0 0 12px;font-size:1.14rem;">+ Tambah Akun Pegawai / Admin / Pengguna</h2>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="nuNama">Nama Lengkap</label><input class="sk-input" id="nuNama" required placeholder="Nama petugas / pengguna"></div>
+            <div class="sk-field"><label class="sk-label" for="nuUser">Username</label><input class="sk-input" id="nuUser" required placeholder="huruf kecil, angka, _"></div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="nuPass">Password Awal (min. 6)</label><input class="sk-input" id="nuPass" type="password" minlength="6" required placeholder="Minimal 6 karakter"></div>
+            <div class="sk-field"><label class="sk-label" for="nuRole">Level Hak Akses</label>
+              <select class="sk-select" id="nuRole">
+                <option value="pegawai">Level 2 — Pegawai BPBD</option>
+                <option value="pengguna">Level 1 — Pengguna (Masyarakat)</option>
+                <option value="admin">Level 3 — Administrator</option>
+              </select>
+            </div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="nuUnit">Unit / Instansi</label><input class="sk-input" id="nuUnit" placeholder="Contoh: TRC BPBD Banjar"></div>
+            <div class="sk-field"><label class="sk-label" for="nuKab">Wilayah Tugas / Domisili</label><select class="sk-select" id="nuKab"></select></div>
+          </div>
+          <button type="submit" class="sk-btn sk-btn-navy">+ Buat Akun Baru</button>
+        </form>
+
+        <div class="sk-card" style="margin-bottom:18px;">
+          <h2 style="margin:0 0 12px;font-size:1.14rem;">Daftar Akun Multi-Level</h2>
+          <div class="sk-table-wrap">
+            <table class="sk-table">
+              <thead><tr><th>Akun &amp; Unit</th><th>Level Role</th><th>Status</th><th>Laporan</th><th>Aksi Admin</th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sk-card">
+          <h2 style="margin:0 0 12px;font-size:1.14rem;">📋 Log Audit Aktivitas Sistem (60 Terbaru)</h2>
+          <div class="sk-table-wrap">
+            <table class="sk-table" style="font-size:0.83rem;">
+              <thead><tr><th>Waktu (WITA)</th><th>Aktor</th><th>Level</th><th>Aksi</th><th>Detail</th></tr></thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/admin", true);
+    document.getElementById("loginLogo").innerHTML = SIAGA.LOGO_SVG;
+
+    let ov = null, statusFilter = "semua", lapQuery = "", admMap = null, admMarker = null;
+    const WARNA = { normal: "#0C7A43", waspada: "#CA8A04", siaga: "#D97706", awas: "#C81E25" };
+
+    function showAdminMsg(msg, isErr = false) {
+      SIAGA.toast(msg, isErr ? "err" : "ok");
+      document.getElementById("adminAlert").innerHTML = `<div class="sk-alert ${isErr ? "sk-alert-err" : "sk-alert-ok"}">${isErr ? "⚠️" : "✅"} ${SIAGA.esc(msg)}</div>`;
+      setTimeout(() => { document.getElementById("adminAlert").innerHTML = ""; }, 4000);
+    }
+
+    function setAdminPin(lat, lng) {
+      document.getElementById("bfLat").value = (+lat).toFixed(6);
+      document.getElementById("bfLng").value = (+lng).toFixed(6);
+      document.getElementById("admPinLbl").textContent = `Titik: ${(+lat).toFixed(4)}, ${(+lng).toFixed(4)}`;
+      if (admMarker) admMarker.setLatLng([lat, lng]);
+    }
+
+    function initAdminMap() {
+      if (admMap) { setTimeout(() => admMap.invalidateSize(), 60); return; }
+      admMap = L.map("admMap", { preferCanvas: true }).setView([-3.3186, 114.5944], 9);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(admMap);
+      admMarker = L.marker([-3.3186, 114.5944]).addTo(admMap);
+      admMap.on("click", (e) => setAdminPin(e.latlng.lat, e.latlng.lng));
+      setTimeout(() => admMap.invalidateSize(), 80);
+    }
+
+    function resetBencanaForm() {
+      document.getElementById("bencanaForm").reset();
+      document.getElementById("bfEditId").value = "";
+      document.getElementById("bfHeading").textContent = "+ Tambah Titik Bencana Aktif";
+      document.getElementById("bfSubmitBtn").textContent = "Simpan Titik Bencana";
+      document.getElementById("bfCancelEdit").style.display = "none";
+      setAdminPin(-3.3186, 114.5944);
+    }
+    document.getElementById("bfCancelEdit").onclick = resetBencanaForm;
+
+    document.querySelectorAll("#adminTabs .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#adminTabs .sk-chip").forEach((x) => {
+          x.classList.remove("active");
+          x.setAttribute("aria-selected", "false");
+        });
+        b.classList.add("active");
+        b.setAttribute("aria-selected", "true");
+        ["laporan", "bencana", "evakuasi", "sungai", "jenis", "users"].forEach((t) => {
+          document.getElementById(`tab-${t}`).style.display = b.dataset.tab === t ? "block" : "none";
+        });
+        if (b.dataset.tab === "bencana") initAdminMap();
+      };
+    });
+
+    document.querySelectorAll("#lapFilter .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#lapFilter .sk-chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        statusFilter = b.dataset.s;
+        renderLaporan();
+      };
+    });
+
+    document.getElementById("admSearchLap").addEventListener("input", SIAGA.debounce((e) => {
+      lapQuery = e.target.value.trim().toLowerCase();
+      renderLaporan();
+    }, 140));
+
+    function renderLaporan() {
+      if (!ov) return;
+      const list = ov.laporan.filter((l) => {
+        if (statusFilter !== "semua" && l.status !== statusFilter) return false;
+        if (!lapQuery) return true;
+        return `${l.kode} ${l.nama} ${l.kabupaten} ${l.lokasi} ${l.nama_jenis}`.toLowerCase().includes(lapQuery);
+      });
+      document.getElementById("laporanList").innerHTML = list.map((r) => `
+        <article class="sk-card">
+          <div class="sk-section-head" style="margin-bottom:8px;">
+            <div>
+              <strong>${SIAGA.esc(r.kode)} · ${SIAGA.esc(r.ikon)} ${SIAGA.esc(r.nama_jenis)}</strong>
+              <span style="font-size:0.82rem;color:var(--sk-text-subtle)"> · ${SIAGA.esc(r.created_at)}</span>
+            </div>
+            <span class="sk-badge sk-badge-${SIAGA.esc(r.status)}">${SIAGA.esc(r.status)}</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:0.88rem;">
+            <strong>Pelapor:</strong> ${SIAGA.esc(r.nama)} (${SIAGA.esc(r.telp)}) ·
+            <strong>Wilayah:</strong> ${SIAGA.esc(r.kabupaten)} — ${SIAGA.esc(r.lokasi)} ·
+            <a class="sk-link-more" href="https://www.google.com/maps?q=${r.lat},${r.lng}" target="_blank" rel="noopener noreferrer">Peta ↗</a>
+          </p>
+          <p style="margin:0 0 10px;color:var(--sk-text-muted);font-size:0.89rem;">${SIAGA.esc(r.deskripsi)}</p>
+          ${r.bukti ? `<div style="margin-bottom:12px;">${r.bukti.endsWith(".mp4") ? `<video src="${SIAGA.esc(r.bukti)}" controls style="max-height:220px;border-radius:10px"></video>` : `<img src="${SIAGA.esc(r.bukti)}" alt="Bukti laporan" style="max-height:220px;border-radius:10px;border:1px solid var(--sk-border)">`}</div>` : ""}
+          <div class="sk-field-row" style="margin-bottom:10px;">
+            <div>
+              <label class="sk-label" for="st-${r.id}">Status</label>
+              <select class="sk-select" id="st-${r.id}">
+                ${["menunggu", "diverifikasi", "ditindaklanjuti", "selesai"].map((s) => `<option value="${s}" ${s === r.status ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="sk-label" for="ct-${r.id}">Catatan Penanganan</label>
+              <input class="sk-input" id="ct-${r.id}" value="${SIAGA.esc(r.catatan)}" placeholder="Tulis tindak lanjut tim BPBD…">
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="saveLaporan(${r.id})">Simpan Status</button>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-crimson" onclick="delLaporan(${r.id})">Hapus Permanen</button>
+          </div>
+        </article>`).join("") || '<div class="sk-card">Tidak ada laporan pada filter ini.</div>';
+    }
+
+    function renderSungaiAdmin() {
+      document.getElementById("admSungaiGrid").innerHTML = (ov.sungai || []).map((s) => {
+        const col = WARNA[s.status] || "#0C7A43";
+        return `<article class="sk-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <div><strong>${SIAGA.esc(s.nama)}</strong><small style="display:block;color:var(--sk-text-subtle)">${SIAGA.esc(s.pos)}</small></div>
+            <span class="sk-badge sk-badge-${SIAGA.esc(s.status)}">${SIAGA.esc(s.status)}</span>
+          </div>
+          <div id="asg-spark-${s.id}" style="margin:6px 0 10px;">${SIAGA.riverSparklineSvg(s.riwayat, s.siagaCm, s.awasCm, col)}</div>
+          <div class="sk-field">
+            <div style="display:flex;justify-content:space-between;"><label class="sk-label" for="asg-r-${s.id}" style="margin:0;">Tinggi (cm)</label><strong class="tabular" id="asg-l-${s.id}" style="color:${col}">${s.tinggiCm} cm</strong></div>
+            <input class="sk-range" id="asg-r-${s.id}" type="range" min="40" max="350" value="${s.tinggiCm}" oninput="previewAdmSungai(${s.id}, this.value)">
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="asg-st-${s.id}">Status</label><select class="sk-select" id="asg-st-${s.id}">${["normal", "waspada", "siaga", "awas"].map((x) => `<option value="${x}" ${x === s.status ? "selected" : ""}>${x.toUpperCase()}</option>`).join("")}</select></div>
+            <div class="sk-field"><label class="sk-label" for="asg-tr-${s.id}">Tren</label><input class="sk-input" id="asg-tr-${s.id}" value="${SIAGA.esc(s.tren)}" maxlength="30"></div>
+          </div>
+          <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="saveAdmSungai(${s.id})">Simpan TMA</button>
+        </article>`;
+      }).join("");
+    }
+
+    window.previewAdmSungai = (id, val) => {
+      const s = ov?.sungai?.find((x) => x.id === id);
+      if (!s) return;
+      const cm = Number(val);
+      const st = cm >= s.awasCm ? "awas" : cm >= s.siagaCm ? "siaga" : cm >= s.normalCm + 30 ? "waspada" : "normal";
+      const col = WARNA[st] || "#0C7A43";
+      document.getElementById(`asg-l-${id}`).textContent = `${cm} cm`;
+      document.getElementById(`asg-l-${id}`).style.color = col;
+      document.getElementById(`asg-st-${id}`).value = st;
+      document.getElementById(`asg-spark-${id}`).innerHTML = SIAGA.riverSparklineSvg([...(s.riwayat || []).slice(-6), cm], s.siagaCm, s.awasCm, col);
+    };
+
+    window.saveAdmSungai = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/admin/sungai/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tinggiCm: Number(document.getElementById(`asg-r-${id}`).value),
+            status: document.getElementById(`asg-st-${id}`).value,
+            tren: document.getElementById(`asg-tr-${id}`).value.trim(),
+          }),
+        });
+        showAdminMsg("Pembacaan TMA sungai disimpan.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.saveLaporan = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/admin/laporan/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: document.getElementById(`st-${id}`).value, catatan: document.getElementById(`ct-${id}`).value }),
+        });
+        showAdminMsg("Status laporan diperbarui.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.delLaporan = async (id) => {
+      if (!confirm("Hapus laporan ini secara permanen?")) return;
+      try {
+        await SIAGA.apiJson(`/api/admin/laporan/${id}`, { method: "DELETE" });
+        showAdminMsg("Laporan dihapus permanen.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.editBencana = (id) => {
+      const b = ov?.bencana?.find((x) => x.id === id);
+      if (!b) return;
+      initAdminMap();
+      document.getElementById("bfEditId").value = String(b.id);
+      document.getElementById("bfJenis").value = String(b.jenis_id);
+      document.getElementById("bfJudul").value = b.judul;
+      document.getElementById("bfKab").value = b.kabupaten;
+      document.getElementById("bfLokasi").value = b.lokasi;
+      document.getElementById("bfRadius").value = b.radius_km;
+      document.getElementById("bfTingkat").value = b.tingkat;
+      document.getElementById("bfDes").value = b.deskripsi;
+      setAdminPin(b.lat, b.lng);
+      admMap?.setView([b.lat, b.lng], 11);
+      document.getElementById("bfHeading").textContent = `Edit Titik Bencana #${b.id}`;
+      document.getElementById("bfSubmitBtn").textContent = "Simpan Perubahan";
+      document.getElementById("bfCancelEdit").style.display = "inline-flex";
+      document.getElementById("bencanaForm").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.toggleBencana = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/admin/bencana/${id}`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ toggleAktif: true }),
+        });
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.delBencana = async (id) => {
+      if (!confirm("Hapus titik bencana ini?")) return;
+      try {
+        await SIAGA.apiJson(`/api/admin/bencana/${id}`, { method: "DELETE" });
+        showAdminMsg("Titik bencana dihapus.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.saveEvak = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/admin/evakuasi/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: document.getElementById(`ev-st-${id}`).value,
+            terisi: Number(document.getElementById(`ev-ter-${id}`).value),
+            kapasitas: Number(document.getElementById(`ev-kap-${id}`).value),
+          }),
+        });
+        showAdminMsg("Data posko evakuasi disimpan.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.delEvak = async (id) => {
+      if (!confirm("Hapus posko evakuasi ini?")) return;
+      try {
+        await SIAGA.apiJson(`/api/admin/evakuasi/${id}`, { method: "DELETE" });
+        showAdminMsg("Posko dihapus.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.delJenis = async (id) => {
+      if (!confirm("Hapus jenis bencana ini?")) return;
+      try {
+        await SIAGA.apiJson(`/api/admin/jenis/${id}`, { method: "DELETE" });
+        showAdminMsg("Jenis bencana dihapus.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.saveUserRole = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/admin/users/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            role: document.getElementById(`ur-role-${id}`).value,
+            aktif: document.getElementById(`ur-act-${id}`).value === "1" ? 1 : 0,
+          }),
+        });
+        showAdminMsg("Hak akses akun diperbarui.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    window.delUser = async (id, uname) => {
+      if (!confirm(`Hapus akun @${uname} secara permanen?`)) return;
+      try {
+        await SIAGA.apiJson(`/api/admin/users/${id}`, { method: "DELETE" });
+        showAdminMsg(`Akun @${uname} berhasil dihapus.`);
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    async function loadOverview() {
+      const loginV = document.getElementById("loginView");
+      const dashV = document.getElementById("dashView");
+      const deniedV = document.getElementById("deniedView");
+      try {
+        const me = await SIAGA.getAuth(true);
+        if (!me.authenticated) {
+          deniedV.style.display = "none";
+          dashV.style.display = "none";
+          loginV.style.display = "block";
+          return;
+        }
+        if (me.user.role !== "admin") {
+          loginV.style.display = "none";
+          dashV.style.display = "none";
+          deniedV.style.display = "block";
+          const home = me.user.role === "pegawai" ? "/pegawai" : "/akun";
+          const label = me.user.role === "pegawai" ? "Kembali ke Portal Pegawai" : "Kembali ke Portal Pengguna";
+          deniedV.innerHTML = `
+            <div class="sk-denied-card">
+              <div style="font-size:2.4rem;margin-bottom:8px;">⛔</div>
+              <h1 style="margin:0 0 8px;font-size:1.45rem;">403 — Akses Khusus Administrator</h1>
+              <p style="margin:0 0 18px;color:var(--sk-text-muted);">
+                Anda sedang masuk sebagai <strong>${SIAGA.esc(me.user.nama)}</strong> dengan level <strong>${SIAGA.esc(me.user.role.toUpperCase())}</strong>. Panel ini hanya dapat diakses oleh <strong>Level 3 (Admin)</strong>.
+              </p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <a class="sk-btn sk-btn-navy" href="${home}">${label}</a>
+                <button type="button" class="sk-btn sk-btn-outline" onclick="SIAGA.logout()">Ganti Akun</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        ov = await SIAGA.apiJson("/api/admin/overview");
+        loginV.style.display = "none";
+        deniedV.style.display = "none";
+        dashV.style.display = "block";
+
+        SIAGA.animateNumber(document.getElementById("akAktif"), ov.kpi.bencanaAktif);
+        SIAGA.animateNumber(document.getElementById("akMenunggu"), ov.kpi.menunggu);
+        SIAGA.animateNumber(document.getElementById("akUsers"), (ov.users || []).length);
+        SIAGA.animateNumber(document.getElementById("akPosko"), ov.kpi.poskoSiap);
+
+        const kabOpts = ov.kabupaten.map((k) => `<option value="${SIAGA.esc(k.nama)}">${SIAGA.esc(k.nama)}</option>`).join("");
+        document.getElementById("bfJenis").innerHTML = ov.jenis.map((j) => `<option value="${j.id}">${SIAGA.esc(j.ikon)} ${SIAGA.esc(j.nama)}</option>`).join("");
+        document.getElementById("bfKab").innerHTML = kabOpts;
+        document.getElementById("aeKab").innerHTML = kabOpts;
+        document.getElementById("nuKab").innerHTML = kabOpts;
+
+        document.getElementById("bencanaBody").innerHTML = ov.bencana.map((b) => `
+          <tr>
+            <td style="font-size:1.3rem">${SIAGA.esc(b.ikon)}</td>
+            <td><strong>${SIAGA.esc(b.judul)}</strong><br><small style="color:var(--sk-text-subtle)">${SIAGA.esc(b.kabupaten)} · ${SIAGA.esc(b.lokasi)}</small></td>
+            <td><span class="sk-badge sk-badge-${SIAGA.esc(b.tingkat)}">${SIAGA.esc(b.tingkat)}</span></td>
+            <td><span class="sk-badge ${b.aktif ? "sk-badge-green" : "sk-badge-menunggu"}">${b.aktif ? "Aktif" : "Nonaktif"}</span></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="editBencana(${b.id})">Ubah</button>
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" onclick="toggleBencana(${b.id})">Aktif/Nonaktif</button>
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-crimson" onclick="delBencana(${b.id})">Hapus</button>
+            </td>
+          </tr>`).join("");
+
+        document.getElementById("evakAdmBody").innerHTML = (ov.evakuasi || []).map((e) => `
+          <tr>
+            <td><strong>${SIAGA.esc(e.nama)}</strong><br><small style="color:var(--sk-text-subtle)">${SIAGA.esc(e.kategori)} · ${SIAGA.esc(e.kabupaten)}</small></td>
+            <td>
+              <select class="sk-select" id="ev-st-${e.id}" aria-label="Status posko" style="min-width:120px">
+                ${["buka", "penuh", "menunggu", "tutup"].map((s) => `<option value="${s}" ${s === e.status ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}
+              </select>
+            </td>
+            <td><input class="sk-input" id="ev-ter-${e.id}" aria-label="Terisi" type="number" min="0" value="${e.terisi}" style="width:90px"></td>
+            <td><input class="sk-input" id="ev-kap-${e.id}" aria-label="Kapasitas" type="number" min="10" value="${e.kapasitas}" style="width:90px"></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="saveEvak(${e.id})">Simpan</button>
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-crimson" onclick="delEvak(${e.id})">Hapus</button>
+            </td>
+          </tr>`).join("");
+
+        document.getElementById("jenisBody").innerHTML = ov.jenis.map((j) => `
+          <tr>
+            <td style="font-size:1.4rem">${SIAGA.esc(j.ikon)}</td>
+            <td><strong>${SIAGA.esc(j.nama)}</strong></td>
+            <td><span class="sk-badge" style="background:${SIAGA.esc(j.warna)};color:#fff">${SIAGA.esc(j.warna)}</span></td>
+            <td><button type="button" class="sk-btn sk-btn-sm sk-btn-crimson" onclick="delJenis(${j.id})">Hapus</button></td>
+          </tr>`).join("");
+
+        document.getElementById("usersBody").innerHTML = (ov.users || []).map((u) => {
+          const isMe = u.id === ov.user.id;
+          return `<tr>
+            <td><strong>${SIAGA.esc(u.nama)}</strong> ${isMe ? '<span class="sk-badge sk-badge-navy">Anda</span>' : ""}<br><small style="color:var(--sk-text-subtle)">@${SIAGA.esc(u.username)} · ${SIAGA.esc(u.unit)} (${SIAGA.esc(u.kabupaten)})</small></td>
+            <td>
+              <select class="sk-select" id="ur-role-${u.id}" aria-label="Level role ${SIAGA.esc(u.username)}" style="min-width:130px" ${isMe ? "disabled" : ""}>
+                <option value="pengguna" ${u.role === "pengguna" ? "selected" : ""}>Pengguna</option>
+                <option value="pegawai" ${u.role === "pegawai" ? "selected" : ""}>Pegawai</option>
+                <option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin</option>
+              </select>
+            </td>
+            <td>
+              <select class="sk-select" id="ur-act-${u.id}" aria-label="Status aktif ${SIAGA.esc(u.username)}" style="min-width:105px" ${isMe ? "disabled" : ""}>
+                <option value="1" ${u.aktif ? "selected" : ""}>Aktif</option>
+                <option value="0" ${!u.aktif ? "selected" : ""}>Nonaktif</option>
+              </select>
+            </td>
+            <td class="tabular">${u.laporanCount || 0}</td>
+            <td style="white-space:nowrap;">
+              ${isMe ? '<small style="color:var(--sk-text-subtle)">Terproteksi</small>' : `
+                <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="saveUserRole(${u.id})">Simpan</button>
+                <button type="button" class="sk-btn sk-btn-sm sk-btn-crimson" onclick="delUser(${u.id}, '${SIAGA.esc(u.username)}')">Hapus</button>`}
+            </td>
+          </tr>`;
+        }).join("");
+
+        document.getElementById("auditBody").innerHTML = (ov.auditLogs || []).map((a) => `
+          <tr>
+            <td class="tabular" style="white-space:nowrap;">${SIAGA.esc(a.waktu)}</td>
+            <td><strong>@${SIAGA.esc(a.actor)}</strong></td>
+            <td><span class="sk-role-pill role-${SIAGA.esc(a.role)}">${SIAGA.esc(a.role)}</span></td>
+            <td>${SIAGA.esc(a.aksi)}</td>
+            <td><strong>${SIAGA.esc(a.target)}</strong> ${a.detail ? `· ${SIAGA.esc(a.detail)}` : ""}</td>
+          </tr>`).join("") || '<tr><td colspan="5">Belum ada aktivitas tercatat.</td></tr>';
+
+        renderLaporan();
+        renderSungaiAdmin();
+        SIAGA.initReveal();
+      } catch (err) {
+        showAdminMsg(err.message, true);
+      }
+    }
+
+    document.getElementById("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const res = await SIAGA.apiJson("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: document.getElementById("u").value.trim(), password: document.getElementById("p").value }),
+        });
+        document.getElementById("loginErr").innerHTML = "";
+        document.getElementById("p").value = "";
+        await SIAGA.getAuth(true);
+        if (res.user.role !== "admin") {
+          window.location.href = res.redirect || "/akun";
+          return;
+        }
+        await loadOverview();
+      } catch (err) {
+        document.getElementById("loginErr").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ ${SIAGA.esc(err.message)}</div>`;
+      }
+    };
+
+    document.getElementById("btnLogout").onclick = () => SIAGA.logout();
+
+    document.getElementById("bencanaForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("bfEditId").value;
+      const payload = {
+        jenis_id: Number(document.getElementById("bfJenis").value),
+        judul: document.getElementById("bfJudul").value.trim(),
+        kabupaten: document.getElementById("bfKab").value,
+        lokasi: document.getElementById("bfLokasi").value.trim(),
+        radius_km: Number(document.getElementById("bfRadius").value || 3),
+        tingkat: document.getElementById("bfTingkat").value,
+        deskripsi: document.getElementById("bfDes").value.trim(),
+        lat: Number(document.getElementById("bfLat").value),
+        lng: Number(document.getElementById("bfLng").value),
+      };
+      try {
+        await SIAGA.apiJson(editId ? `/api/admin/bencana/${editId}` : "/api/admin/bencana", {
+          method: editId ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        showAdminMsg(editId ? "Data bencana diperbarui." : "Titik bencana baru ditambahkan.");
+        resetBencanaForm();
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    document.getElementById("addEvakForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const kab = ov?.kabupaten?.find((k) => k.nama === document.getElementById("aeKab").value) || { lat: -3.3186, lng: 114.5944 };
+      try {
+        await SIAGA.apiJson("/api/admin/evakuasi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama: document.getElementById("aeNama").value.trim(),
+            kabupaten: document.getElementById("aeKab").value,
+            alamat: document.getElementById("aeAlamat").value.trim(),
+            kapasitas: Number(document.getElementById("aeKap").value || 200),
+            kontak: document.getElementById("aeKontak").value.trim(),
+            lat: kab.lat,
+            lng: kab.lng,
+            status: "buka",
+          }),
+        });
+        e.target.reset();
+        showAdminMsg("Posko evakuasi baru berhasil ditambahkan.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    document.getElementById("jenisForm").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await SIAGA.apiJson("/api/admin/jenis", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ikon: document.getElementById("jfIkon").value.trim(),
+            nama: document.getElementById("jfNama").value.trim(),
+            warna: document.getElementById("jfWarna").value,
+          }),
+        });
+        e.target.reset();
+        showAdminMsg("Jenis bencana baru ditambahkan.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    document.getElementById("addUserForm").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await SIAGA.apiJson("/api/admin/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama: document.getElementById("nuNama").value.trim(),
+            username: document.getElementById("nuUser").value.trim(),
+            password: document.getElementById("nuPass").value,
+            role: document.getElementById("nuRole").value,
+            unit: document.getElementById("nuUnit").value.trim(),
+            kabupaten: document.getElementById("nuKab").value,
+          }),
+        });
+        e.target.reset();
+        showAdminMsg("Akun multi-level baru berhasil dibuat.");
+        await loadOverview();
+      } catch (err) { showAdminMsg(err.message, true); }
+    };
+
+    loadOverview();
+  </script>
+</body>
+</html>

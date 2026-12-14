@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Pelaporan Bencana &amp; Cek Status — SIAGA KITA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Kirim Laporan</span></div>
+        <h1>Form Pelaporan Bencana</h1>
+        <p>Laporkan banjir, karhutla, tanah longsor, atau puting beliung di sekitar Anda untuk verifikasi cepat Pusdalops BPBD Kalimantan Selatan.</p>
+      </div>
+      <a class="sk-btn sk-btn-white" href="#cek-status">🔎 Cek Status Laporan</a>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <div class="sk-alert sk-alert-err">
+      <span>🚨</span>
+      <div>
+        <strong>Penting — Kondisi Mengancam Nyawa?</strong> Form ini untuk pelaporan lapangan &amp; pemetaan BPBD. Jika ada korban jiwa atau keadaan darurat kritis, segera hubungi <a href="tel:112" style="text-decoration:underline;font-weight:800">112 (Darurat Terpadu)</a>, <a href="tel:115" style="text-decoration:underline;font-weight:800">115 (Basarnas)</a>, atau buka <a href="/kontak" style="text-decoration:underline;font-weight:800">Tombol Panik</a>.
+      </div>
+    </div>
+
+    <div id="alertBox" aria-live="polite"></div>
+
+    <div class="sk-lapor-grid">
+      <div>
+        <form class="sk-wizard-card" id="laporForm" novalidate>
+          <div class="sk-progress-track">
+            <div class="sk-progress-fill" id="progressFill" style="width:33.33%;"></div>
+          </div>
+
+          <div class="sk-wizard-body">
+            <div class="sk-step-header">
+              <h2 class="sk-step-title" id="stepTitle">1/3: Lokasi &amp; Jenis Bencana</h2>
+              <div class="sk-step-pills">
+                <button type="button" class="sk-step-pill active" data-go="1">1. Lokasi</button>
+                <button type="button" class="sk-step-pill" data-go="2">2. Bukti</button>
+                <button type="button" class="sk-step-pill" data-go="3">3. Pelapor</button>
+              </div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div class="wizard-step" data-step="1">
+              <span class="sk-label">Pilih Jenis Bencana</span>
+              <div class="sk-hazard-picker" id="hazardPicker" role="radiogroup" aria-label="Jenis bencana"></div>
+              <input type="hidden" id="jenisId" value="1">
+
+              <span class="sk-label">Tandai Titik Lokasi pada Peta</span>
+              <div class="sk-pick-map-wrap">
+                <div class="sk-pinpoint-tag" id="pinLabel">Pinpoint Lokasi (-3.3186, 114.5944)</div>
+                <div id="pm" class="sk-map-sm"></div>
+                <button type="button" class="sk-gps-btn" id="lokasiSaya">📍 Gunakan Lokasi Saya</button>
+              </div>
+              <input type="hidden" id="lat" value="-3.318600">
+              <input type="hidden" id="lng" value="114.594400">
+
+              <div class="sk-field-row">
+                <div class="sk-field">
+                  <label class="sk-label" for="kabupaten">Kabupaten/Kota</label>
+                  <select class="sk-select" id="kabupaten" required></select>
+                </div>
+                <div class="sk-field">
+                  <label class="sk-label" for="lokasi">Alamat / Patokan Lokasi</label>
+                  <input class="sk-input" id="lokasi" maxlength="150" placeholder="Contoh: Jl. Veteran KM 4, Banjarmasin">
+                </div>
+              </div>
+
+              <div class="sk-field">
+                <label class="sk-label" for="deskripsi">Deskripsi Kejadian</label>
+                <textarea class="sk-textarea" id="deskripsi" rows="4" required placeholder="Jelaskan ketinggian air (misal selutut / 50 cm), luas dampak, akses jalan terputus, atau bantuan yang dibutuhkan…"></textarea>
+              </div>
+
+              <label class="sk-dropzone" for="buktiInput">
+                <input type="file" id="buktiInput" class="sr-only" accept="image/jpeg,image/png,image/webp,video/mp4">
+                <span style="font-size:1.3rem;" aria-hidden="true">⬆️</span>
+                <span style="font-weight:700;font-size:0.92rem;" id="quickFileLabel">Unggah Bukti Foto/Video (Opsional cepat di sini)</span>
+                <span style="font-size:0.79rem;color:var(--sk-text-subtle)">JPG, PNG, WEBP, MP4 · Maks 8 MB · Metadata EXIF foto dihapus otomatis</span>
+              </label>
+
+              <button type="button" class="sk-btn sk-btn-navy sk-btn-full" data-go="2">Lanjut Ke Bukti →</button>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="wizard-step" data-step="2" style="display:none">
+              <div class="sk-alert sk-alert-info" style="margin-bottom:14px;">
+                🔒 <span><strong>Privasi Pelapor Terjaga:</strong> Saat Anda memilih foto, sistem secara otomatis menghapus metadata kamera (EXIF) sebelum dikirim ke server BPBD.</span>
+              </div>
+              <label class="sk-dropzone" for="buktiInput" style="padding:30px 16px;">
+                <span style="font-size:1.8rem;" aria-hidden="true">📷</span>
+                <span style="font-weight:700;" id="step2FileLabel">Pilih Foto atau Video Lapangan</span>
+                <span style="font-size:0.8rem;color:var(--sk-text-subtle)">Format JPG, PNG, WEBP, atau MP4 (Maksimal 8 MB)</span>
+              </label>
+              <div id="mediaPreview" style="margin-bottom:16px;display:none;"></div>
+
+              <div class="sk-field-row">
+                <button type="button" class="sk-btn sk-btn-ghost" data-go="1">← Kembali ke Lokasi</button>
+                <button type="button" class="sk-btn sk-btn-navy" data-go="3">Lanjut ke Data Pelapor →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="wizard-step" data-step="3" style="display:none">
+              <div class="sk-field-row">
+                <div class="sk-field">
+                  <label class="sk-label" for="nama">Nama Lengkap Pelapor</label>
+                  <input class="sk-input" id="nama" required maxlength="80" placeholder="Nama lengkap Anda">
+                </div>
+                <div class="sk-field">
+                  <label class="sk-label" for="telp">Nomor HP / WhatsApp</label>
+                  <input class="sk-input" id="telp" required maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx">
+                </div>
+              </div>
+
+              <div class="sk-tips-box" style="margin-bottom:18px;padding:14px 16px;">
+                <strong style="display:block;margin-bottom:6px;font-size:0.9rem;">Ringkasan Laporan Anda</strong>
+                <div id="summaryText" style="font-size:0.86rem;color:var(--sk-text-muted);line-height:1.55;"></div>
+              </div>
+
+              <div class="sk-field-row">
+                <button type="button" class="sk-btn sk-btn-ghost" data-go="2">← Kembali ke Bukti</button>
+                <button type="submit" class="sk-btn sk-btn-crimson" id="btnSubmitLapor">🚨 Kirim Laporan Bencana</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:18px;">
+        <section class="sk-card" id="cek-status">
+          <h2 style="margin:0 0 6px;font-size:1.12rem;font-weight:800;">🔎 Cek Status Laporan</h2>
+          <p style="margin:0 0 12px;font-size:0.84rem;color:var(--sk-text-muted);">
+            Masukkan kode pelacakan laporan Anda (contoh: <code>SK-2026-0295</code> atau <code>SK-2026-0297</code>).
+          </p>
+          <form id="cekForm" style="display:flex;gap:8px;margin-bottom:12px;">
+            <label for="cekKode" class="sr-only">Kode Pelacakan Laporan</label>
+            <input class="sk-input" id="cekKode" placeholder="SK-2026-0295" required>
+            <button type="submit" class="sk-btn sk-btn-navy">Cek</button>
+          </form>
+          <div id="cekResult" aria-live="polite"></div>
+        </section>
+
+        <section class="sk-tips-box">
+          <h3>Tips Laporan Efektif</h3>
+          <ul>
+            <li>Tandai titik lokasi seakurat mungkin di peta atau gunakan tombol <strong>Gunakan Lokasi Saya</strong>.</li>
+            <li>Sertakan estimasi tinggi genangan (misal semata kaki / selutut) atau jarak pandang kabut asap.</li>
+            <li>Cantumkan patokan jalan dan nomor HP aktif agar petugas Pusdalops BPBD Kalsel dapat mengonfirmasi cepat.</li>
+          </ul>
+        </section>
+
+        <section class="sk-card">
+          <h3 style="margin:0 0 10px;font-size:1rem;font-weight:800;">Alur Moderasi Laporan (4 Tahap)</h3>
+          <ol style="margin:0;padding-left:18px;font-size:0.85rem;color:var(--sk-text-muted);display:grid;gap:7px;">
+            <li><strong>Menunggu:</strong> Laporan masuk ke dashboard Pusdalops BPBD &amp; mendapat kode lacak.</li>
+            <li><strong>Diverifikasi:</strong> Petugas memeriksa foto, koordinat, dan mengonfirmasi kejadian.</li>
+            <li><strong>Ditindaklanjuti:</strong> Tim TRC / relawan dikerahkan dan titik tampil di peta publik.</li>
+            <li><strong>Selesai:</strong> Penanganan tuntas &amp; tercatat pada statistik bulanan Kalsel.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/lapor");
+
+    let jenisList = [];
+    let preparedEvidence = null;
+    let lastBlobUrl = null;
+    window.addEventListener("pagehide", () => { if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl); });
+    const DEFAULT_LAT = -3.3186, DEFAULT_LNG = 114.5944;
+
+    const pm = L.map("pm", { preferCanvas: true }).setView([DEFAULT_LAT, DEFAULT_LNG], 9);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(pm);
+    const marker = L.marker([DEFAULT_LAT, DEFAULT_LNG], { draggable: true }).addTo(pm);
+    function updatePin(lat, lng) {
+      document.getElementById("lat").value = (+lat).toFixed(6);
+      document.getElementById("lng").value = (+lng).toFixed(6);
+      marker.setLatLng([lat, lng]);
+      document.getElementById("pinLabel").textContent = `Pinpoint Lokasi (${(+lat).toFixed(4)}, ${(+lng).toFixed(4)})`;
+    }
+    pm.on("click", (e) => updatePin(e.latlng.lat, e.latlng.lng));
+    marker.on("dragend", (e) => { const p = e.target.getLatLng(); updatePin(p.lat, p.lng); });
+
+    document.getElementById("lokasiSaya").onclick = () => {
+      navigator.geolocation?.getCurrentPosition(
+        (p) => { updatePin(p.coords.latitude, p.coords.longitude); pm.setView([p.coords.latitude, p.coords.longitude], 13); },
+        () => alert("Izin lokasi ditolak. Klik langsung pada peta untuk menentukan titik.")
+      );
+    };
+
+    function selectHazard(jid) {
+      document.getElementById("jenisId").value = String(jid);
+      document.querySelectorAll(".sk-hazard-opt").forEach((x) => {
+        const sel = Number(x.dataset.jid) === Number(jid);
+        x.classList.toggle("selected", sel);
+        x.setAttribute("aria-checked", String(sel));
+      });
+    }
+
+    SIAGA.apiJson("/api/data").then((d) => {
+      jenisList = d.jenis || [];
+      document.getElementById("hazardPicker").innerHTML = jenisList.map((j, i) => `
+        <button type="button" role="radio" aria-checked="${i === 0}" class="sk-hazard-opt ${i === 0 ? "selected" : ""}" data-jid="${j.id}">
+          <span style="font-size:1.25rem;">${SIAGA.esc(j.ikon)}</span>
+          <span>${SIAGA.esc(j.nama)}</span>
+        </button>`).join("");
+      document.querySelectorAll(".sk-hazard-opt").forEach((b) => {
+        b.onclick = () => selectHazard(b.dataset.jid);
+      });
+      if (jenisList[0]) selectHazard(jenisList[0].id);
+      document.getElementById("kabupaten").innerHTML =
+        '<option value="">-- Pilih Kabupaten/Kota --</option>' +
+        (d.kabupaten || []).map((k) => `<option value="${SIAGA.esc(k.nama)}">${SIAGA.esc(k.nama)}</option>`).join("");
+      // Auto-prefill logged-in user's profile fields (multi-level convenience)
+      SIAGA.getAuth().then((auth) => {
+        if (auth && auth.authenticated && auth.user) {
+          const u = auth.user;
+          if (!document.getElementById("nama").value) document.getElementById("nama").value = u.nama || "";
+          if (!document.getElementById("telp").value) document.getElementById("telp").value = u.telp || "";
+          if (u.kabupaten && !document.getElementById("kabupaten").value) document.getElementById("kabupaten").value = u.kabupaten;
+          document.getElementById("alertBox").innerHTML = `
+            <div class="sk-alert sk-alert-info">
+              👤 <span>Terhubung sebagai <strong>${SIAGA.esc(u.nama)}</strong> — data pelapor terisi otomatis dan laporan Anda akan tercatat di <a href="/akun" style="text-decoration:underline;font-weight:800">Riwayat Laporan Saya</a>.</span>
+            </div>`;
+        }
+      });
+    }).catch((err) => {
+      document.getElementById("alertBox").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ Gagal memuat daftar jenis bencana: ${SIAGA.esc(err.message)}</div>`;
+    });
+
+    document.getElementById("buktiInput").onchange = async function () {
+      const f = this.files[0];
+      if (!f) return;
+      try {
+        if (lastBlobUrl) { URL.revokeObjectURL(lastBlobUrl); lastBlobUrl = null; }
+        preparedEvidence = await SIAGA.prepareEvidenceFile(f);
+        if (preparedEvidence.previewUrl?.startsWith("blob:")) lastBlobUrl = preparedEvidence.previewUrl;
+        const tag = preparedEvidence.exifStripped ? " (EXIF dihapus ✓)" : "";
+        const txt = `✓ ${f.name}${tag}`;
+        document.getElementById("quickFileLabel").textContent = txt;
+        document.getElementById("step2FileLabel").textContent = txt;
+        const prev = document.getElementById("mediaPreview");
+        prev.style.display = "block";
+        prev.innerHTML = f.type.startsWith("video/")
+          ? `<video src="${preparedEvidence.previewUrl}" controls style="width:100%;max-height:240px;border-radius:10px"></video>`
+          : `<img src="${preparedEvidence.previewUrl}" alt="Pratinjau bukti" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;border:1px solid var(--sk-border)">`;
+      } catch (err) {
+        alert(err.message);
+        this.value = "";
+        preparedEvidence = null;
+      }
+    };
+
+    const titles = { 1: "1/3: Lokasi & Jenis Bencana", 2: "2/3: Bukti Foto/Video", 3: "3/3: Data Pelapor & Kirim" };
+    function goStep(n) {
+      if (n > 1) {
+        const kabEl = document.getElementById("kabupaten");
+        const desEl = document.getElementById("deskripsi");
+        if (!kabEl.value || !desEl.value.trim()) {
+          const ab = document.getElementById("alertBox");
+          ab.innerHTML = '<div class="sk-alert sk-alert-warn">⚠️ Mohon pilih <strong>Kabupaten/Kota</strong> dan isi <strong>Deskripsi Kejadian</strong> terlebih dahulu.</div>';
+          ab.scrollIntoView({ behavior: "smooth", block: "center" });
+          (!kabEl.value ? kabEl : desEl).focus();
+          return;
+        }
+        document.getElementById("alertBox").innerHTML = "";
+      }
+      document.querySelectorAll(".wizard-step").forEach((el) => (el.style.display = +el.dataset.step === n ? "block" : "none"));
+      document.getElementById("stepTitle").textContent = titles[n];
+      document.getElementById("progressFill").style.width = `${(n / 3) * 100}%`;
+      document.querySelectorAll(".sk-step-pill").forEach((p) => {
+        const s = +p.dataset.go;
+        p.classList.toggle("active", s === n);
+        p.classList.toggle("done", s < n);
+      });
+      if (n === 1) setTimeout(() => pm.invalidateSize(), 60);
+      if (n === 3) {
+        const jid = Number(document.getElementById("jenisId").value);
+        const j = jenisList.find((x) => x.id === jid);
+        document.getElementById("summaryText").innerHTML =
+          `<strong>Jenis:</strong> ${j ? `${SIAGA.esc(j.ikon)} ${SIAGA.esc(j.nama)}` : "-"}<br>` +
+          `<strong>Wilayah:</strong> ${SIAGA.esc(document.getElementById("kabupaten").value || "-")} · ${SIAGA.esc(document.getElementById("lokasi").value || "-")}<br>` +
+          `<strong>Koordinat:</strong> ${SIAGA.esc(document.getElementById("lat").value)}, ${SIAGA.esc(document.getElementById("lng").value)}<br>` +
+          `<strong>Bukti:</strong> ${preparedEvidence ? "Terlampir & siap kirim ✓" : "Belum dilampirkan (opsional)"}`;
+      }
+    }
+    document.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => goStep(+b.dataset.go)));
+
+    document.getElementById("laporForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitLapor");
+      btn.disabled = true;
+      btn.textContent = "Mengirim laporan...";
+      try {
+        const payload = {
+          nama: document.getElementById("nama").value.trim(),
+          telp: document.getElementById("telp").value.trim(),
+          jenis_id: Number(document.getElementById("jenisId").value),
+          kabupaten: document.getElementById("kabupaten").value,
+          lokasi: document.getElementById("lokasi").value.trim(),
+          deskripsi: document.getElementById("deskripsi").value.trim(),
+          lat: Number(document.getElementById("lat").value),
+          lng: Number(document.getElementById("lng").value),
+          ...(preparedEvidence ? { buktiBase64: preparedEvidence.base64, buktiMime: preparedEvidence.mime } : {}),
+        };
+        const data = await SIAGA.apiJson("/api/laporan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        document.getElementById("alertBox").innerHTML = `
+          <div class="sk-alert sk-alert-ok">
+            <span>✅</span>
+            <div>
+              <strong>Laporan Berhasil Terkirim!</strong> Simpan kode pelacakan Anda:
+              <code style="background:#FFFFFF;padding:3px 9px;border-radius:6px;font-size:1rem;color:#111827;margin:0 4px;">${SIAGA.esc(data.kode)}</code>
+              — gunakan di panel <strong>Cek Status Laporan</strong> untuk memantau tindak lanjut BPBD.
+            </div>
+          </div>`;
+        document.getElementById("cekKode").value = data.kode;
+        SIAGA.toast(`Laporan terkirim! Kode lacak: ${data.kode}`);
+        e.target.reset();
+        if (lastBlobUrl) { URL.revokeObjectURL(lastBlobUrl); lastBlobUrl = null; }
+        preparedEvidence = null;
+        document.getElementById("mediaPreview").style.display = "none";
+        document.getElementById("quickFileLabel").textContent = "Unggah Bukti Foto/Video (Opsional cepat di sini)";
+        document.getElementById("step2FileLabel").textContent = "Pilih Foto atau Video Lapangan";
+        if (jenisList[0]) selectHazard(jenisList[0].id);
+        updatePin(DEFAULT_LAT, DEFAULT_LNG);
+        goStep(1);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        document.getElementById("alertBox").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ ${SIAGA.esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚨 Kirim Laporan Bencana";
+      }
+    };
+
+    document.getElementById("cekForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const kode = document.getElementById("cekKode").value.trim();
+      const box = document.getElementById("cekResult");
+      box.innerHTML = '<small style="color:var(--sk-text-subtle)">Mencari kode laporan…</small>';
+      try {
+        const d = await SIAGA.apiJson(`/api/laporan/cek?kode=${encodeURIComponent(kode)}`);
+        box.innerHTML = `
+          <div style="border:1px solid var(--sk-border);border-radius:12px;padding:13px;background:var(--sk-surface-muted);font-size:0.86rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>${SIAGA.esc(d.kode)}</strong>
+              <span class="sk-badge sk-badge-${SIAGA.esc(d.status)}">${SIAGA.esc(d.status)}</span>
+            </div>
+            <div><strong>${SIAGA.esc(d.jenis)}</strong> · ${SIAGA.esc(d.kabupaten)}</div>
+            <div style="color:var(--sk-text-muted);margin:3px 0;">${SIAGA.esc(d.lokasi)}</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--sk-border);">
+              <strong>Catatan Petugas:</strong> ${SIAGA.esc(d.catatan)}
+            </div>
+            <div style="margin-top:5px;font-size:0.75rem;color:var(--sk-text-subtle);">Waktu: ${SIAGA.esc(d.created_at)}</div>
+          </div>`;
+      } catch (err) {
+        box.innerHTML = `<div class="sk-alert sk-alert-err" style="margin:0">${SIAGA.esc(err.message)}</div>`;
+      }
+    };
+  </script>
+</body>
+</html>

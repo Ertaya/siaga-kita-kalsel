@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titik Evakuasi &amp; Posko Pengungsian — SIAGA KITA Kalimantan Selatan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero accent-green">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Titik Evakuasi</span></div>
+        <h1>Titik Evakuasi &amp; Posko Pengungsian</h1>
+        <p>Temukan posko BPBD, shelter banjir, titik kumpul aman, dan fasilitas medis terdekat di 13 Kabupaten/Kota Kalimantan Selatan.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="sk-btn sk-btn-green" id="btnNearest">📍 Cari Titik Evakuasi Terdekat</button>
+        <button type="button" class="sk-btn sk-btn-white" id="btnOpenSelfReport">+ Laporkan Pengungsian Mandiri</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <div id="nearestBanner" aria-live="polite"></div>
+    <div class="sk-search-row">
+      <label for="evakSearch" class="sr-only">Cari posko evakuasi</label>
+      <input class="sk-input" id="evakSearch" placeholder="🔍 Cari nama posko, kabupaten, atau fasilitas…">
+    </div>
+    <div class="sk-chips" id="evakChips"></div>
+
+    <section class="sk-map-shell sk-map-compact" id="evakMapShell" style="margin-bottom:24px;">
+      <div id="evakMap" style="height:400px;width:100%;"></div>
+    </section>
+
+    <section class="sk-news-grid" id="evakGrid"></section>
+  </main>
+
+  <div class="sk-modal-backdrop" id="shelterModal" role="dialog" aria-modal="true" aria-labelledby="shModalTitle">
+    <div class="sk-modal" style="border-top-color:var(--sk-selesai)">
+      <h3 id="shModalTitle" style="color:var(--sk-selesai)">🏕️ Laporkan Pengungsian Mandiri</h3>
+      <p style="margin:0 0 12px;font-size:0.85rem;color:var(--sk-text-muted);">
+        Usulan posko swadaya (masjid, sekolah, balai desa) akan masuk ke antrean verifikasi Admin BPBD sebelum tampil di peta publik.
+      </p>
+      <div id="shErr" aria-live="polite"></div>
+      <form id="shelterForm">
+        <div class="sk-field">
+          <label class="sk-label" for="shNama">Nama Posko / Tempat</label>
+          <input class="sk-input" id="shNama" required maxlength="120" placeholder="Contoh: Masjid Agung Al-Karomah">
+        </div>
+        <div class="sk-field-row">
+          <div class="sk-field">
+            <label class="sk-label" for="shKab">Kabupaten/Kota</label>
+            <select class="sk-select" id="shKab" required></select>
+          </div>
+          <div class="sk-field">
+            <label class="sk-label" for="shKap">Estimasi Kapasitas (jiwa)</label>
+            <input class="sk-input" id="shKap" type="number" value="100" min="10" max="50000">
+          </div>
+        </div>
+        <div class="sk-field">
+          <label class="sk-label" for="shAlamat">Alamat Lengkap</label>
+          <input class="sk-input" id="shAlamat" required maxlength="180" placeholder="Alamat & patokan jalan">
+        </div>
+        <div class="sk-field">
+          <label class="sk-label">Tandai Titik Posko pada Peta</label>
+          <div class="sk-pick-map-wrap" style="margin-bottom:6px;">
+            <div class="sk-pinpoint-tag" id="shPinLbl">Klik Peta (-3.3186, 114.5944)</div>
+            <div id="shMap" style="height:170px;width:100%;"></div>
+          </div>
+          <input type="hidden" id="shLat" value="-3.3186"><input type="hidden" id="shLng" value="114.5944">
+        </div>
+        <div class="sk-field">
+          <label class="sk-label" for="shKontak">Kontak Pengelola</label>
+          <input class="sk-input" id="shKontak" maxlength="30" placeholder="08xxxxxxxxxx">
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="sk-btn sk-btn-ghost" onclick="document.getElementById('shelterModal').classList.remove('open')">Batal</button>
+          <button type="submit" class="sk-btn sk-btn-green" id="btnSaveSh" style="flex:1">Kirim Usulan Posko</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/evakuasi");
+    SIAGA.bindModal("shelterModal");
+
+    const mapShell = document.getElementById("evakMapShell");
+    const map = L.map("evakMap", { preferCanvas: true }).setView([-3.18, 115.05], 8);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+    const nearestLineLayer = L.layerGroup().addTo(map);
+    map.on("zoomend", () => mapShell.classList.toggle("sk-map-compact", map.getZoom() < 10));
+
+    let shMap = null, shMarker = null;
+    function ensureShelterMap() {
+      if (shMap) { setTimeout(() => shMap.invalidateSize(), 80); return; }
+      shMap = L.map("shMap", { preferCanvas: true }).setView([-3.3186, 114.5944], 9);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(shMap);
+      shMarker = L.marker([-3.3186, 114.5944], { draggable: true }).addTo(shMap);
+      const setP = (lat, lng) => {
+        document.getElementById("shLat").value = (+lat).toFixed(6);
+        document.getElementById("shLng").value = (+lng).toFixed(6);
+        shMarker.setLatLng([lat, lng]);
+        document.getElementById("shPinLbl").textContent = `Titik Posko (${(+lat).toFixed(4)}, ${(+lng).toFixed(4)})`;
+      };
+      shMap.on("click", (e) => setP(e.latlng.lat, e.latlng.lng));
+      shMarker.on("dragend", (e) => { const p = e.target.getLatLng(); setP(p.lat, p.lng); });
+      setTimeout(() => shMap.invalidateSize(), 80);
+    }
+
+    let allShelters = [], kabList = [], activeCat = "Semua", evakQuery = "", myPos = null, savedEvakSet = new Set(), isLoggedIn = false;
+
+    SIAGA.getAuth().then((auth) => {
+      if (auth && auth.authenticated && auth.user) {
+        isLoggedIn = true;
+        savedEvakSet = new Set(auth.user.saved_evakuasi || []);
+        if (allShelters.length) renderAll();
+      }
+    });
+
+    window.toggleShelterFav = async (evakuasiId) => {
+      if (!isLoggedIn) {
+        SIAGA.toast("Masuk akun Pengguna untuk menyimpan posko favorit.", "info");
+        window.location.href = "/masuk";
+        return;
+      }
+      try {
+        const res = await SIAGA.apiJson("/api/pengguna/bookmark", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ evakuasiId }),
+        });
+        savedEvakSet = new Set(res.saved_evakuasi || []);
+        SIAGA.toast(res.saved ? "Posko disimpan ke favorit Anda!" : "Posko dihapus dari favorit.");
+        renderAll();
+      } catch (err) {
+        SIAGA.toast(err.message, "err");
+      }
+    };
+
+    document.getElementById("evakSearch").addEventListener("input", SIAGA.debounce((e) => {
+      evakQuery = e.target.value.trim().toLowerCase();
+      renderAll();
+    }, 140));
+
+    function renderAll() {
+      layer.clearLayers();
+      let list = allShelters.filter((s) => {
+        if (activeCat !== "Semua" && s.kategori !== activeCat) return false;
+        if (!evakQuery) return true;
+        return `${s.nama} ${s.kabupaten} ${s.alamat} ${(s.fasilitas || []).join(" ")}`.toLowerCase().includes(evakQuery);
+      });
+      if (myPos) {
+        list = [...list]
+          .map((s) => ({ ...s, jarakKm: SIAGA.haversineKm(myPos[0], myPos[1], s.lat, s.lng) }))
+          .sort((a, b) => a.jarakKm - b.jarakKm);
+      }
+
+      list.forEach((s) => {
+        const color = s.kategori === "Fasilitas Medis" ? "#C81E25" : s.kategori === "Posko BPBD" ? "#163C60" : "#0C7A43";
+        const ic = L.divIcon({
+          className: "", iconSize: [28, 28], iconAnchor: [14, 14],
+          html: `<div class="sk-pin-wrap"><span class="sk-pin-circle" style="background:${color}">🏕️</span><span class="sk-pin-pill" style="background:${color}">${SIAGA.esc(s.kabupaten)}</span></div>`,
+        });
+        L.marker([s.lat, s.lng], { icon: ic })
+          .bindTooltip(`${SIAGA.esc(s.nama)} (${SIAGA.esc(s.kabupaten)})`, { direction: "top", offset: [0, -12] })
+          .bindPopup(`<b>${SIAGA.esc(s.nama)}</b><br>${SIAGA.esc(s.kategori)} · ${SIAGA.esc(s.kabupaten)}<br>${SIAGA.esc(s.alamat)}<br>Kapasitas: ${s.terisi}/${s.kapasitas} jiwa`)
+          .addTo(layer);
+      });
+
+      document.getElementById("evakGrid").innerHTML = list.map((s) => {
+        const cap = Number(s.kapasitas) || 1;
+        const pct = Math.min(100, Math.round((Number(s.terisi || 0) / cap) * 100));
+        const distBadge = s.jarakKm !== undefined ? `<span class="sk-badge sk-badge-green">📍 ${s.jarakKm.toFixed(1)} km dari Anda</span>` : "";
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+        const tel = String(s.kontak || "112").replace(/[^0-9+]/g, "");
+        return `<article class="sk-news-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="sk-badge sk-badge-navy">${SIAGA.esc(s.kategori)}</span>
+              ${distBadge}
+            </div>
+            <h3>${SIAGA.esc(s.nama)}</h3>
+            <p style="margin:6px 0;font-size:0.86rem;color:var(--sk-text-muted);">${SIAGA.esc(s.alamat)} · <strong>${SIAGA.esc(s.kabupaten)}</strong></p>
+            <div style="margin:10px 0;">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;margin-bottom:4px;">
+                <span>Kapasitas Terisi</span><span class="tabular">${s.terisi} / ${s.kapasitas} jiwa (${pct}%)</span>
+              </div>
+              <div class="sk-tma-bar-track"><div class="sk-tma-bar-fill" style="width:${pct}%;background:${pct > 80 ? "#D97706" : "#0C7A43"}"></div></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              ${(s.fasilitas || []).map((f) => `<span class="sk-badge" style="background:var(--sk-surface-muted);color:var(--sk-text)">${SIAGA.esc(f)}</span>`).join("")}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--sk-border);flex-wrap:wrap;">
+            <a class="sk-btn sk-btn-sm sk-btn-green" href="${navUrl}" target="_blank" rel="noopener noreferrer">🧭 Rute Google Maps</a>
+            <a class="sk-btn sk-btn-sm sk-btn-outline" href="tel:${SIAGA.esc(tel)}">📞 ${SIAGA.esc(s.kontak)}</a>
+            <button type="button" class="sk-btn sk-btn-sm ${savedEvakSet.has(s.id) ? "sk-btn-crimson" : "sk-btn-outline"}" onclick="toggleShelterFav(${s.id})">${savedEvakSet.has(s.id) ? "★ Favorit" : "☆ Simpan"}</button>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" data-focus-lat="${s.lat}" data-focus-lng="${s.lng}">Lihat Peta</button>
+          </div>
+        </article>`;
+      }).join("") || '<div class="sk-card">Tidak ada titik evakuasi untuk kategori ini.</div>';
+
+      document.querySelectorAll("[data-focus-lat]").forEach((btn) => {
+        btn.onclick = () => {
+          map.flyTo([Number(btn.dataset.focusLat), Number(btn.dataset.focusLng)], 13, { duration: 0.7 });
+          document.getElementById("evakMap").scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+      });
+    }
+
+    function renderChips() {
+      const cats = ["Semua", "Posko BPBD", "Shelter Banjir", "Titik Kumpul", "Fasilitas Medis", "Pengungsian Mandiri"];
+      document.getElementById("evakChips").innerHTML = cats.map((c) => {
+        const count = c === "Semua" ? allShelters.length : allShelters.filter((s) => s.kategori === c).length;
+        return `<button type="button" class="sk-chip ${activeCat === c ? "active" : ""}" data-c="${SIAGA.esc(c)}">${SIAGA.esc(c)} (${count})</button>`;
+      }).join("");
+      document.querySelectorAll("#evakChips .sk-chip").forEach((b) => {
+        b.onclick = () => { activeCat = b.dataset.c; renderChips(); renderAll(); };
+      });
+    }
+
+    document.getElementById("btnNearest").onclick = () => {
+      navigator.geolocation?.getCurrentPosition(
+        (p) => {
+          myPos = [p.coords.latitude, p.coords.longitude];
+          nearestLineLayer.clearLayers();
+          L.circleMarker(myPos, { radius: 8, color: "#163C60", fillColor: "#3B82F6", fillOpacity: 0.95 })
+            .addTo(nearestLineLayer).bindPopup("Lokasi Anda").openPopup();
+          const sorted = [...allShelters].sort(
+            (a, b) => SIAGA.haversineKm(myPos[0], myPos[1], a.lat, a.lng) - SIAGA.haversineKm(myPos[0], myPos[1], b.lat, b.lng)
+          );
+          const near = sorted[0];
+          if (near) {
+            const km = SIAGA.haversineKm(myPos[0], myPos[1], near.lat, near.lng).toFixed(1);
+            L.polyline([myPos, [near.lat, near.lng]], { color: "#0C7A43", weight: 4, dashArray: "8,8" }).addTo(nearestLineLayer);
+            map.fitBounds([myPos, [near.lat, near.lng]], { padding: [50, 50] });
+            document.getElementById("nearestBanner").innerHTML = `<div class="sk-alert sk-alert-ok">🏕️ <span>Posko terdekat: <strong>${SIAGA.esc(near.nama)}</strong> (${km} km · ${SIAGA.esc(near.kabupaten)}). <a href="https://www.google.com/maps/dir/?api=1&destination=${near.lat},${near.lng}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:800">Buka Navigasi →</a></span></div>`;
+          }
+          renderAll();
+        },
+        () => alert("Izin lokasi GPS belum aktif. Anda tetap dapat memilih titik evakuasi berdasarkan Kabupaten/Kota.")
+      );
+    };
+
+    document.getElementById("btnOpenSelfReport").onclick = () => {
+      document.getElementById("shErr").innerHTML = "";
+      document.getElementById("shelterModal").classList.add("open");
+      ensureShelterMap();
+    };
+
+    document.getElementById("shKab").onchange = function () {
+      const kab = kabList.find((k) => k.nama === this.value);
+      if (kab && shMap && shMarker) {
+        shMap.setView([kab.lat, kab.lng], 11);
+        shMarker.setLatLng([kab.lat, kab.lng]);
+        document.getElementById("shLat").value = kab.lat.toFixed(6);
+        document.getElementById("shLng").value = kab.lng.toFixed(6);
+        document.getElementById("shPinLbl").textContent = `Titik Posko (${kab.lat.toFixed(4)}, ${kab.lng.toFixed(4)})`;
+      }
+    };
+
+    document.getElementById("shelterForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!kabList.length) return;
+      const btn = document.getElementById("btnSaveSh");
+      btn.disabled = true;
+      try {
+        const resp = await SIAGA.apiJson("/api/evakuasi/lapor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama: document.getElementById("shNama").value.trim(),
+            kabupaten: document.getElementById("shKab").value,
+            alamat: document.getElementById("shAlamat").value.trim(),
+            kapasitas: Number(document.getElementById("shKap").value || 100),
+            kontak: document.getElementById("shKontak").value.trim(),
+            lat: Number(document.getElementById("shLat").value),
+            lng: Number(document.getElementById("shLng").value),
+          }),
+        });
+        document.getElementById("shelterModal").classList.remove("open");
+        e.target.reset();
+        document.getElementById("nearestBanner").innerHTML = `<div class="sk-alert sk-alert-ok">✅ ${SIAGA.esc(resp.message || "Usulan posko diterima dan menunggu verifikasi BPBD.")}</div>`;
+      } catch (err) {
+        document.getElementById("shErr").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ ${SIAGA.esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    async function loadEvakuasi() {
+      try {
+        const data = await SIAGA.apiJson("/api/data");
+        allShelters = data.evakuasi || [];
+        kabList = data.kabupaten || [];
+        document.getElementById("shKab").innerHTML = kabList.map((k) => `<option value="${SIAGA.esc(k.nama)}">${SIAGA.esc(k.nama)}</option>`).join("");
+        renderChips();
+        renderAll();
+      } catch (err) {
+        document.getElementById("nearestBanner").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ Gagal memuat daftar posko: ${SIAGA.esc(err.message)}</div>`;
+      }
+    }
+    loadEvakuasi();
+  </script>
+</body>
+</html>

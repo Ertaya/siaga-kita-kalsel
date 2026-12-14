@@ -1,0 +1,82 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Siaga Kita - Kalimantan Selatan",
+                "theme": {
+                  "bodyFont": "PLUS_JAKARTA_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#C81E25",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "labelFont": "PLUS_JAKARTA_SANS",
+                  "overrideNeutralColor": "#F7F6F1",
+                  "overridePrimaryColor": "#C81E25",
+                  "overrideSecondaryColor": "#163C60",
+                  "overrideTertiaryColor": "#0C7A43",
+                  "roundness": "ROUND_TWELVE"
+                }
+              },
+              "name": "assets/7335549754570861608",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "3174",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/f0ed7ff17cc04ed98503535e1d77493f:download",
+              "mimeType": "text/html",
+              "name": "projects/17798211302150374564/files/f0ed7ff17cc04ed98503535e1d77493f"
+            },
+            "id": "4cb2f31dc04543c4966dcdaaaf77f831",
+            "name": "projects/17798211302150374564/screens/4cb2f31dc04543c4966dcdaaaf77f831",
+            "prompt": "Generate the desktop page content for 'Kontak Darurat & Penyelamat' inside max-w-[1140px] mx-auto py-10 px-6.\nCanvas background: warm off-white #F7F6F1.\n\n1. PAGE HEADING SECTION:\n- Breadcrumb: Beranda / Kontak Darurat\n- Title: 'Kontak Darurat & Penyelamat' (32px font-bold text-gray-900 / #111827).\n- Subtitle: 'Hubungi layanan darurat Kalimantan Selatan dan posko penyelamatan 24 jam secara langsung.' (text-gray-600 text-base mt-2).\n- Quick emergency status indicator pill: Green pulsing dot with text 'Posko Induk Siaga Bencana Aktif 24/7 - Banjarbaru & Banjarmasin'.\n\n2. PRIORITY 2x2 CONTACT CARD GRID (gap-6 mb-8):\n- Card 1: Pure white bg (#FFFFFF), rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow.\n  - Header: Flex between Title 'BPBD Prov. Kalsel' (text-xl font-bold text-gray-900) and small navy badge '24 Jam' (bg-[#1E3A8A]/10 text-[#1E3A8A] font-semibold px-2.5 py-0.5 rounded-full text-xs).\n  - Subtext: 'Badan Penanggulangan Bencana Daerah Kalimantan Selatan' (text-xs text-gray-500 mt-1).\n  - Thin horizontal divider (my-4 border-gray-100).\n  - Body: Flex items-center gap-4.\n    - Circular soft-blush phone icon (w-12 h-12 rounded-full bg-[#FDE2E0] flex items-center justify-center text-[#C81E25] with a phone call SVG icon).\n    - Phone number display: Bold phone number '(0511) 4777-112' (text-2xl font-bold text-gray-900 tracking-tight).\n  - Action footer: Quick 'Hubungi Sekarang' pill button (bg-[#C81E25] hover:bg-[#A8161C] text-white text-xs font-semibold px-4 py-2 rounded-xl inline-flex items-center gap-1.5) and 'Salin Nomor' secondary button.\n\n- Card 2: Pure white bg (#FFFFFF), rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow.\n  - Header: Flex between Title 'SAR Banjarmasin' (text-xl font-bold text-gray-900) and badge 'Basarnas' (bg-amber-100 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full text-xs).\n  - Subtext: 'Kantor Pencarian dan Pertolongan Kelas A Banjarmasin' (text-xs text-gray-500 mt-1).\n  - Thin horizontal divider (my-4 border-gray-100).\n  - Body: Flex items-center gap-4.\n    - Circular soft-blush phone icon (w-12 h-12 rounded-full bg-[#FDE2E0] flex items-center justify-center text-[#C81E25] with phone SVG).\n    - Phone number display: Bold phone number '(0511) 4707-115' (text-2xl font-bold text-gray-900 tracking-tight).\n  - Action footer: 'Hubungi Sekarang' crimson button and 'Salin Nomor' button.\n\n- Card 3: Pure white bg (#FFFFFF), rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow.\n  - Header: Flex between Title 'Dinas Kesehatan' (text-xl font-bold text-gray-900) and badge 'Medis' (bg-emerald-100 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full text-xs).\n  - Subtext: 'Layanan Tanggap Cepat Kesehatan & PSC 119 Kalsel' (text-xs text-gray-500 mt-1).\n  - Thin horizontal divider (my-4 border-gray-100).\n  - Body: Flex items-center gap-4.\n    - Circular soft-blush phone icon (w-12 h-12 rounded-full bg-[#FDE2E0] flex items-center justify-center text-[#C81E25] with phone SVG).\n    - Phone number display: Bold phone number '(0511) 3355-118' (text-2xl font-bold text-gray-900 tracking-tight).\n  - Action footer: 'Hubungi Sekarang' crimson button and 'Salin Nomor' button.\n\n- Card 4: Special Emergency Panic Card:\n  - Background: soft rose background #FEF0EF, 1.5px crimson-tint border #F2B5B8, rounded-2xl p-6 text-center shadow-sm relative overflow-hidden flex flex-col justify-between items-center.\n  - Subtle top badge: 'KEADAAN DARURAT KRITIS' in bold tracking-wider text-[11px] text-[#C81E25] font-bold bg-white/80 px-3 py-1 rounded-full border border-[#F2B5B8].\n  - Centered bold title 'Tombol Panik' (text-2xl font-bold text-gray-900 mt-2).\n  - Subtitle: 'Tekan jika Anda berada dalam bahaya banjir atau bencana mendesak.' (text-xs text-gray-600 mb-3).\n  - Centerpiece Panic Button: A wide radiant pill-shaped crimson button (bg-[#C81E25] hover:bg-[#A8161C] text-white font-bold py-3.5 px-8 rounded-full shadow-lg shadow-red-500/30 flex items-center justify-center gap-2.5 text-base tracking-wide transition-all transform active:scale-95 cursor-pointer relative).\n    - Include CSS pulse rings or concentric glow animation around the button (`relative before:absolute before:inset-0 before:rounded-full before:animate-ping before:bg-red-400 before:opacity-30`).\n    - Inside button: Siren or SOS warning bell icon + text 'Tombol Panik'.\n  - Concise helper text below button: 'Panggil Darurat 112 & bagikan koordinat GPS' (text-xs text-[#C81E25] font-semibold mt-3 flex items-center justify-center gap-1.5).\n\n3. SECONDARY CARD BELOW: 'Nomor Layanan Darurat Nasional & Wilayah'\n- Container: Clean white rounded-2xl card (#FFFFFF), border border-gray-100 p-6 shadow-sm mt-8.\n- Card Header:\n  - Title: 'Nomor Layanan Darurat Nasional & Wilayah' (text-lg font-bold text-gray-900).\n  - Subtitle: 'Layanan bebas pulsa dan siaga 24 jam untuk seluruh wilayah Indonesia dan Kalimantan Selatan.' (text-xs text-gray-500 mt-0.5).\n- Clean Modern Directory Table with 6 rows:\n  Columns: [Lembaga / Layanan, Fungsi & Keterangan, Nomor Panggilan, Aksi Cepat]\n  Row 1: Darurat Terpadu | Panggilan Darurat Terpadu Multi-sektor Kalsel | 112 (badge text-base font-bold text-gray-900) | Compact crimson call pill button 'Panggil 112' (bg-[#C81E25] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full hover:bg-[#A8161C] inline-flex items-center gap-1)\n  Row 2: BNPB | Badan Nasional Penanggulangan Bencana Pusat | 117 | Compact crimson call pill button 'Panggil 117'\n  Row 3: Basarnas | Badan Nasional Pencarian dan Pertolongan | 115 | Compact crimson call pill button 'Panggil 115'\n  Row 4: Ambulans & Medis | Pertolongan Gawat Darurat Medis & PSC | 118 | Compact crimson call pill button 'Panggil 118'\n  Row 5: Pemadam Kebakaran | Dinas Pemadam Kebakaran & Penyelamatan | 113 | Compact crimson call pill button 'Panggil 113'\n  Row 6: Kepolisian RI | Sentra Pelayanan Kepolisian Terpadu (SPKT) | 110 | Compact crimson call pill button 'Panggil 110'\n- Table styling: clean rounded table with alternating soft gray rows or elegant thin borders, generous vertical padding (py-3.5), crisp icons for each service type.\n- Informative footer note inside card: 'Seluruh panggilan ke nomor 112, 110, 113, 115, 117, dan 118 bebas biaya (gratis) dari semua operator seluler maupun telepon rumah.' with an info shield icon.\n\nInclude smooth micro-interactions (hover transitions, copy-to-clipboard toast simulated via simple vanilla JS or alert state, panic button ripple/pulse effect). Clean, professional typography in Bahasa Indonesia.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/2400782d29b34991ab77d4926a4132b7:download",
+              "name": "projects/17798211302150374564/files/2400782d29b34991ab77d4926a4132b7"
+            },
+            "theme": {
+              "bodyFont": "PLUS_JAKARTA_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#C81E25",
+              "headlineFont": "PLUS_JAKARTA_SANS",
+              "labelFont": "PLUS_JAKARTA_SANS",
+              "overrideNeutralColor": "#F7F6F1",
+              "overridePrimaryColor": "#C81E25",
+              "overrideSecondaryColor": "#163C60",
+              "overrideTertiaryColor": "#0C7A43",
+              "roundness": "ROUND_TWELVE"
+            },
+            "title": "Kontak Darurat & Penyelamat",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "Halaman desktop **\"Kontak Darurat & Penyelamat\"** untuk **SIAGA KITA** telah berhasil dirancang dengan standar visual sistem tanggap bencana Kalimantan Selatan:\n\n### Ringkasan Desain & Fitur Utama:\n1. **Navigasi & Canvas:**\n   - Menggunakan kanvas bernuansa hangat *warm off-white* (`#F7F6F1`) dengan *navbar* putih resmi SIAGA KITA.\n   - Menu **\"Kontak Darurat\"** aktif dengan garis bawah merah khas (`#C81E25`), serta tombol outline **\"Login Admin\"** di sisi kanan.\n   - Indikator status langsung: *badge* hijau dengan status *\"Posko Induk Siaga Bencana Aktif 24/7 — Banjarbaru & Banjarmasin\"*.\n\n2. **Grid Kartu Kontak Prioritas 2x2:**\n   - **BPBD Prov. Kalsel:** Badge \"24 Jam\", nomor tebal `(0511) 4777–112`, ikon panggil berlatar *soft-blush* (`#FDE2E0`), tombol aksi cepat \"Hubungi Sekarang\" dan \"Salin Nomor\".\n   - **SAR Banjarmasin:** Badge \"Basarnas\", nomor tebal `(0511) 4707–115`, serta tombol aksi interaktif.\n   - **Dinas Kesehatan:** Badge \"Medis\", nomor tebal `(0511) 3355–118` untuk penanganan PSC 119 dan evakuasi medis darurat.\n   - **Kartu Khusus Tombol Panik:** Latar lembut bernuansa mawar (`#FEF0EF`) dengan batas merah kirmisi (`#F2B5B8`), tombol lonjong bercahaya *(pulse ring effect)* berlabel **\"Tombol Panik\"**, dan panduan cepat *\"Panggil Darurat 112 & bagikan koordinat GPS\"*.\n\n3. **Tabel Direktori Layanan Darurat Nasional & Wilayah:**\n   - Kartu putih elegan dengan daftar lengkap nomor darurat bebas pulsa: **112** (Darurat Terpadu), **117** (BNPB), **115** (Basarnas), **118** (Ambulans & Medis), **113** (Pemadam Kebakaran), dan **110** (Kepolisian RI).\n   - Masing-masing dilengkapi tombol pill kompak *\"Panggil [Nomor]\"* serta catatan jaminan bebas pulsa."
+    },
+    {
+      "suggestion": "Tambahkan modal konfirmasi interaktif saat Tombol Panik ditekan"
+    },
+    {
+      "suggestion": "Buat tampilan responsif versi mobile (390px) untuk halaman ini"
+    },
+    {
+      "suggestion": "Tambahkan filter pencarian posko darurat per kabupaten/kota di Kalsel"
+    }
+  ],
+  "projectId": "17798211302150374564",
+  "sessionId": "12213303633525142798"
+}

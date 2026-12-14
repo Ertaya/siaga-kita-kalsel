@@ -1,0 +1,66 @@
+{
+  "projectId": "17798211302150374564",
+  "url": "https://stitch.withgoogle.com/projects/17798211302150374564",
+  "summary": [
+    {
+      "slug": "01-beranda-peta-bencana",
+      "id": "1e16d3297fec485fbcbbf575a8e74f5a",
+      "name": "projects/17798211302150374564/screens/1e16d3297fec485fbcbbf575a8e74f5a",
+      "title": "SIAGA KITA - Beranda Pemantauan Bencana Kalsel",
+      "width": "2560",
+      "height": "3562",
+      "htmlBytes": 31092,
+      "pngBytes": 1104774
+    },
+    {
+      "slug": "02-form-pelaporan-bencana",
+      "id": "8ca289051ef44f57ac4f38853384bfb1",
+      "name": "projects/17798211302150374564/screens/8ca289051ef44f57ac4f38853384bfb1",
+      "title": "Form Pelaporan Bencana - SIAGA KITA",
+      "width": "2560",
+      "height": "4038",
+      "htmlBytes": 21636,
+      "pngBytes": 1021252
+    },
+    {
+      "slug": "03-kontak-darurat-tombol-panik",
+      "id": "4cb2f31dc04543c4966dcdaaaf77f831",
+      "name": "projects/17798211302150374564/screens/4cb2f31dc04543c4966dcdaaaf77f831",
+      "title": "Kontak Darurat & Penyelamat",
+      "width": "2560",
+      "height": "3174",
+      "htmlBytes": 27959,
+      "pngBytes": 605973
+    },
+    {
+      "slug": "04-statistik-bencana-kalsel",
+      "id": "4a9b3c390ae54313a1fedbd20b5087cf",
+      "name": "projects/17798211302150374564/screens/4a9b3c390ae54313a1fedbd20b5087cf",
+      "title": "Statistik Bencana Kalimantan Selatan - SIAGA KITA",
+      "width": "2560",
+      "height": "3020",
+      "htmlBytes": 30315,
+      "pngBytes": 542356
+    },
+    {
+      "slug": "05-berita-utama-bmkg",
+      "id": "3dd1df01ff9f432097615600b02c14fa",
+      "name": "projects/17798211302150374564/screens/3dd1df01ff9f432097615600b02c14fa",
+      "title": "Informasi & Berita Terkini - SIAGA KITA",
+      "width": "2560",
+      "height": "4270",
+      "htmlBytes": 30832,
+      "pngBytes": 1201814
+    },
+    {
+      "slug": "06-dashboard-admin-bpbd",
+      "id": "0dec8c5bddc3470cae02ce7c44fdc120",
+      "name": "projects/17798211302150374564/screens/0dec8c5bddc3470cae02ce7c44fdc120",
+      "title": "Dashboard Admin BPBD - SIAGA KITA",
+      "width": "2560",
+      "height": "3564",
+      "htmlBytes": 31353,
+      "pngBytes": 769485
+    }
+  ]
+}

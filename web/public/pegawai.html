@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Pegawai Lapangan BPBD — SIAGA KITA Kalimantan Selatan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <main class="sk-container" id="main-content">
+    <div id="pegGate" style="display:none;"></div>
+
+    <div id="pegDash" style="display:none;">
+      <div id="pegAlert" aria-live="polite"></div>
+
+      <div class="sk-section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="sk-role-pill role-pegawai" style="margin-bottom:8px;">🦺 Level 2 · Pegawai / Petugas Lapangan BPBD</span>
+          <h1 style="margin:0;font-size:1.78rem;font-weight:800;" id="pHeading">Panel Operasional Pegawai BPBD</h1>
+          <p style="margin:4px 0 0;color:var(--sk-text-muted);font-size:0.9rem;" id="pSub">Verifikasi laporan lapangan, perbarui pembacaan TMA sungai, okupansi posko, dan titik kejadian aktif.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="sk-btn sk-btn-outline" href="/live">Buka Live Monitor</a>
+          <button type="button" class="sk-btn sk-btn-crimson" id="btnPegLogout">Keluar</button>
+        </div>
+      </div>
+
+      <div class="sk-alert sk-alert-info" style="margin-bottom:18px;">
+        🛡️ <span><strong>Batasan Hak Akses Pegawai:</strong> Anda dapat memverifikasi laporan, memperbarui TMA sungai, kapasitas posko, dan titik bencana aktif. Penghapusan permanen data, kelola jenis simbol, serta manajemen akun hanya dapat dilakukan oleh <strong>Level 3 (Administrator)</strong>.</span>
+      </div>
+
+      <section class="sk-admin-kpis" data-reveal>
+        <div class="sk-admin-kpi kpi-amber"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Laporan Menunggu</div><div class="sk-admin-kpi-val" id="pkMenunggu">0</div></div>
+        <div class="sk-admin-kpi kpi-red"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Sungai Siaga / Awas</div><div class="sk-admin-kpi-val" id="pkSungai">0</div></div>
+        <div class="sk-admin-kpi kpi-green"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Posko Evakuasi Buka</div><div class="sk-admin-kpi-val" id="pkPosko">0</div></div>
+        <div class="sk-admin-kpi"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Bencana Aktif</div><div class="sk-admin-kpi-val" id="pkAktif">0</div></div>
+      </section>
+
+      <div class="sk-chips" id="pegTabs" role="tablist" aria-label="Menu operasional pegawai">
+        <button type="button" class="sk-chip active" role="tab" aria-selected="true" data-tab="laporan">📢 Verifikasi Laporan</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="sungai">🌊 Update TMA Sungai</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="evakuasi">🏕️ Operasional Posko</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="bencana">🚨 Titik Lapangan</button>
+      </div>
+
+      <!-- TAB 1: VERIFIKASI LAPORAN (NO DELETE) -->
+      <section id="ptab-laporan">
+        <div class="sk-search-row">
+          <label for="pegSearchLap" class="sr-only">Cari laporan</label>
+          <input class="sk-input" id="pegSearchLap" placeholder="🔍 Cari kode, lokasi, kabupaten, atau nama pelapor…">
+          <div class="sk-chips" id="pegLapFilter" style="margin:0;">
+            <button type="button" class="sk-chip active" data-s="semua">Semua</button>
+            <button type="button" class="sk-chip" data-s="menunggu">Menunggu</button>
+            <button type="button" class="sk-chip" data-s="diverifikasi">Diverifikasi</button>
+            <button type="button" class="sk-chip" data-s="ditindaklanjuti">Ditindaklanjuti</button>
+            <button type="button" class="sk-chip" data-s="selesai">Selesai</button>
+          </div>
+        </div>
+        <div id="pegLaporanList" style="display:grid;gap:14px;"></div>
+      </section>
+
+      <!-- TAB 2: TMA SUNGAI REAL-TIME -->
+      <section id="ptab-sungai" style="display:none;">
+        <div class="sk-news-grid" id="pegSungaiGrid"></div>
+      </section>
+
+      <!-- TAB 3: OPERASIONAL POSKO EVAKUASI (NO DELETE) -->
+      <section id="ptab-evakuasi" style="display:none;">
+        <div class="sk-card">
+          <h2 style="margin:0 0 12px;font-size:1.14rem;">Update Okupansi &amp; Status Posko Evakuasi</h2>
+          <div class="sk-table-wrap">
+            <table class="sk-table">
+              <thead><tr><th>Posko &amp; Wilayah</th><th>Status</th><th>Terisi</th><th>Kapasitas</th><th>Aksi</th></tr></thead>
+              <tbody id="pegEvakBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TITIK BENCANA LAPANGAN (CREATE/EDIT/TOGGLE — NO DELETE) -->
+      <section id="ptab-bencana" style="display:none;">
+        <form class="sk-card" id="pegBencanaForm" style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="margin:0;font-size:1.14rem;" id="pbfHead">+ Laporkan Titik Bencana Lapangan</h2>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" id="pbfCancel" style="display:none;">Batal Edit</button>
+          </div>
+          <input type="hidden" id="pbfId" value="">
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="pbfJenis">Jenis Bencana</label><select class="sk-select" id="pbfJenis"></select></div>
+            <div class="sk-field"><label class="sk-label" for="pbfJudul">Judul Kejadian</label><input class="sk-input" id="pbfJudul" required placeholder="Contoh: Luapan Sungai Martapura"></div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="pbfKab">Kabupaten/Kota</label><select class="sk-select" id="pbfKab"></select></div>
+            <div class="sk-field"><label class="sk-label" for="pbfLokasi">Lokasi Detail</label><input class="sk-input" id="pbfLokasi" placeholder="Alamat / Kecamatan"></div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field"><label class="sk-label" for="pbfRad">Radius (km)</label><input class="sk-input" id="pbfRad" type="number" step="0.5" min="0.5" max="100" value="3"></div>
+            <div class="sk-field"><label class="sk-label" for="pbfTingkat">Tingkat Siaga</label><select class="sk-select" id="pbfTingkat"><option value="waspada">Waspada</option><option value="siaga">Siaga</option><option value="awas">Awas</option></select></div>
+          </div>
+          <div class="sk-field"><label class="sk-label" for="pbfDes">Deskripsi Lapangan</label><textarea class="sk-textarea" id="pbfDes" rows="2"></textarea></div>
+          <div class="sk-field">
+            <span class="sk-label">Klik Peta untuk Koordinat Lapangan</span>
+            <div class="sk-pick-map-wrap"><div class="sk-pinpoint-tag" id="pegPinLbl">Klik Peta (-3.3186, 114.5944)</div><div id="pegMap" class="sk-map-sm"></div></div>
+            <input type="hidden" id="pbfLat" value="-3.3186"><input type="hidden" id="pbfLng" value="114.5944">
+          </div>
+          <button type="submit" class="sk-btn sk-btn-navy" id="pbfSubmit">Simpan Titik Lapangan</button>
+        </form>
+
+        <div class="sk-card">
+          <div class="sk-table-wrap">
+            <table class="sk-table">
+              <thead><tr><th>Jenis</th><th>Judul &amp; Wilayah</th><th>Tingkat</th><th>Status</th><th>Aksi Pegawai</th></tr></thead>
+              <tbody id="pegBencanaBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/pegawai");
+
+    let ov = null, lapFilter = "semua", lapQuery = "", pegMap = null, pegMarker = null;
+    const WARNA = { normal: "#0C7A43", waspada: "#CA8A04", siaga: "#D97706", awas: "#C81E25" };
+
+    document.getElementById("btnPegLogout").onclick = () => SIAGA.logout();
+
+    function setPegPin(lat, lng) {
+      document.getElementById("pbfLat").value = (+lat).toFixed(6);
+      document.getElementById("pbfLng").value = (+lng).toFixed(6);
+      document.getElementById("pegPinLbl").textContent = `Titik: ${(+lat).toFixed(4)}, ${(+lng).toFixed(4)}`;
+      if (pegMarker) pegMarker.setLatLng([lat, lng]);
+    }
+
+    function initPegMap() {
+      if (pegMap) { setTimeout(() => pegMap.invalidateSize(), 60); return; }
+      pegMap = L.map("pegMap", { preferCanvas: true }).setView([-3.3186, 114.5944], 9);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(pegMap);
+      pegMarker = L.marker([-3.3186, 114.5944]).addTo(pegMap);
+      pegMap.on("click", (e) => setPegPin(e.latlng.lat, e.latlng.lng));
+      setTimeout(() => pegMap.invalidateSize(), 80);
+    }
+
+    document.querySelectorAll("#pegTabs .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#pegTabs .sk-chip").forEach((x) => {
+          x.classList.remove("active");
+          x.setAttribute("aria-selected", "false");
+        });
+        b.classList.add("active");
+        b.setAttribute("aria-selected", "true");
+        ["laporan", "sungai", "evakuasi", "bencana"].forEach((t) => {
+          document.getElementById(`ptab-${t}`).style.display = b.dataset.tab === t ? "block" : "none";
+        });
+        if (b.dataset.tab === "bencana") initPegMap();
+      };
+    });
+
+    document.querySelectorAll("#pegLapFilter .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#pegLapFilter .sk-chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        lapFilter = b.dataset.s;
+        renderLap();
+      };
+    });
+
+    document.getElementById("pegSearchLap").addEventListener("input", SIAGA.debounce((e) => {
+      lapQuery = e.target.value.trim().toLowerCase();
+      renderLap();
+    }, 140));
+
+    function renderLap() {
+      if (!ov) return;
+      const list = ov.laporan.filter((l) => {
+        if (lapFilter !== "semua" && l.status !== lapFilter) return false;
+        if (!lapQuery) return true;
+        return `${l.kode} ${l.nama} ${l.kabupaten} ${l.lokasi} ${l.nama_jenis}`.toLowerCase().includes(lapQuery);
+      });
+      document.getElementById("pegLaporanList").innerHTML = list.map((r) => `
+        <article class="sk-card">
+          <div class="sk-section-head" style="margin-bottom:8px;">
+            <div>
+              <strong>${SIAGA.esc(r.kode)} · ${SIAGA.esc(r.ikon)} ${SIAGA.esc(r.nama_jenis)}</strong>
+              <span style="font-size:0.82rem;color:var(--sk-text-subtle)"> · ${SIAGA.esc(r.created_at)}</span>
+            </div>
+            <span class="sk-badge sk-badge-${SIAGA.esc(r.status)}">${SIAGA.esc(r.status)}</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:0.87rem;">
+            <strong>Pelapor:</strong> ${SIAGA.esc(r.nama)} (${SIAGA.esc(r.telp)}) ·
+            <strong>Wilayah:</strong> ${SIAGA.esc(r.kabupaten)} — ${SIAGA.esc(r.lokasi)} ·
+            <a class="sk-link-more" href="https://www.google.com/maps?q=${r.lat},${r.lng}" target="_blank" rel="noopener noreferrer">Peta ↗</a>
+          </p>
+          <p style="margin:0 0 10px;color:var(--sk-text-muted);font-size:0.88rem;">${SIAGA.esc(r.deskripsi)}</p>
+          <div class="sk-field-row" style="margin-bottom:10px;">
+            <div>
+              <label class="sk-label" for="pst-${r.id}">Status Tindak Lanjut</label>
+              <select class="sk-select" id="pst-${r.id}">
+                ${["menunggu", "diverifikasi", "ditindaklanjuti", "selesai"].map((s) => `<option value="${s}" ${s === r.status ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="sk-label" for="pct-${r.id}">Catatan Petugas Lapangan</label>
+              <input class="sk-input" id="pct-${r.id}" value="${SIAGA.esc(r.catatan)}" placeholder="Catat hasil pengecekan TRC…">
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="pegSaveLap(${r.id})">Simpan Verifikasi</button>
+            <small style="color:var(--sk-text-subtle)">Hapus permanen hanya oleh Admin</small>
+          </div>
+        </article>`).join("") || '<div class="sk-card">Tidak ada laporan cocok dengan filter/pencarian.</div>';
+    }
+
+    function renderSungai() {
+      document.getElementById("pegSungaiGrid").innerHTML = (ov.sungai || []).map((s) => {
+        const col = WARNA[s.status] || "#0C7A43";
+        return `<article class="sk-card" id="sg-card-${s.id}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <div>
+              <strong style="font-size:1.05rem;">${SIAGA.esc(s.nama)}</strong>
+              <small style="display:block;color:var(--sk-text-subtle)">${SIAGA.esc(s.pos)} · Siaga ${s.siagaCm} cm / Awas ${s.awasCm} cm</small>
+            </div>
+            <span class="sk-badge sk-badge-${SIAGA.esc(s.status)}" id="sg-badge-${s.id}">${SIAGA.esc(s.status)}</span>
+          </div>
+          <div id="sg-spark-${s.id}" style="margin:6px 0 10px;">${SIAGA.riverSparklineSvg(s.riwayat, s.siagaCm, s.awasCm, col)}</div>
+          <div class="sk-field">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label class="sk-label" for="sg-range-${s.id}" style="margin:0;">Tinggi Muka Air (cm)</label>
+              <strong class="tabular" id="sg-lbl-${s.id}" style="font-size:1.2rem;color:${col}">${s.tinggiCm} cm</strong>
+            </div>
+            <input class="sk-range" id="sg-range-${s.id}" type="range" min="40" max="350" value="${s.tinggiCm}" oninput="previewSungai(${s.id}, this.value)">
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field">
+              <label class="sk-label" for="sg-st-${s.id}">Status</label>
+              <select class="sk-select" id="sg-st-${s.id}">
+                ${["normal", "waspada", "siaga", "awas"].map((st) => `<option value="${st}" ${st === s.status ? "selected" : ""}>${st.toUpperCase()}</option>`).join("")}
+              </select>
+            </div>
+            <div class="sk-field">
+              <label class="sk-label" for="sg-tr-${s.id}">Tren Aliran</label>
+              <input class="sk-input" id="sg-tr-${s.id}" value="${SIAGA.esc(s.tren)}" maxlength="30">
+            </div>
+          </div>
+          <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="saveSungai(${s.id})">Simpan Pembacaan TMA</button>
+        </article>`;
+      }).join("");
+    }
+
+    window.previewSungai = (id, val) => {
+      const s = ov?.sungai?.find((x) => x.id === id);
+      if (!s) return;
+      const cm = Number(val);
+      const autoSt = cm >= s.awasCm ? "awas" : cm >= s.siagaCm ? "siaga" : cm >= s.normalCm + 30 ? "waspada" : "normal";
+      const col = WARNA[autoSt] || "#0C7A43";
+      document.getElementById(`sg-lbl-${id}`).textContent = `${cm} cm`;
+      document.getElementById(`sg-lbl-${id}`).style.color = col;
+      document.getElementById(`sg-st-${id}`).value = autoSt;
+      const previewArr = [...(s.riwayat || []).slice(-6), cm];
+      document.getElementById(`sg-spark-${id}`).innerHTML = SIAGA.riverSparklineSvg(previewArr, s.siagaCm, s.awasCm, col);
+    };
+
+    window.saveSungai = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/pegawai/sungai/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tinggiCm: Number(document.getElementById(`sg-range-${id}`).value),
+            status: document.getElementById(`sg-st-${id}`).value,
+            tren: document.getElementById(`sg-tr-${id}`).value.trim(),
+          }),
+        });
+        SIAGA.toast("Pembacaan TMA sungai diperbarui & langsung tampil di halaman publik!");
+        await loadPegawai();
+      } catch (err) {
+        SIAGA.toast(err.message, "err");
+      }
+    };
+
+    window.pegSaveLap = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/pegawai/laporan/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: document.getElementById(`pst-${id}`).value,
+            catatan: document.getElementById(`pct-${id}`).value,
+          }),
+        });
+        SIAGA.toast("Verifikasi laporan tersimpan!");
+        await loadPegawai();
+      } catch (err) { SIAGA.toast(err.message, "err"); }
+    };
+
+    window.pegSaveEvak = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/pegawai/evakuasi/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: document.getElementById(`pev-st-${id}`).value,
+            terisi: Number(document.getElementById(`pev-ter-${id}`).value),
+            kapasitas: Number(document.getElementById(`pev-kap-${id}`).value),
+          }),
+        });
+        SIAGA.toast("Data okupansi posko diperbarui!");
+        await loadPegawai();
+      } catch (err) { SIAGA.toast(err.message, "err"); }
+    };
+
+    window.pegEditBencana = (id) => {
+      const b = ov?.bencana?.find((x) => x.id === id);
+      if (!b) return;
+      initPegMap();
+      document.getElementById("pbfId").value = String(b.id);
+      document.getElementById("pbfJenis").value = String(b.jenis_id);
+      document.getElementById("pbfJudul").value = b.judul;
+      document.getElementById("pbfKab").value = b.kabupaten;
+      document.getElementById("pbfLokasi").value = b.lokasi;
+      document.getElementById("pbfRad").value = b.radius_km;
+      document.getElementById("pbfTingkat").value = b.tingkat;
+      document.getElementById("pbfDes").value = b.deskripsi;
+      setPegPin(b.lat, b.lng);
+      pegMap?.setView([b.lat, b.lng], 11);
+      document.getElementById("pbfHead").textContent = `Edit Titik Lapangan #${b.id}`;
+      document.getElementById("pbfSubmit").textContent = "Simpan Perubahan";
+      document.getElementById("pbfCancel").style.display = "inline-flex";
+      document.getElementById("pegBencanaForm").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.pegToggleBencana = async (id) => {
+      try {
+        await SIAGA.apiJson(`/api/pegawai/bencana/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ toggleAktif: true }),
+        });
+        SIAGA.toast("Status aktif titik bencana diperbarui.");
+        await loadPegawai();
+      } catch (err) { SIAGA.toast(err.message, "err"); }
+    };
+
+    function resetPegBencana() {
+      document.getElementById("pegBencanaForm").reset();
+      document.getElementById("pbfId").value = "";
+      document.getElementById("pbfHead").textContent = "+ Laporkan Titik Bencana Lapangan";
+      document.getElementById("pbfSubmit").textContent = "Simpan Titik Lapangan";
+      document.getElementById("pbfCancel").style.display = "none";
+      setPegPin(-3.3186, 114.5944);
+    }
+    document.getElementById("pbfCancel").onclick = resetPegBencana;
+
+    document.getElementById("pegBencanaForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("pbfId").value;
+      const payload = {
+        jenis_id: Number(document.getElementById("pbfJenis").value),
+        judul: document.getElementById("pbfJudul").value.trim(),
+        kabupaten: document.getElementById("pbfKab").value,
+        lokasi: document.getElementById("pbfLokasi").value.trim(),
+        radius_km: Number(document.getElementById("pbfRad").value || 3),
+        tingkat: document.getElementById("pbfTingkat").value,
+        deskripsi: document.getElementById("pbfDes").value.trim(),
+        lat: Number(document.getElementById("pbfLat").value),
+        lng: Number(document.getElementById("pbfLng").value),
+      };
+      try {
+        await SIAGA.apiJson(editId ? `/api/pegawai/bencana/${editId}` : "/api/pegawai/bencana", {
+          method: editId ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        SIAGA.toast(editId ? "Titik bencana diperbarui!" : "Titik bencana lapangan ditambahkan!");
+        resetPegBencana();
+        await loadPegawai();
+      } catch (err) { SIAGA.toast(err.message, "err"); }
+    };
+
+    async function loadPegawai() {
+      const gate = document.getElementById("pegGate");
+      const dash = document.getElementById("pegDash");
+      try {
+        ov = await SIAGA.apiJson("/api/pegawai/overview");
+        gate.style.display = "none";
+        dash.style.display = "block";
+        document.getElementById("pHeading").textContent = `Halo, ${ov.user.nama}`;
+        document.getElementById("pSub").textContent = `${ov.user.unit} · Wilayah ${ov.user.kabupaten} · Hak Akses Operasional Lapangan`;
+
+        const sungaiAlert = (ov.sungai || []).filter((s) => s.status === "siaga" || s.status === "awas").length;
+        SIAGA.animateNumber(document.getElementById("pkMenunggu"), ov.kpi.menunggu);
+        SIAGA.animateNumber(document.getElementById("pkSungai"), sungaiAlert);
+        SIAGA.animateNumber(document.getElementById("pkPosko"), ov.kpi.poskoSiap);
+        SIAGA.animateNumber(document.getElementById("pkAktif"), ov.kpi.bencanaAktif);
+
+        document.getElementById("pbfJenis").innerHTML = ov.jenis.map((j) => `<option value="${j.id}">${SIAGA.esc(j.ikon)} ${SIAGA.esc(j.nama)}</option>`).join("");
+        document.getElementById("pbfKab").innerHTML = ov.kabupaten.map((k) => `<option value="${SIAGA.esc(k.nama)}">${SIAGA.esc(k.nama)}</option>`).join("");
+
+        document.getElementById("pegEvakBody").innerHTML = (ov.evakuasi || []).map((e) => `
+          <tr>
+            <td><strong>${SIAGA.esc(e.nama)}</strong><br><small style="color:var(--sk-text-subtle)">${SIAGA.esc(e.kategori)} · ${SIAGA.esc(e.kabupaten)}</small></td>
+            <td>
+              <select class="sk-select" id="pev-st-${e.id}" aria-label="Status posko" style="min-width:120px">
+                ${["buka", "penuh", "menunggu", "tutup"].map((s) => `<option value="${s}" ${s === e.status ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}
+              </select>
+            </td>
+            <td><input class="sk-input" id="pev-ter-${e.id}" aria-label="Terisi" type="number" min="0" value="${e.terisi}" style="width:90px"></td>
+            <td><input class="sk-input" id="pev-kap-${e.id}" aria-label="Kapasitas" type="number" min="10" value="${e.kapasitas}" style="width:90px"></td>
+            <td><button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="pegSaveEvak(${e.id})">Simpan</button></td>
+          </tr>`).join("");
+
+        document.getElementById("pegBencanaBody").innerHTML = ov.bencana.map((b) => `
+          <tr>
+            <td style="font-size:1.3rem">${SIAGA.esc(b.ikon)}</td>
+            <td><strong>${SIAGA.esc(b.judul)}</strong><br><small style="color:var(--sk-text-subtle)">${SIAGA.esc(b.kabupaten)} · ${SIAGA.esc(b.lokasi)}</small></td>
+            <td><span class="sk-badge sk-badge-${SIAGA.esc(b.tingkat)}">${SIAGA.esc(b.tingkat)}</span></td>
+            <td><span class="sk-badge ${b.aktif ? "sk-badge-green" : "sk-badge-menunggu"}">${b.aktif ? "Aktif" : "Nonaktif"}</span></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-navy" onclick="pegEditBencana(${b.id})">Ubah</button>
+              <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost" onclick="pegToggleBencana(${b.id})">Aktif/Nonaktif</button>
+            </td>
+          </tr>`).join("");
+
+        renderLap();
+        renderSungai();
+        SIAGA.initReveal();
+      } catch (err) {
+        dash.style.display = "none";
+        gate.style.display = "block";
+        const is403 = err.status === 403;
+        gate.innerHTML = `
+          <div class="sk-denied-card">
+            <div style="font-size:2.4rem;margin-bottom:8px;">${is403 ? "⛔" : "🔐"}</div>
+            <h1 style="margin:0 0 8px;font-size:1.45rem;">${is403 ? "403 — Akses Khusus Pegawai BPBD" : "Masuk Diperlukan"}</h1>
+            <p style="margin:0 0 18px;color:var(--sk-text-muted);">${SIAGA.esc(err.message)}</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              ${is403 ? '<a class="sk-btn sk-btn-green" href="/akun">Kembali ke Portal Pengguna</a>' : '<a class="sk-btn sk-btn-navy" href="/masuk">Masuk Akun Pegawai →</a>'}
+              <a class="sk-btn sk-btn-outline" href="/">Beranda Publik</a>
+            </div>
+          </div>`;
+      }
+    }
+
+    loadPegawai();
+  </script>
+</body>
+</html>

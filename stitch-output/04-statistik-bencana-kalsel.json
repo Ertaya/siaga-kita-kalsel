@@ -1,0 +1,82 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Siaga Kita - Kalimantan Selatan",
+                "theme": {
+                  "bodyFont": "PLUS_JAKARTA_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#C81E25",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "labelFont": "PLUS_JAKARTA_SANS",
+                  "overrideNeutralColor": "#F7F6F1",
+                  "overridePrimaryColor": "#C81E25",
+                  "overrideSecondaryColor": "#163C60",
+                  "overrideTertiaryColor": "#0C7A43",
+                  "roundness": "ROUND_TWELVE"
+                }
+              },
+              "name": "assets/7335549754570861608",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "3020",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/660d6a08396846f8bb8c16275947ff39:download",
+              "mimeType": "text/html",
+              "name": "projects/17798211302150374564/files/660d6a08396846f8bb8c16275947ff39"
+            },
+            "id": "4a9b3c390ae54313a1fedbd20b5087cf",
+            "name": "projects/17798211302150374564/screens/4a9b3c390ae54313a1fedbd20b5087cf",
+            "prompt": "Desktop web analytics page (1440px) \"Statistik Bencana Kalimantan Selatan\" for \"SIAGA KITA\" on warm off-white canvas (#F7F6F1).\n\nAll text and months strictly in clean Bahasa Indonesia.\n\nMAIN CONTAINER (max-width 1200px mx-auto px-6 py-8):\n- Header row:\n  - Left: Bold page title \"Statistik Bencana Kalimantan Selatan\" (text-2xl or text-3xl font-bold text-slate-900) and subtitle \"Rekapitulasi data pelaporan, verifikasi lapangan, dan tindak lanjut insiden di 13 Kabupaten/Kota Kalimantan Selatan.\"\n  - Right: Navy soft badge \"Periode 12 Bulan Terakhir\" with subtle calendar or check icon, styled with bg-[#EBF1F7] text-[#163C60] font-medium px-4 py-2 rounded-full border border-[#D5E1ED].\n\n- Top Row (2 equal-height white rounded-2xl cards with p-6 shadow-sm border border-slate-100 flex-1, 24px gap, grid grid-cols-2):\n  - Left Card:\n    - Card header: Title \"Laporan Berdasarkan Kabupaten/Kota\" (font-semibold text-slate-800 text-lg) with subtitle \"Jumlah total laporan bencana terverifikasi per wilayah\".\n    - Chart visual: High-fidelity clean vertical bar chart in solid Civic Navy (#163C60) with subtle horizontal gridlines (dashed/solid light slate lines at 100, 80, 60, 40, 20, 0), clean bars with rounded top corners, exact values above bars, across 8 key regions:\n      - Banjarmasin (94 lap.)\n      - Banjar (82 lap.)\n      - Banjarbaru (58 lap.)\n      - Barito Kuala (47 lap.)\n      - Tanah Laut (39 lap.)\n      - HST (Hulu Sungai Tengah) (35 lap.)\n      - Tabalong (28 lap.)\n      - Kotabaru (21 lap.)\n    - Clean horizontal x-axis labels with slight rotation or clean abbreviation, nice hover states.\n\n  - Right Card:\n    - Card header: Title \"Laporan Berdasarkan Jenis Bencana\" (font-semibold text-slate-800 text-lg) with subtitle \"Proporsi insiden bencana alam yang tercatat\".\n    - Chart visual: Multi-color donut/pie chart rendered using SVG with clean segments:\n      - Banjir: Civic Navy (#163C60) - 48% (143 lap.)\n      - Karhutla: Crimson (#C81E25) - 24% (71 lap.)\n      - Tanah Longsor: Emerald (#0C7A43) - 14% (42 lap.)\n      - Puting Beliung: Amber (#D97706) - 9% (27 lap.)\n      - Banjir Rob: Blue (#0284C7) - 5% (14 lap.)\n    - Center of donut has total summary \"297 Total\".\n    - Inline right-side legend with colored indicator dots, category name, percentage badge, and exact count formatted cleanly.\n\n- Bottom Row (2-column asymmetric split: 62% left, 38% right, 24px gap):\n  - Left Card (White rounded-2xl p-6 shadow-sm border border-slate-100):\n    - Card header: Title \"Data Bulanan\" (font-semibold text-slate-800 text-lg) and export / filter indicator \"Semester I (Januari - Juni 2025)\".\n    - Clean data table with light header background (#EEF1F6 rounded-xl):\n      Columns: \"Bulan\", \"Total Laporan\", \"Selesai\", \"Dalam Proses\".\n      Rows strictly in Bahasa Indonesia with tabular numerals, padding, and subtle dividing borders:\n      - Januari: 68 total | Selesai: 62 (emerald text #0C7A43 font-semibold) | Dalam Proses: 6 (amber text #D97706 font-medium)\n      - Februari: 54 total | Selesai: 50 (emerald #0C7A43) | Dalam Proses: 4 (amber #D97706)\n      - Maret: 45 total | Selesai: 41 (emerald #0C7A43) | Dalam Proses: 4 (amber #D97706)\n      - April: 38 total | Selesai: 35 (emerald #0C7A43) | Dalam Proses: 3 (amber #D97706)\n      - Mei: 42 total | Selesai: 39 (emerald #0C7A43) | Dalam Proses: 3 (amber #D97706)\n      - Juni: 50 total | Selesai: 46 (emerald #0C7A43) | Dalam Proses: 4 (amber #D97706)\n    - Table footer summary with total count and verification rate badge (91.2% Tingkat Penyelesaian).\n\n  - Right Column (2 stacked soft cool-gray #EEF1F6 rounded-2xl KPI summary cards, each p-6 border border-[#E2E7EF] flex flex-col justify-between gap-4):\n    - Top Card:\n      - Header: \"Ringkasan Laporan Akumulatif\" with small verified badge.\n      - 3 KPI metric columns with crisp typography:\n        - \"297\" (text-3xl font-bold text-slate-900) -> \"Laporan Terverifikasi\" (text-xs text-slate-600 font-medium)\n        - \"24\" (text-3xl font-bold text-amber-600) -> \"Dalam Penanganan\" (text-xs text-slate-600 font-medium)\n        - \"56\" (text-3xl font-bold text-emerald-600) -> \"Selesai\" (text-xs text-slate-600 font-medium)\n      - Footnote: \"Pusdalops BPBD Kalsel merespons laporan rata-rata < 7 menit.\"\n    - Bottom Card:\n      - Header: \"Status Operasional Lapangan\" with live pulse indicator.\n      - 3 KPI metric columns:\n        - \"6\" (text-3xl font-bold text-[#C81E25] crimson) -> \"Bencana Aktif\" (text-xs text-slate-600 font-medium)\n        - \"14\" (text-3xl font-bold text-[#D97706] amber) -> \"Menunggu Verifikasi\" (text-xs text-slate-600 font-medium)\n        - \"13\" (text-3xl font-bold text-[#163C60] navy) -> \"Kab/Kota Terpantau\" (text-xs text-slate-600 font-medium)\n      - Footnote: \"Pemutakhiran berkala otomatis setiap 15 menit dari BMKG & posko terpadu.\"\n\nEnsure high fidelity visual polish, consistent spacing, clean Tailwind styles, warm off-white #F7F6F1 background canvas, and seamless integration with the SIAGA KITA design language.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/78159d2ffffe4b46ac52f7fca498503e:download",
+              "name": "projects/17798211302150374564/files/78159d2ffffe4b46ac52f7fca498503e"
+            },
+            "theme": {
+              "bodyFont": "PLUS_JAKARTA_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#C81E25",
+              "headlineFont": "PLUS_JAKARTA_SANS",
+              "labelFont": "PLUS_JAKARTA_SANS",
+              "overrideNeutralColor": "#F7F6F1",
+              "overridePrimaryColor": "#C81E25",
+              "overrideSecondaryColor": "#163C60",
+              "overrideTertiaryColor": "#0C7A43",
+              "roundness": "ROUND_TWELVE"
+            },
+            "title": "Statistik Bencana Kalimantan Selatan - SIAGA KITA",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "Halaman analitik desktop **\"Statistik Bencana Kalimantan Selatan\"** untuk portal SIAGA KITA telah selesai dibuat dengan spesifikasi yang diminta:\n\n### Sorotan Desain & Struktur:\n1. **Navigasi & Kanvas Konsisten:**\n   - Kanvas dengan latar *warm off-white* (`#F7F6F1`).\n   - Navbar resmi SIAGA KITA dengan status aktif bergaris bawah merah pada menu **\"Statistik\"**, serta tombol **\"Login Admin\"** di sisi kanan.\n2. **Header Kontainer Utama (Maks. 1200px):**\n   - Judul tebal *\"Statistik Bencana Kalimantan Selatan\"* dengan deskripsi rekapitulasi data 13 Kabupaten/Kota Kalsel.\n   - Badge navy lembut *\"Periode 12 Bulan Terakhir (2024–2025)\"* di sudut kanan atas.\n3. **Baris Atas (2 Kartu Putih Bersebelahan):**\n   - **Grafik Batang Kabupaten/Kota:** Menampilkan visualisasi batang vertikal warna *Civic Navy* (`#163C60`) dengan garis kisi horizontal untuk Banjarmasin, Banjar, Banjarbaru, Barito Kuala, Tanah Laut, HST, Tabalong, dan Kotabaru.\n   - **Diagram Donat/Pie Jenis Bencana:** Menampilkan proporsi insiden bencana alam (Banjir `#163C60`, Karhutla `#C81E25`, Tanah Longsor `#0C7A43`, Puting Beliung `#D97706`, dan Banjir Rob `#0284C7`) lengkap dengan label total 297 laporan dan legenda data di sisi kanan.\n4. **Baris Bawah (Tata Letak Asimetris 62% : 38%):**\n   - **Tabel Data Bulanan:** Header tabel bertema `#EEF1F6` memuat kolom *Bulan*, *Total Laporan*, *Selesai* (hijau emerald `#0C7A43`), dan *Dalam Proses* (kuning amber `#D97706`) untuk periode Januari hingga Juni 2025, ditutup ringkasan efisiensi 91.2%.\n   - **Kolom Ringkasan KPI (2 Kartu Tumpuk Berwarna Lembut `#EEF1F6`):**\n     - Kartu Atas: Ringkasan Akumulatif (297 Terverifikasi, 24 Dalam Penanganan, 56 Selesai).\n     - Kartu Bawah: Status Operasional Lapangan (6 Bencana Aktif dengan warna *crimson*, 14 Menunggu Verifikasi dengan warna *amber*, dan 13 Kab/Kota Terpantau dengan warna *navy*).\n   - Dilengkapi kartu integrasi satelit LAPAN-BRIN & sensor TMA dengan tombol aksi unduh laporan PDF."
+    },
+    {
+      "suggestion": "Tambahkan filter interaktif dropdown per tahun dan kuartal"
+    },
+    {
+      "suggestion": "Buat versi modal detail saat salah satu batang kabupaten diklik"
+    },
+    {
+      "suggestion": "Buat halaman laporan rincian per posko pengungsian"
+    }
+  ],
+  "projectId": "17798211302150374564",
+  "sessionId": "16348034957692418267"
+}

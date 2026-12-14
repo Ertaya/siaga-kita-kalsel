@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>SIAGA KITA - Tanggap Bencana Kalimantan Selatan</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{"primary":"#C81E25","primary-hover":"#A8161C","primary-soft":"#FDE2E0","primary-surface":"#FEF0EF","secondary":"#163C60","secondary-hover":"#102D49","secondary-soft":"#E9EEF4","accent-gold":"#C99A49","background":"#F7F6F1","surface":"#FFFFFF","surface-muted":"#EEF1F6","text-primary":"#111827","text-secondary":"#4B5563","border":"#E2E6EC","status-awas":"#C81E25","status-siaga":"#D97706","status-waspada":"#B45309","status-selesai":"#0C7A43","status-diverifikasi":"#163C60"},borderRadius:{"sm":"8px","md":"12px","lg":"16px","xl":"20px","pill":"9999px"},spacing:{"xs":"4px","sm":"8px","md":"16px","lg":"24px","xl":"32px","xxl":"48px"}}}};</script></head><body class="bg-background font-['Plus_Jakarta_Sans'] text-text-primary antialiased min-h-screen flex flex-col"><header class="fixed top-0 inset-x-0 z-50 bg-surface/95 backdrop-blur-md border-b border-border shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-[72px] max-w-[1240px] mx-auto px-4 lg:px-6 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><div class="w-10 h-10 rounded-md bg-primary-surface border border-primary/20 flex items-center justify-center text-primary shadow-sm"><span class="material-symbols-outlined text-[24px]">emergency_home</span></div><div class="flex flex-col"><span class="text-base lg:text-lg font-extrabold tracking-tight text-primary leading-none">SIAGA KITA</span><span class="text-[11px] font-medium text-text-secondary tracking-wide uppercase mt-1">Provinsi Kalimantan Selatan</span></div></div><nav class="hidden lg:flex items-center gap-7 h-full" data-active-classes="text-primary font-bold border-b-2 border-primary"><a class="h-full inline-flex items-center text-sm font-semibold text-text-secondary hover:text-primary transition-colors border-b-2 border-transparent" data-path="beranda" href="#">Beranda</a><a class="h-full inline-flex items-center text-sm font-semibold text-text-secondary hover:text-primary transition-colors border-b-2 border-transparent" data-path="peta-bencana" href="#">Peta Bencana</a><a class="h-full inline-flex items-center text-sm font-semibold text-text-secondary hover:text-primary transition-colors border-b-2 border-transparent" data-path="kirim-laporan" href="#">Kirim Laporan</a><a class="h-full inline-flex items-center text-sm font-semibold text-text-secondary hover:text-primary transition-colors border-b-2 border-transparent" data-path="berita-utama" href="#">Berita Utama</a><a class="h-full inline-flex items-center text-sm font-semibold text-text-secondary hover:text-primary transition-colors border-b-2 border-transparent" data-path="kontak-darurat" href="#">Kontak Darurat</a><a aria-current="page" class="h-full inline-flex items-center transition-colors text-primary font-bold border-b-2 border-primary" data-path="statistik" href="#">Statistik</a></nav><div class="flex items-center gap-3 shrink-0"><a class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-border hover:border-primary text-xs font-semibold text-text-secondary hover:text-primary rounded-md transition-all bg-surface hover:bg-primary-surface" data-path="login-admin" href="#">Login Admin</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-surface text-[18px]">person</span></div></div></div></header><main class="w-full pt-[72px] bg-background flex-1"><div class="flex flex-col w-full">
+<div class="max-w-[1240px] w-full mx-auto px-4 lg:px-6 py-8 flex flex-col gap-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+<div class="flex flex-col gap-1.5 max-w-2xl">
+<div class="inline-flex items-center gap-2 text-xs font-semibold text-primary uppercase tracking-wider">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Pusat Data Terpadu BPBD Kalsel
+        </div>
+<h1 class="text-2xl lg:text-3xl font-extrabold text-text-primary tracking-tight font-headline">
+          Statistik Bencana Kalimantan Selatan
+        </h1>
+<p class="text-sm text-text-secondary leading-relaxed font-body">
+          Rekapitulasi data pelaporan, verifikasi lapangan, dan tindak lanjut insiden di 13 Kabupaten/Kota Kalimantan Selatan.
+        </p>
+</div>
+<div class="inline-flex items-center gap-2 self-start md:self-auto bg-secondary-soft text-secondary font-semibold text-xs px-4 py-2.5 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Periode 12 Bulan Terakhir (2024–2025)</span>
+</div>
+</div>
+<!-- Top Row: 2 Visual Analysis Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+<!-- Left Card: Bar Chart Wilayah -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+<div>
+<div class="flex items-start justify-between gap-4 mb-1">
+<div>
+<h2 class="text-lg font-bold text-text-primary font-headline">
+                Laporan Berdasarkan Kabupaten/Kota
+              </h2>
+<p class="text-xs text-text-secondary font-body mt-0.5">
+                Jumlah total laporan bencana terverifikasi per wilayah
+              </p>
+</div>
+<span class="p-2 rounded-lg bg-secondary-soft text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+</span>
+</div>
+<!-- Bar Chart Container -->
+<div class="mt-6 pt-4 pb-2 relative">
+<!-- Gridlines with labels -->
+<div class="flex flex-col justify-between h-48 w-full absolute inset-0 pointer-events-none pb-7">
+<div class="flex items-center gap-2 w-full text-[10px] font-mono text-text-secondary/70">
+<span class="w-6 text-right tabular-nums">100</span>
+<div class="flex-1 h-[1px] bg-slate-200"></div>
+</div>
+<div class="flex items-center gap-2 w-full text-[10px] font-mono text-text-secondary/70">
+<span class="w-6 text-right tabular-nums">80</span>
+<div class="flex-1 h-[1px] bg-slate-200"></div>
+</div>
+<div class="flex items-center gap-2 w-full text-[10px] font-mono text-text-secondary/70">
+<span class="w-6 text-right tabular-nums">60</span>
+<div class="flex-1 h-[1px] bg-slate-200"></div>
+</div>
+<div class="flex items-center gap-2 w-full text-[10px] font-mono text-text-secondary/70">
+<span class="w-6 text-right tabular-nums">40</span>
+<div class="flex-1 h-[1px] bg-slate-200"></div>
+</div>
+<div class="flex items-center gap-2 w-full text-[10px] font-mono text-text-secondary/70">
+<span class="w-6 text-right tabular-nums">20</span>
+<div class="flex-1 h-[1px] bg-slate-200"></div>
+</div>
+<div class="flex items-center gap-2 w-full text-[10px] font-mono text-text-secondary/70">
+<span class="w-6 text-right tabular-nums">0</span>
+<div class="flex-1 h-[1px] bg-slate-300"></div>
+</div>
+</div>
+<!-- Bars container -->
+<div class="h-48 pl-8 pr-1 flex items-end justify-between gap-2 relative z-10 pb-7">
+<!-- Banjarmasin: 94 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">94</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 94%;"></div>
+</div>
+<!-- Banjar: 82 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">82</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 82%;"></div>
+</div>
+<!-- Banjarbaru: 58 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">58</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 58%;"></div>
+</div>
+<!-- Barito Kuala: 47 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">47</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 47%;"></div>
+</div>
+<!-- Tanah Laut: 39 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">39</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 39%;"></div>
+</div>
+<!-- HST: 35 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">35</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 35%;"></div>
+</div>
+<!-- Tabalong: 28 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">28</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 28%;"></div>
+</div>
+<!-- Kotabaru: 21 -->
+<div class="flex-1 flex flex-col items-center h-full justify-end group cursor-pointer">
+<span class="text-[10px] font-bold text-secondary mb-1 opacity-90 group-hover:scale-110 transition-transform tabular-nums">21</span>
+<div class="w-full max-w-[28px] bg-secondary group-hover:bg-secondary-hover rounded-t-md transition-all duration-300" style="height: 21%;"></div>
+</div>
+</div>
+<!-- X-Axis Labels -->
+<div class="pl-8 pr-1 grid grid-cols-8 gap-2 text-center pt-2">
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Banjarmasin">Bjmsn</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Banjar">Banjar</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Banjarbaru">Bjb</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Barito Kuala">Batola</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Tanah Laut">Tala</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Hulu Sungai Tengah">HST</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Tabalong">Tabalong</span>
+<span class="text-[10px] font-semibold text-text-secondary truncate" title="Kotabaru">Kotabaru</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs text-text-secondary bg-surface-muted/60 px-3.5 py-2 rounded-lg">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">warning</span>
+            Konsentrasi tertinggi di wilayah dataran rendah aliran Sungai Martapura
+          </span>
+<span class="font-bold text-secondary">Total: 384 Wilayah</span>
+</div>
+</div>
+<!-- Right Card: Donut Chart Jenis Bencana -->
+<div class="bg-surface rounded-2xl p-6 shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+<div>
+<div class="flex items-start justify-between gap-4 mb-2">
+<div>
+<h2 class="text-lg font-bold text-text-primary font-headline">
+                Laporan Berdasarkan Jenis Bencana
+              </h2>
+<p class="text-xs text-text-secondary font-body mt-0.5">
+                Proporsi insiden bencana alam yang tercatat
+              </p>
+</div>
+<span class="p-2 rounded-lg bg-primary-soft text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center mt-4">
+<!-- Donut Visual SVG -->
+<div class="sm:col-span-6 flex items-center justify-center relative">
+<div class="relative w-44 h-44 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 42 42">
+<!-- Background Track -->
+<circle cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#EEF1F6" stroke-width="5"></circle>
+<!-- Banjir: 48% (stroke-dasharray="48 52", offset=0) -->
+<circle class="transition-all hover:opacity-85" cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#163C60" stroke-dasharray="48 52" stroke-dashoffset="0" stroke-width="5"></circle>
+<!-- Karhutla: 24% (stroke-dasharray="24 76", offset=-48) -->
+<circle class="transition-all hover:opacity-85" cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#C81E25" stroke-dasharray="24 76" stroke-dashoffset="-48" stroke-width="5"></circle>
+<!-- Tanah Longsor: 14% (stroke-dasharray="14 86", offset=-72) -->
+<circle class="transition-all hover:opacity-85" cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#0C7A43" stroke-dasharray="14 86" stroke-dashoffset="-72" stroke-width="5"></circle>
+<!-- Puting Beliung: 9% (stroke-dasharray="9 91", offset=-86) -->
+<circle class="transition-all hover:opacity-85" cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#D97706" stroke-dasharray="9 91" stroke-dashoffset="-86" stroke-width="5"></circle>
+<!-- Banjir Rob: 5% (stroke-dasharray="5 95", offset=-95) -->
+<circle class="transition-all hover:opacity-85" cx="21" cy="21" fill="transparent" r="15.91549430918954" stroke="#0284C7" stroke-dasharray="5 95" stroke-dashoffset="-95" stroke-width="5"></circle>
+</svg>
+<!-- Center Text -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="text-2xl font-extrabold text-text-primary tracking-tight font-headline tabular-nums leading-none">297</span>
+<span class="text-[11px] font-bold text-text-secondary uppercase tracking-wider mt-1">Total Laporan</span>
+</div>
+</div>
+</div>
+<!-- Detailed Legend -->
+<div class="sm:col-span-6 flex flex-col gap-2.5">
+<!-- Banjir -->
+<div class="flex items-center justify-between p-1.5 rounded-lg hover:bg-surface-muted/60 transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#163C60] shrink-0"></span>
+<span class="text-xs font-semibold text-text-primary">Banjir</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono font-bold text-text-primary tabular-nums">143 lap.</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-secondary-soft text-secondary">48%</span>
+</div>
+</div>
+<!-- Karhutla -->
+<div class="flex items-center justify-between p-1.5 rounded-lg hover:bg-surface-muted/60 transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#C81E25] shrink-0"></span>
+<span class="text-xs font-semibold text-text-primary">Karhutla</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono font-bold text-text-primary tabular-nums">71 lap.</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary-soft text-primary">24%</span>
+</div>
+</div>
+<!-- Tanah Longsor -->
+<div class="flex items-center justify-between p-1.5 rounded-lg hover:bg-surface-muted/60 transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#0C7A43] shrink-0"></span>
+<span class="text-xs font-semibold text-text-primary">Tanah Longsor</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono font-bold text-text-primary tabular-nums">42 lap.</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-status-selesai">14%</span>
+</div>
+</div>
+<!-- Puting Beliung -->
+<div class="flex items-center justify-between p-1.5 rounded-lg hover:bg-surface-muted/60 transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#D97706] shrink-0"></span>
+<span class="text-xs font-semibold text-text-primary">Puting Beliung</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono font-bold text-text-primary tabular-nums">27 lap.</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-status-siaga">9%</span>
+</div>
+</div>
+<!-- Banjir Rob -->
+<div class="flex items-center justify-between p-1.5 rounded-lg hover:bg-surface-muted/60 transition-colors">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#0284C7] shrink-0"></span>
+<span class="text-xs font-semibold text-text-primary">Banjir Rob</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-mono font-bold text-text-primary tabular-nums">14 lap.</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">5%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-xs text-text-secondary bg-surface-muted/60 px-3.5 py-2 rounded-lg">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-accent-gold">verified</span>
+            Data diverifikasi bersama BMKG Stasiun Klimatologi Kalsel
+          </span>
+<span class="font-bold text-secondary">5 Kategori</span>
+</div>
+</div>
+</div>
+<!-- Bottom Row: 62% Left Table, 38% Right KPIs -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Left: Data Bulanan Table (62% ~ 7/8 columns in standard 12-col) -->
+<div class="lg:col-span-7 bg-surface rounded-2xl p-6 shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-md">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+<div>
+<h2 class="text-lg font-bold text-text-primary font-headline">
+                Data Bulanan
+              </h2>
+<p class="text-xs text-text-secondary font-body mt-0.5">
+                Monitoring penyelesaian penanganan insiden per bulan
+              </p>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-muted text-secondary text-xs font-semibold self-start sm:self-auto">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>Semester I (Januari - Juni 2025)</span>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-muted text-[11px] font-bold text-text-secondary uppercase tracking-wider rounded-xl">
+<th class="py-3 px-4 rounded-l-xl">Bulan</th>
+<th class="py-3 px-4 text-center">Total Laporan</th>
+<th class="py-3 px-4 text-center">Selesai</th>
+<th class="py-3 px-4 text-center rounded-r-xl">Dalam Proses</th>
+</tr>
+</thead>
+<tbody class="text-sm font-body">
+<tr class="hover:bg-surface-muted/40 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-text-primary">Januari</td>
+<td class="py-3.5 px-4 text-center font-mono font-bold text-text-primary tabular-nums">68</td>
+<td class="py-3.5 px-4 text-center font-mono font-semibold text-status-selesai tabular-nums">62</td>
+<td class="py-3.5 px-4 text-center font-mono font-medium text-status-siaga tabular-nums">6</td>
+</tr>
+<tr class="hover:bg-surface-muted/40 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-text-primary">Februari</td>
+<td class="py-3.5 px-4 text-center font-mono font-bold text-text-primary tabular-nums">54</td>
+<td class="py-3.5 px-4 text-center font-mono font-semibold text-status-selesai tabular-nums">50</td>
+<td class="py-3.5 px-4 text-center font-mono font-medium text-status-siaga tabular-nums">4</td>
+</tr>
+<tr class="hover:bg-surface-muted/40 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-text-primary">Maret</td>
+<td class="py-3.5 px-4 text-center font-mono font-bold text-text-primary tabular-nums">45</td>
+<td class="py-3.5 px-4 text-center font-mono font-semibold text-status-selesai tabular-nums">41</td>
+<td class="py-3.5 px-4 text-center font-mono font-medium text-status-siaga tabular-nums">4</td>
+</tr>
+<tr class="hover:bg-surface-muted/40 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-text-primary">April</td>
+<td class="py-3.5 px-4 text-center font-mono font-bold text-text-primary tabular-nums">38</td>
+<td class="py-3.5 px-4 text-center font-mono font-semibold text-status-selesai tabular-nums">35</td>
+<td class="py-3.5 px-4 text-center font-mono font-medium text-status-siaga tabular-nums">3</td>
+</tr>
+<tr class="hover:bg-surface-muted/40 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-text-primary">Mei</td>
+<td class="py-3.5 px-4 text-center font-mono font-bold text-text-primary tabular-nums">42</td>
+<td class="py-3.5 px-4 text-center font-mono font-semibold text-status-selesai tabular-nums">39</td>
+<td class="py-3.5 px-4 text-center font-mono font-medium text-status-siaga tabular-nums">3</td>
+</tr>
+<tr class="hover:bg-surface-muted/40 transition-colors">
+<td class="py-3.5 px-4 font-semibold text-text-primary">Juni</td>
+<td class="py-3.5 px-4 text-center font-mono font-bold text-text-primary tabular-nums">50</td>
+<td class="py-3.5 px-4 text-center font-mono font-semibold text-status-selesai tabular-nums">46</td>
+<td class="py-3.5 px-4 text-center font-mono font-medium text-status-siaga tabular-nums">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Table Footer Summary -->
+<div class="mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-surface-muted/60 p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-status-selesai font-bold">
+<span class="material-symbols-outlined text-[22px]">task_alt</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-text-secondary">Efisiensi Penanganan Semester I</p>
+<p class="text-sm font-extrabold text-text-primary">273 dari 297 Selesai Ditangani</p>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-100 text-status-selesai font-bold text-xs">
+<span class="w-2 h-2 rounded-full bg-status-selesai"></span>
+<span>91.2% Tingkat Penyelesaian</span>
+</div>
+</div>
+</div>
+<!-- Right: Stacked KPI Summary Cards (38% ~ 5/8 columns) -->
+<div class="lg:col-span-5 flex flex-col gap-6 justify-between">
+<!-- Top KPI Card: Akumulatif -->
+<div class="bg-surface-muted rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:shadow-sm">
+<div>
+<div class="flex items-center justify-between gap-2 pb-3">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h3 class="text-sm font-bold text-text-primary tracking-tight font-headline">
+                  Ringkasan Laporan Akumulatif
+                </h3>
+</div>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-secondary bg-surface px-2.5 py-1 rounded-full shadow-2xs">
+<span class="material-symbols-outlined text-[14px] text-accent-gold">verified</span>
+                Terverifikasi
+              </span>
+</div>
+<!-- 3 KPI Columns -->
+<div class="grid grid-cols-3 gap-3 pt-3 text-center">
+<div class="bg-surface p-3.5 rounded-xl shadow-2xs flex flex-col items-center justify-center">
+<span class="text-2xl lg:text-3xl font-extrabold text-text-primary tracking-tight font-headline tabular-nums">297</span>
+<span class="text-[11px] text-text-secondary font-medium mt-1 leading-tight">Laporan Terverifikasi</span>
+</div>
+<div class="bg-surface p-3.5 rounded-xl shadow-2xs flex flex-col items-center justify-center">
+<span class="text-2xl lg:text-3xl font-extrabold text-status-siaga tracking-tight font-headline tabular-nums">24</span>
+<span class="text-[11px] text-text-secondary font-medium mt-1 leading-tight">Dalam Penanganan</span>
+</div>
+<div class="bg-surface p-3.5 rounded-xl shadow-2xs flex flex-col items-center justify-center">
+<span class="text-2xl lg:text-3xl font-extrabold text-status-selesai tracking-tight font-headline tabular-nums">56</span>
+<span class="text-[11px] text-text-secondary font-medium mt-1 leading-tight">Selesai Evaluasi</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-xs text-text-secondary font-medium pt-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">speed</span>
+<span>Pusdalops BPBD Kalsel merespons laporan rata-rata &lt; 7 menit.</span>
+</div>
+</div>
+<!-- Bottom KPI Card: Status Lapangan -->
+<div class="bg-surface-muted rounded-2xl p-6 flex flex-col justify-between gap-5 transition-all duration-300 hover:shadow-sm">
+<div>
+<div class="flex items-center justify-between gap-2 pb-3">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-awas animate-ping"></span>
+<h3 class="text-sm font-bold text-text-primary tracking-tight font-headline">
+                  Status Operasional Lapangan
+                </h3>
+</div>
+<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary bg-primary-soft px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                Siaga Aktif
+              </span>
+</div>
+<!-- 3 KPI Columns -->
+<div class="grid grid-cols-3 gap-3 pt-3 text-center">
+<div class="bg-surface p-3.5 rounded-xl shadow-2xs flex flex-col items-center justify-center">
+<span class="text-2xl lg:text-3xl font-extrabold text-primary tracking-tight font-headline tabular-nums">6</span>
+<span class="text-[11px] text-text-secondary font-medium mt-1 leading-tight">Bencana Aktif</span>
+</div>
+<div class="bg-surface p-3.5 rounded-xl shadow-2xs flex flex-col items-center justify-center">
+<span class="text-2xl lg:text-3xl font-extrabold text-status-siaga tracking-tight font-headline tabular-nums">14</span>
+<span class="text-[11px] text-text-secondary font-medium mt-1 leading-tight">Menunggu Verifikasi</span>
+</div>
+<div class="bg-surface p-3.5 rounded-xl shadow-2xs flex flex-col items-center justify-center">
+<span class="text-2xl lg:text-3xl font-extrabold text-secondary tracking-tight font-headline tabular-nums">13</span>
+<span class="text-[11px] text-text-secondary font-medium mt-1 leading-tight">Kab/Kota Terpantau</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-xs text-text-secondary font-medium pt-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">sync</span>
+<span>Pemutakhiran berkala otomatis setiap 15 menit dari BMKG &amp; posko terpadu.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Telemetry Banner / Civic Assurance -->
+<div class="w-full bg-surface rounded-2xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-secondary-soft flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">public</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-text-primary">Integrasi Satelit LAPAN-BRIN &amp; Sensor TMA Sungai Banua</h4>
+<p class="text-xs text-text-secondary">Peringatan dini curah hujan tinggi ekstrem aktif untuk wilayah Pegunungan Meratus.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto shrink-0">
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-secondary text-surface text-xs font-bold rounded-lg hover:bg-secondary-hover transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Unduh Laporan PDF</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction: subtle bar hover tooltips or interactions if required
+  document.addEventListener('DOMContentLoaded', () => {
+    const bars = document.querySelectorAll('.group > div[style*="height"]');
+    bars.forEach(bar => {
+      bar.addEventListener('mouseenter', () => {
+        bar.style.transform = 'scaleY(1.03)';
+      });
+      bar.addEventListener('mouseleave', () => {
+        bar.style.transform = 'scaleY(1)';
+      });
+    });
+  });
+</script></main><footer class="w-full bg-surface border-t border-border mt-auto"><div class="max-w-[1240px] mx-auto px-4 lg:px-6 py-10"><div class="flex flex-col md:flex-row items-center justify-between gap-6"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-md bg-primary-surface flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">shield</span></div><div><p class="text-sm font-bold text-text-primary">Badan Penanggulangan Bencana Daerah (BPBD)</p><p class="text-xs text-text-secondary">Pemerintah Provinsi Kalimantan Selatan © 2025. Terpadu untuk Keselamatan Rakyat Banua.</p></div></div><div class="flex items-center gap-6 text-xs text-text-secondary"><a class="hover:text-primary transition-colors" href="#">Hotline Kedaruratan 112</a><span class="text-border">•</span><a class="hover:text-primary transition-colors" href="#">Pusdalops PB Kalsel</a><span class="text-border">•</span><a class="hover:text-primary transition-colors" href="#">Kebijakan Privasi</a></div></div></div></footer></body></html>

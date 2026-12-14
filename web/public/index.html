@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIAGA KITA — Bersama Menghadapi Bencana di Kalimantan Selatan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="page-home">
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <main id="main-content">
+  <div class="sk-container" style="padding-bottom:24px;">
+    <div id="peringatan" aria-live="polite"></div>
+
+    <section class="sk-hero">
+      <div>
+        <div class="sk-hero-eyebrow">
+          <span class="sk-live-dot"></span>
+          <span>Pusat Pantauan &amp; Tanggap Bencana Kalimantan Selatan</span>
+        </div>
+        <h1 class="sk-hero-title">
+          <span class="sk-crimson">Siaga Kita:</span> Bersama Menghadapi Bencana di Kalimantan Selatan
+        </h1>
+        <p class="sk-hero-desc">
+          Pantau peta bencana real-time, Tinggi Muka Air (TMA) sungai, rute evakuasi aman bebas banjir, posko terdekat, dan kirim laporan cepat ke BPBD Kalsel.
+        </p>
+
+        <!-- Dual-Tier CTA Cards (WhatsApp Mockup Identity) -->
+        <div class="sk-cta-grid">
+          <a class="sk-cta-tier sk-cta-tier-red" href="/lapor">
+            <div class="sk-cta-btn sk-cta-btn-red">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>Kirim Laporan Bencana</span>
+            </div>
+            <div class="sk-cta-sub">Kirim laporan cepat &amp; bukti foto</div>
+          </a>
+
+          <a class="sk-cta-tier sk-cta-tier-navy" href="#daftar-bencana">
+            <div class="sk-cta-btn sk-cta-btn-navy">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F5B952" stroke-width="2.2" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <span>Lihat Peta Rawan Bencana</span>
+            </div>
+            <div class="sk-cta-sub">BPBD &amp; Masyarakat Kalsel</div>
+          </a>
+        </div>
+
+        <div class="sk-hero-quicklinks">
+          <a class="sk-pill-link" href="/live"><span class="sk-live-dot"></span> Pantau Live Monitor</a>
+          <a class="sk-pill-link" href="/evakuasi">🏕️ Titik Evakuasi Terdekat</a>
+          <a class="sk-pill-link" href="/edukasi">🎒 Panduan &amp; Tas Siaga</a>
+        </div>
+      </div>
+
+      <!-- Interactive Kalimantan Selatan Map (Zoom-Aware Compact Pins -> Zero Overlap!) -->
+      <div class="sk-map-shell sk-map-compact" id="mapShell">
+        <div class="sk-map-topchip">
+          <span class="sk-live-dot"></span>
+          <span>Peta Situasi Kalsel · Auto 15d</span>
+        </div>
+        <div id="map"></div>
+
+        <div class="sk-map-toolbar" aria-label="Kontrol peta">
+          <div class="sk-map-ctrl-group">
+            <button type="button" class="sk-map-ctrl-btn" id="btnZoomIn" aria-label="Perbesar peta" title="Perbesar">+</button>
+            <button type="button" class="sk-map-ctrl-btn" id="btnZoomOut" aria-label="Perkecil peta" title="Perkecil">−</button>
+          </div>
+          <div class="sk-map-ctrl-group">
+            <button type="button" class="sk-map-ctrl-btn" id="btnLocate" aria-label="Cek lokasi saya" title="Lokasi Saya & Cek Radius">📍</button>
+            <button type="button" class="sk-map-ctrl-btn active" id="btnRoute" aria-label="Tampilkan rute aman" aria-pressed="true" title="Tampilkan Rute Aman">〰</button>
+            <button type="button" class="sk-map-ctrl-btn" id="btnLabels" aria-label="Tampilkan label pin" aria-pressed="false" title="Tampilkan/Sembunyikan Label Pin">🏷️</button>
+            <button type="button" class="sk-map-ctrl-btn" id="btnEvak" aria-label="Tampilkan posko evakuasi" aria-pressed="false" title="Tampilkan Posko Evakuasi">🏕️</button>
+            <button type="button" class="sk-map-ctrl-btn" id="btnResetMap" aria-label="Reset tampilan Kalimantan Selatan" title="Reset Kalsel">⤢</button>
+          </div>
+        </div>
+
+        <div class="sk-map-legend" id="mapLegend">
+          <h4><span>Legenda</span></h4>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-red"></span><span>Bencana aktif (Awas)</span></div>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-orange"></span><span>Ditindaklanjuti / Siaga</span></div>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-green"></span><span>Selesai / Posko Buka</span></div>
+          <div class="sk-legend-item"><span class="sk-line-green"></span><span>Rute aman bebas banjir</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Feature Highlights -->
+    <section class="sk-features">
+      <a class="sk-feature-item" href="/live">
+        <div class="sk-feature-icon sk-fi-red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <h3>Peta Rawan &amp; Rute Aman</h3>
+          <p>Jalur alternatif saat banjir, radar hujan, dan peringatan radius bahaya BPBD.</p>
+        </div>
+      </a>
+      <a class="sk-feature-item" href="/lapor">
+        <div class="sk-feature-icon sk-fi-amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div>
+          <h3>Pelaporan Masyarakat</h3>
+          <p>Form 3 langkah unggah bukti foto (hapus EXIF otomatis) + kode lacak status.</p>
+        </div>
+      </a>
+      <a class="sk-feature-item" href="/kontak">
+        <div class="sk-feature-icon sk-fi-pink">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <h3>Kontak Darurat &amp; Panik</h3>
+          <p>Tombol panik GPS + panggilan satu ketuk ke 112, BPBD, SAR, dan Dinkes.</p>
+        </div>
+      </a>
+      <a class="sk-feature-item" href="/edukasi">
+        <div class="sk-feature-icon sk-fi-slate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h3>Edukasi &amp; Tas Siaga</h3>
+          <p>Panduan Sebelum/Saat/Sesudah bencana Kalsel &amp; checklist 72 jam siap cetak.</p>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <!-- PANTAUAN TMA SUNGAI + RINGKASAN HARI INI (Mitigasi.com/banjir + PetaBencana Inspired) -->
+  <section class="sk-band-muted" data-reveal>
+    <div class="sk-container" style="padding-top:32px;padding-bottom:38px;">
+      <div class="sk-section-head">
+        <div>
+          <h2>Pantauan Tinggi Muka Air (TMA) Sungai Kalsel</h2>
+          <small style="color:var(--sk-text-subtle)">Pemantauan debit &amp; aliran banjir kiriman DAS utama Kalimantan Selatan (garis putus: batas Siaga &amp; Awas)</small>
+        </div>
+        <a class="sk-link-more" href="/live">Lihat di Live Monitor →</a>
+      </div>
+      <div class="sk-tma-grid" id="tmaGrid"></div>
+
+      <div class="sk-section-head" style="margin-top:8px;">
+        <div>
+          <h2>Ringkasan Hari Ini · Kalimantan Selatan</h2>
+          <small style="color:var(--sk-text-subtle)">Pantauan terintegrasi BPBD Kalsel, BMKG TEWS, Open-Meteo, dan laporan masyarakat</small>
+        </div>
+        <a class="sk-link-more" href="/statistik">Statistik 13 Kab/Kota →</a>
+      </div>
+      <div class="sk-summary-grid" id="summaryGrid"></div>
+    </div>
+  </section>
+
+  <!-- BERITA + KPI RINGKAS + DAFTAR KEJADIAN AKTIF + BANNER LAPOR + SHARE -->
+  <div class="sk-container" style="padding-top:36px;">
+    <section class="sk-home-bottom" data-reveal>
+      <div>
+        <div class="sk-section-head">
+          <h2>Informasi &amp; Berita Terkini</h2>
+          <a class="sk-link-more" href="/berita">Lihat semua berita →</a>
+        </div>
+        <a class="sk-news-featured" href="/berita" id="featuredNews">
+          <div class="sk-news-thumb">
+            <img src="/img/news-bpbd-kalsel.png" width="1248" height="832" alt="Ilustrasi editorial rute evakuasi aman banjir Kalimantan Selatan">
+          </div>
+          <div>
+            <div class="sk-news-meta" id="featMeta">Memuat buletin terbaru…</div>
+            <h3 id="featTitle">BPBD &amp; Masyarakat Kalimantan Selatan Siagakan Posko Banjir dan Rute Evakuasi Aman</h3>
+            <p id="featDesc">Sinergi BPBD Provinsi, relawan, dan warga memperbarui pemetaan genangan serta rute alternatif secara real-time.</p>
+          </div>
+        </a>
+      </div>
+
+      <div>
+        <div class="sk-section-head">
+          <h2>Ringkasan Laporan</h2>
+          <a class="sk-link-more" href="/statistik">Detail grafik →</a>
+        </div>
+        <div class="sk-kpi-banner">
+          <div>
+            <div class="sk-kpi-val" id="kpiVerif">-</div>
+            <div class="sk-kpi-lbl">Laporan Terverifikasi</div>
+          </div>
+          <div>
+            <div class="sk-kpi-val" id="kpiProses" style="color:var(--sk-siaga)">-</div>
+            <div class="sk-kpi-lbl">Dalam Penanganan</div>
+          </div>
+          <div>
+            <div class="sk-kpi-val" id="kpiSelesai" style="color:var(--sk-selesai)">-</div>
+            <div class="sk-kpi-lbl">Selesai</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daftar-bencana" style="margin-top:32px;" data-reveal>
+      <div class="sk-card">
+        <div class="sk-section-head">
+          <div>
+            <h2 style="font-size:1.22rem;">Daftar Kejadian Bencana Aktif</h2>
+            <small style="color:var(--sk-text-subtle)">Klik atau tekan Enter pada baris kejadian untuk memfokuskan peta · Auto-refresh 15 detik</small>
+          </div>
+          <div class="sk-chips" style="margin:0" id="filterTingkat">
+            <button type="button" class="sk-chip active" data-t="semua">Semua</button>
+            <button type="button" class="sk-chip" data-t="awas">Awas</button>
+            <button type="button" class="sk-chip" data-t="siaga">Siaga</button>
+            <button type="button" class="sk-chip" data-t="waspada">Waspada</button>
+          </div>
+        </div>
+        <div class="sk-table-wrap">
+          <table class="sk-table">
+            <thead>
+              <tr>
+                <th>Jenis</th>
+                <th>Kejadian &amp; Lokasi</th>
+                <th>Kabupaten/Kota</th>
+                <th>Radius</th>
+                <th>Tingkat</th>
+                <th>Navigasi</th>
+              </tr>
+            </thead>
+            <tbody id="daftarBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sk-callout-dark" style="margin-top:28px;">
+      <div>
+        <h3>Melihat kejadian bencana atau genangan di sekitar Anda?</h3>
+        <p>Kirim laporan beserta foto dan titik peta dalam 1 menit. Metadata kamera (EXIF) dihapus otomatis demi privasi Anda dan Anda akan menerima kode pelacakan status.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="sk-btn sk-btn-white" href="/lapor">📷 Kirim Laporan Sekarang</a>
+        <a class="sk-btn sk-btn-crimson" href="/lapor#cek-status">🔎 Cek Status Laporan</a>
+      </div>
+    </section>
+
+    <section class="sk-share-strip" style="margin-top:18px;">
+      <div>
+        <strong style="display:block;font-size:0.95rem;">Bagikan Info Peta Bencana Ini</strong>
+        <small style="color:var(--sk-text-subtle)">Bantu keluarga &amp; warga Kalimantan Selatan memantau rute aman lebih cepat</small>
+      </div>
+      <div class="sk-share-btns" id="shareBtns"></div>
+    </section>
+  </div>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/");
+
+    const mapShell = document.getElementById("mapShell");
+    const map = L.map("map", { zoomControl: false, preferCanvas: true }).setView([-3.08, 115.18], 8);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
+      maxZoom: 18,
+    }).addTo(map);
+
+    const disasterLayer = L.layerGroup().addTo(map);
+    const routeLayer = L.layerGroup().addTo(map);
+    const evakLayer = L.layerGroup();
+
+    const WARNA = { waspada: "#CA8A04", siaga: "#D97706", awas: "#C81E25", normal: "#0C7A43" };
+    let cacheData = null;
+    let myPos = null;
+    let myMarker = null;
+    let activeFilter = "semua";
+    let forceLabels = false;
+
+    function syncPinCompactness() {
+      const show = forceLabels || map.getZoom() >= 10;
+      mapShell.classList.toggle("sk-map-compact", !show);
+      const lblBtn = document.getElementById("btnLabels");
+      if (lblBtn) {
+        lblBtn.classList.toggle("active", show);
+        lblBtn.setAttribute("aria-pressed", String(show));
+      }
+    }
+    map.on("zoomend", syncPinCompactness);
+    syncPinCompactness();
+
+    function renderMapAndTable() {
+      if (!cacheData) return;
+      disasterLayer.clearLayers();
+      routeLayer.clearLayers();
+      evakLayer.clearLayers();
+
+      (cacheData.ruteAman || []).forEach((r) => {
+        L.polyline(r.koordinat, { color: "#0C7A43", weight: 4.5, opacity: 0.9 })
+          .bindPopup(`<b>🛣️ ${SIAGA.esc(r.nama)}</b><br><small>${SIAGA.esc(r.keterangan)}</small><br><span style="color:#0C7A43;font-weight:700">${SIAGA.esc(r.estimasi)}</span>`)
+          .addTo(routeLayer);
+      });
+
+      (cacheData.evakuasi || []).forEach((e) => {
+        const ic = L.divIcon({
+          className: "",
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          html: `<div class="sk-pin-circle" style="background:#0C7A43;font-size:12px">🏕️</div>`,
+        });
+        L.marker([e.lat, e.lng], { icon: ic })
+          .bindTooltip(`${SIAGA.esc(e.nama)} (${SIAGA.esc(e.kabupaten)})`, { direction: "top", offset: [0, -12] })
+          .bindPopup(`<b>${SIAGA.esc(e.nama)}</b><br>${SIAGA.esc(e.kategori)} · ${SIAGA.esc(e.kabupaten)}<br>Kapasitas: ${e.terisi}/${e.kapasitas}<br><a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}" target="_blank" rel="noopener noreferrer">🧭 Rute ke Posko</a>`)
+          .addTo(evakLayer);
+      });
+
+      const items = cacheData.bencana.filter((b) => activeFilter === "semua" || b.tingkat === activeFilter);
+      const warns = [];
+      let rows = "";
+
+      items.forEach((b) => {
+        const c = WARNA[b.tingkat] || "#C81E25";
+        L.circle([b.lat, b.lng], { radius: b.radius_km * 1000, color: c, weight: 1.5, fillOpacity: 0.14 }).addTo(disasterLayer);
+
+        const ic = L.divIcon({
+          className: "",
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+          html: `<div class="sk-pin-wrap"><span class="sk-pin-circle" style="background:${SIAGA.esc(b.warna)}">${SIAGA.esc(b.ikon)}</span><span class="sk-pin-pill" style="background:${c}">${SIAGA.esc(b.nama_jenis)}</span></div>`,
+        });
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`;
+        L.marker([b.lat, b.lng], { icon: ic })
+          .bindTooltip(`${SIAGA.esc(b.nama_jenis)} · ${SIAGA.esc(b.kabupaten)} (${SIAGA.esc(b.tingkat.toUpperCase())})`, { direction: "top", offset: [0, -12] })
+          .bindPopup(`<b>${SIAGA.esc(b.judul)}</b><br>${SIAGA.esc(b.nama_jenis)} · <b>${SIAGA.esc(b.tingkat.toUpperCase())}</b><br>${SIAGA.esc(b.lokasi)} (${SIAGA.esc(b.kabupaten)})<br><small>${SIAGA.esc(b.deskripsi)}</small><br><a href="${navUrl}" target="_blank" rel="noopener noreferrer" style="color:#163C60;font-weight:700;display:inline-block;margin-top:6px">🧭 Navigasi Google Maps</a>`)
+          .addTo(disasterLayer);
+
+        if (myPos && SIAGA.haversineKm(myPos[0], myPos[1], b.lat, b.lng) <= b.radius_km) warns.push(b.judul);
+
+        rows += `<tr style="cursor:pointer" tabindex="0" role="button" data-lat="${b.lat}" data-lng="${b.lng}">
+          <td style="font-size:1.3rem">${SIAGA.esc(b.ikon)}</td>
+          <td><strong>${SIAGA.esc(b.judul)}</strong><br><small style="color:var(--sk-text-subtle)">${SIAGA.esc(b.lokasi)}</small></td>
+          <td>${SIAGA.esc(b.kabupaten)}</td>
+          <td class="tabular">${b.radius_km} km</td>
+          <td><span class="sk-badge sk-badge-${SIAGA.esc(b.tingkat)}">${SIAGA.esc(b.tingkat)}</span></td>
+          <td><a class="sk-btn sk-btn-sm sk-btn-navy" href="${navUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Navigasi</a></td>
+        </tr>`;
+      });
+
+      document.getElementById("peringatan").innerHTML = warns.length
+        ? `<div class="sk-alert sk-alert-err">⚠️ <span><strong>PERINGATAN RADIUS BAHAYA:</strong> Lokasi GPS Anda berada dalam radius terdampak: ${warns.map(SIAGA.esc).join(", ")}. Cek <a href="/evakuasi" style="text-decoration:underline">Titik Evakuasi Terdekat</a>.</span></div>`
+        : "";
+      const tbody = document.getElementById("daftarBody");
+      tbody.innerHTML = rows || '<tr><td colspan="6">Tidak ada kejadian untuk filter ini.</td></tr>';
+      tbody.querySelectorAll("tr[data-lat]").forEach((tr) => {
+        const go = () => {
+          map.flyTo([Number(tr.dataset.lat), Number(tr.dataset.lng)], 11, { duration: 0.75 });
+          mapShell.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+        tr.onclick = go;
+        tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+      });
+
+      SIAGA.animateNumber(document.getElementById("kpiVerif"), cacheData.kpi.terverifikasi);
+      SIAGA.animateNumber(document.getElementById("kpiProses"), cacheData.kpi.penanganan);
+      SIAGA.animateNumber(document.getElementById("kpiSelesai"), cacheData.kpi.selesai);
+    }
+
+    function renderTmaGrid(sungaiList) {
+      document.getElementById("tmaGrid").innerHTML = (sungaiList || []).map((s) => {
+        const pct = Math.min(100, Math.round((s.tinggiCm / (s.awasCm * 1.08)) * 100));
+        const col = WARNA[s.status] || "#0C7A43";
+        return `<article class="sk-tma-card st-${SIAGA.esc(s.status)}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div>
+              <strong style="font-size:0.95rem;display:block;">${SIAGA.esc(s.nama)}</strong>
+              <small style="color:var(--sk-text-subtle);font-size:0.76rem;">${SIAGA.esc(s.pos)}</small>
+            </div>
+            <span class="sk-badge sk-badge-${SIAGA.esc(s.status)}">${SIAGA.esc(s.status)}</span>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+            <span class="sk-tma-val" style="color:${col}">${s.tinggiCm} <small style="font-size:0.78rem;font-weight:700;">cm</small></span>
+            <span style="font-size:0.78rem;font-weight:700;color:${col};">${SIAGA.esc(s.tren)}</span>
+          </div>
+          ${SIAGA.riverSparklineSvg(s.riwayat, s.siagaCm, s.awasCm, col)}
+          <div class="sk-tma-bar-track"><div class="sk-tma-bar-fill" style="width:${pct}%;background:${col};"></div></div>
+          <div style="font-size:0.74rem;color:var(--sk-text-muted);display:flex;justify-content:space-between;">
+            <span>Siaga: ${s.siagaCm} cm</span><span>Awas: ${s.awasCm} cm</span>
+          </div>
+          <small style="font-size:0.73rem;color:var(--sk-text-subtle);">Hulu: ${SIAGA.esc(s.hulu)} · ${SIAGA.esc(s.etaHilir)}</small>
+        </article>`;
+      }).join("");
+    }
+
+    document.getElementById("btnZoomIn").onclick = () => map.zoomIn();
+    document.getElementById("btnZoomOut").onclick = () => map.zoomOut();
+    document.getElementById("btnResetMap").onclick = () => map.setView([-3.08, 115.18], 8);
+    let routeOn = true, evakOn = false;
+    document.getElementById("btnRoute").onclick = function () {
+      routeOn = !routeOn;
+      this.classList.toggle("active", routeOn);
+      this.setAttribute("aria-pressed", String(routeOn));
+      if (routeOn) routeLayer.addTo(map); else map.removeLayer(routeLayer);
+    };
+    document.getElementById("btnLabels").onclick = () => {
+      forceLabels = !forceLabels;
+      syncPinCompactness();
+    };
+    document.getElementById("btnEvak").onclick = function () {
+      evakOn = !evakOn;
+      this.classList.toggle("active", evakOn);
+      this.setAttribute("aria-pressed", String(evakOn));
+      if (evakOn) evakLayer.addTo(map); else map.removeLayer(evakLayer);
+    };
+    document.getElementById("btnLocate").onclick = () => {
+      navigator.geolocation?.getCurrentPosition(
+        (p) => {
+          myPos = [p.coords.latitude, p.coords.longitude];
+          if (myMarker) myMarker.setLatLng(myPos);
+          else myMarker = L.circleMarker(myPos, { radius: 8, color: "#163C60", fillColor: "#3B82F6", fillOpacity: 0.9 }).addTo(map).bindPopup("Lokasi GPS Anda");
+          myMarker.openPopup();
+          map.flyTo(myPos, 11);
+          renderMapAndTable();
+        },
+        () => alert("Izin lokasi GPS belum diaktifkan.")
+      );
+    };
+
+    document.querySelectorAll("#filterTingkat .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#filterTingkat .sk-chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFilter = b.dataset.t;
+        renderMapAndTable();
+      };
+    });
+
+    function loadSummaryCards(data, bmkg, cuaca) {
+      const banjir = data.bencana.filter((b) => /banjir/i.test(b.nama_jenis));
+      const topCuaca = (cuaca?.kota || []).slice(0, 3);
+      const topGempa = (bmkg?.kalimantan || []).slice(0, 2);
+      const topEvak = (data.evakuasi || []).slice(0, 3);
+      const topLap = (data.laporan || []).slice(0, 3);
+
+      document.getElementById("summaryGrid").innerHTML = `
+        <article class="sk-hazard-card top-red">
+          <div class="sk-hazard-head"><span class="sk-hazard-title">🌊 Banjir &amp; Genangan</span><span class="sk-badge sk-badge-awas">${banjir.length} aktif</span></div>
+          <div class="sk-hazard-body">
+            ${banjir.slice(0, 3).map((b) => `
+              <div class="sk-hazard-row">
+                <span class="sk-hazard-chip" style="background:#FEE2E2;color:#B91C1C">${SIAGA.esc(b.tingkat.toUpperCase())}</span>
+                <div><strong>${SIAGA.esc(b.kabupaten)}</strong><small>${SIAGA.esc(b.lokasi)}</small></div>
+              </div>`).join("") || "<small>Tidak ada kejadian banjir aktif.</small>"}
+          </div>
+          <a class="sk-hazard-foot" href="/live"><span>Pantau banjir &amp; rute aman</span><span>→</span></a>
+        </article>
+
+        <article class="sk-hazard-card top-orange">
+          <div class="sk-hazard-head"><span class="sk-hazard-title">🔥 Karhutla &amp; Longsor</span><span class="sk-badge sk-badge-siaga">Siaga</span></div>
+          <div class="sk-hazard-body">
+            ${data.bencana.filter((b) => !/banjir/i.test(b.nama_jenis)).slice(0, 3).map((b) => `
+              <div class="sk-hazard-row">
+                <span class="sk-hazard-chip" style="background:#FFEDD5;color:#C2410C">${SIAGA.esc(b.ikon)}</span>
+                <div><strong>${SIAGA.esc(b.nama_jenis)} · ${SIAGA.esc(b.kabupaten)}</strong><small>${SIAGA.esc(b.lokasi)}</small></div>
+              </div>`).join("")}
+          </div>
+          <a class="sk-hazard-foot" href="/live"><span>Lihat titik panas &amp; lereng</span><span>→</span></a>
+        </article>
+
+        <article class="sk-hazard-card top-blue">
+          <div class="sk-hazard-head"><span class="sk-hazard-title">🌦️ Cuaca Live Kalsel</span><span class="sk-badge sk-badge-navy">13 Kab/Kota</span></div>
+          <div class="sk-hazard-body">
+            ${topCuaca.map((c) => `
+              <div class="sk-hazard-row">
+                <span class="sk-hazard-chip" style="background:#E0F2FE;color:#0369A1">${SIAGA.esc(c.ikon)} ${Math.round(c.suhu)}°</span>
+                <div><strong>${SIAGA.esc(c.kabupaten)}</strong><small>${SIAGA.esc(c.kondisi)} · Hujan ${c.hujanMm} mm</small></div>
+              </div>`).join("")}
+          </div>
+          <a class="sk-hazard-foot" href="/berita#cuaca"><span>Cuaca lengkap 13 Kab/Kota</span><span>→</span></a>
+        </article>
+
+        <article class="sk-hazard-card top-purple">
+          <div class="sk-hazard-head"><span class="sk-hazard-title">📡 Gempa BMKG Kalimantan</span><span class="sk-badge sk-badge-navy">Live TEWS</span></div>
+          <div class="sk-hazard-body">
+            ${topGempa.map((g) => `
+              <div class="sk-hazard-row">
+                <span class="sk-hazard-chip" style="background:#EDE9FE;color:#6D28D9">M ${SIAGA.esc(g.Magnitude)}</span>
+                <div><strong>${SIAGA.esc(g.Wilayah)}</strong><small>${SIAGA.esc(g.Tanggal)} ${SIAGA.esc(g.Jam)} · ${SIAGA.esc(g.Kedalaman)}</small></div>
+              </div>`).join("")}
+          </div>
+          <a class="sk-hazard-foot" href="/berita"><span>Semua data gempa BMKG</span><span>→</span></a>
+        </article>
+
+        <article class="sk-hazard-card top-green">
+          <div class="sk-hazard-head"><span class="sk-hazard-title">🏕️ Titik Evakuasi &amp; Posko</span><span class="sk-badge sk-badge-green">${data.kpi.poskoSiap} buka</span></div>
+          <div class="sk-hazard-body">
+            ${topEvak.map((e) => {
+              const pct = e.kapasitas > 0 ? Math.min(100, Math.round((e.terisi / e.kapasitas) * 100)) : 0;
+              return `<div class="sk-hazard-row">
+                <span class="sk-hazard-chip" style="background:#DCFCE7;color:#15803D">${pct}%</span>
+                <div><strong>${SIAGA.esc(e.nama)}</strong><small>${SIAGA.esc(e.kabupaten)} · ${e.terisi}/${e.kapasitas} jiwa</small></div>
+              </div>`;
+            }).join("")}
+          </div>
+          <a class="sk-hazard-foot" href="/evakuasi"><span>Cari titik evakuasi terdekat</span><span>→</span></a>
+        </article>
+
+        <article class="sk-hazard-card">
+          <div class="sk-hazard-head"><span class="sk-hazard-title">📢 Laporan Warga Terbaru</span><span class="sk-badge sk-badge-navy">${data.kpi.terverifikasi} total</span></div>
+          <div class="sk-hazard-body">
+            ${topLap.map((l) => `
+              <div class="sk-hazard-row">
+                <span class="sk-hazard-chip">${SIAGA.esc(l.ikon)}</span>
+                <div><strong>${SIAGA.esc(l.nama_jenis)} · ${SIAGA.esc(l.kabupaten)}</strong><small>${SIAGA.esc(l.kode)} · Status: ${SIAGA.esc(l.status)}</small></div>
+              </div>`).join("")}
+          </div>
+          <a class="sk-hazard-foot" href="/lapor"><span>Kirim atau lacak laporan</span><span>→</span></a>
+        </article>`;
+    }
+
+    const sh = SIAGA.shareText("Pantau peta rawan bencana, TMA sungai, rute aman bebas banjir, dan posko evakuasi Kalimantan Selatan");
+    document.getElementById("shareBtns").innerHTML = `
+      <a class="sk-share-btn" href="${sh.wa}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      <a class="sk-share-btn" href="${sh.tg}" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+      <a class="sk-share-btn" href="${sh.x}" target="_blank" rel="noopener noreferrer">𝕏 X / Twitter</a>
+      <button type="button" class="sk-share-btn" id="btnCopyShare">📋 Salin Teks</button>`;
+    document.getElementById("btnCopyShare").onclick = async function () {
+      try {
+        await navigator.clipboard.writeText(sh.raw);
+        SIAGA.toast("Teks info peta berhasil disalin!");
+        this.textContent = "✓ Tersalin!";
+        setTimeout(() => (this.textContent = "📋 Salin Teks"), 2000);
+      } catch {}
+    };
+
+    let lastDataSig = "";
+    function dataFingerprint(d) {
+      return [
+        (d.bencana || []).map((b) => `${b.id}:${b.tingkat}:${b.aktif}`).join(","),
+        (d.sungai || []).map((s) => `${s.id}:${s.tinggiCm}:${s.status}`).join(","),
+        (d.evakuasi || []).map((e) => `${e.id}:${e.terisi}:${e.status}`).join(","),
+        d.kpi?.terverifikasi, d.kpi?.penanganan, d.kpi?.selesai,
+      ].join("|");
+    }
+
+    async function refreshAll() {
+      try {
+        const [data, bmkg, cuaca, berita] = await Promise.all([
+          SIAGA.apiJson("/api/data"),
+          SIAGA.apiJson("/api/bmkg"),
+          SIAGA.apiJson("/api/cuaca"),
+          SIAGA.apiJson("/api/berita"),
+        ]);
+        cacheData = data;
+        lastDataSig = dataFingerprint(data);
+        renderMapAndTable();
+        renderTmaGrid(data.sungai);
+        loadSummaryCards(data, bmkg, cuaca);
+        const pickNews = berita.items?.find((x) => x.external) || berita.items?.[0];
+        if (pickNews) {
+          document.getElementById("featMeta").textContent = `${pickNews.tanggal} · ${pickNews.sumber}`;
+          document.getElementById("featTitle").textContent = pickNews.judul;
+          document.getElementById("featDesc").textContent = pickNews.ringkasan;
+        }
+        SIAGA.initReveal();
+      } catch (err) {
+        document.getElementById("peringatan").innerHTML = `<div class="sk-alert sk-alert-warn">⚠️ Sebagian data langsung sedang dimuat ulang (${SIAGA.esc(err.message)}).</div>`;
+      }
+    }
+
+    refreshAll();
+    SIAGA.createPoller(async () => {
+      const fresh = await SIAGA.apiJson("/api/data");
+      const sig = dataFingerprint(fresh);
+      if (sig !== lastDataSig) {
+        lastDataSig = sig;
+        cacheData = fresh;
+        renderMapAndTable();
+        renderTmaGrid(fresh.sungai);
+      }
+    }, 15000);
+  </script>
+</body>
+</html>

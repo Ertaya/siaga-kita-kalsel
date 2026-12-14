@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SIAGA KITA">
+  <!-- Rounded square civic badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#F7F6F1" stroke="#163C60" stroke-width="3"/>
+
+  <!-- Alert signal rays -->
+  <g stroke="#C81E25" stroke-width="3.2" stroke-linecap="round">
+    <line x1="32" y1="9.5" x2="32" y2="15"/>
+    <line x1="16.5" y1="15" x2="20.5" y2="19"/>
+    <line x1="47.5" y1="15" x2="43.5" y2="19"/>
+    <line x1="10.5" y1="28" x2="15.5" y2="29.5"/>
+    <line x1="53.5" y1="28" x2="48.5" y2="29.5"/>
+  </g>
+
+  <!-- Crimson emergency beacon dome -->
+  <path d="M20 42V32a12 12 0 0 1 24 0v10H20Z" fill="#C81E25"/>
+  <!-- Crisp geometric highlight arc -->
+  <path d="M25.5 34.5V32a6.5 6.5 0 0 1 6.5-6.5" fill="none" stroke="#F7F6F1" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Civic navy siren base -->
+  <rect x="16" y="42" width="32" height="5.5" rx="2.5" fill="#163C60"/>
+  <path d="M13 51a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v2.5a1.5 1.5 0 0 1-1.5 1.5h-35A1.5 1.5 0 0 1 13 53.5V51Z" fill="#163C60"/>
+</svg>

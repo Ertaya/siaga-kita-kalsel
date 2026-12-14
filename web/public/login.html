@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk &amp; Daftar Multi-Level — SIAGA KITA Kalimantan Selatan</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Portal Akses Multi-Level</span></div>
+        <h1>Masuk &amp; Daftar Akun SIAGA KITA</h1>
+        <p>Satu pintu autentikasi aman berbasis hak akses 3 tingkat: <strong>Pengguna (Masyarakat)</strong>, <strong>Pegawai Lapangan BPBD</strong>, dan <strong>Administrator Sistem</strong>.</p>
+      </div>
+      <a class="sk-btn sk-btn-white" href="/">← Kembali ke Peta Publik</a>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <div id="authNotice" aria-live="polite"></div>
+
+    <div class="sk-auth-grid">
+      <!-- LEFT: LOGIN & REGISTER CARD -->
+      <section class="sk-card" data-reveal>
+        <div class="sk-chips" id="authTabs" role="tablist" aria-label="Pilih mode autentikasi" style="margin-bottom:18px;">
+          <button type="button" class="sk-chip active" role="tab" aria-selected="true" data-mode="login">🔐 Masuk Akun</button>
+          <button type="button" class="sk-chip" role="tab" aria-selected="false" data-mode="register">✨ Daftar Pengguna Baru</button>
+        </div>
+
+        <div id="authErr" aria-live="polite"></div>
+
+        <!-- LOGIN FORM (No prefilled passwords) -->
+        <form id="loginForm">
+          <div class="sk-field">
+            <label class="sk-label" for="loginUser">Username</label>
+            <input class="sk-input" id="loginUser" autocomplete="username" placeholder="Contoh: warga, pegawai, atau admin" required>
+          </div>
+          <div class="sk-field">
+            <label class="sk-label" for="loginPass">Password</label>
+            <input class="sk-input" id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password Anda" required>
+          </div>
+          <button type="submit" class="sk-btn sk-btn-navy sk-btn-full" id="btnLoginSubmit">Masuk sesuai Level Akun →</button>
+          <p style="margin:12px 0 0;font-size:0.81rem;color:var(--sk-text-subtle);text-align:center;">
+            Sistem otomatis mengarahkan ke <strong>/akun</strong> (Pengguna), <strong>/pegawai</strong> (Pegawai BPBD), atau <strong>/admin</strong> (Administrator).
+          </p>
+        </form>
+
+        <!-- REGISTER FORM (Strictly Level 1 Pengguna) -->
+        <form id="registerForm" style="display:none;">
+          <div class="sk-alert sk-alert-info" style="margin-bottom:14px;">
+            👤 <span>Pendaftaran mandiri membuat akun <strong>Level 1 (Pengguna / Masyarakat)</strong>. Akun Pegawai &amp; Admin hanya dapat ditetapkan oleh Administrator.</span>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field">
+              <label class="sk-label" for="regNama">Nama Lengkap</label>
+              <input class="sk-input" id="regNama" maxlength="80" placeholder="Nama lengkap Anda" required>
+            </div>
+            <div class="sk-field">
+              <label class="sk-label" for="regUser">Username</label>
+              <input class="sk-input" id="regUser" maxlength="24" placeholder="huruf kecil/angka/_" required>
+            </div>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field">
+              <label class="sk-label" for="regKab">Kabupaten/Kota Domisili</label>
+              <select class="sk-select" id="regKab" required></select>
+            </div>
+            <div class="sk-field">
+              <label class="sk-label" for="regTelp">Nomor HP / WhatsApp</label>
+              <input class="sk-input" id="regTelp" maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx" required>
+            </div>
+          </div>
+          <div class="sk-field">
+            <label class="sk-label" for="regPass">Password (min. 6 karakter)</label>
+            <input class="sk-input" id="regPass" type="password" autocomplete="new-password" minlength="6" placeholder="Minimal 6 karakter" required>
+          </div>
+          <button type="submit" class="sk-btn sk-btn-green sk-btn-full" id="btnRegSubmit">Daftar &amp; Masuk ke Portal Pengguna</button>
+        </form>
+
+        <!-- LOCAL DEMO ACCOUNTS REFERENCE -->
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--sk-border);">
+          <strong style="display:block;font-size:0.84rem;margin-bottom:8px;">Akun Pengujian Multi-Level (Instalasi Lokal)</strong>
+          <div class="sk-table-wrap">
+            <table class="sk-table" style="font-size:0.81rem;">
+              <thead><tr><th>Level</th><th>Username</th><th>Password</th><th>Portal</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sk-role-pill role-pengguna">👤 Pengguna</span></td><td><code>warga</code></td><td><code>warga123</code></td><td><code>/akun</code></td></tr>
+                <tr><td><span class="sk-role-pill role-pegawai">🦺 Pegawai</span></td><td><code>pegawai</code></td><td><code>pegawai123</code></td><td><code>/pegawai</code></td></tr>
+                <tr><td><span class="sk-role-pill role-admin">🛡️ Admin</span></td><td><code>admin</code></td><td><code>admin123</code></td><td><code>/admin</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: 3-LEVEL ACCESS CONTROL MATRIX -->
+      <aside class="sk-role-matrix" data-reveal>
+        <div class="sk-role-card rc-pengguna">
+          <h3><span>👤 Level 1 — Pengguna (Masyarakat)</span><span class="sk-role-pill role-pengguna">/akun</span></h3>
+          <ul>
+            <li>Memantau riwayat laporan pribadi &amp; membatalkan laporan berstatus <em>Menunggu</em>.</li>
+            <li>Peringatan bencana &amp; TMA sungai terfilter otomatis sesuai Kabupaten/Kota domisili.</li>
+            <li>Menyimpan daftar <strong>Posko Evakuasi Favorit</strong> keluarga &amp; isi otomatis form <code>/lapor</code>.</li>
+            <li>Ditolak server (<code>403 Forbidden</code>) saat mencoba masuk panel Pegawai atau Admin.</li>
+          </ul>
+        </div>
+
+        <div class="sk-role-card rc-pegawai">
+          <h3><span>🦺 Level 2 — Pegawai (Petugas BPBD)</span><span class="sk-role-pill role-pegawai">/pegawai</span></h3>
+          <ul>
+            <li>Verifikasi &amp; tindak lanjut laporan warga (ubah status &amp; tulis catatan lapangan).</li>
+            <li><strong>Update TMA (Tinggi Muka Air) Sungai</strong> real-time lengkap dengan grafik sparkline.</li>
+            <li>Perbarui okupansi/status posko evakuasi &amp; titik bencana lapangan.</li>
+            <li><em>Tanpa hak hapus permanen</em> data master, jenis bencana, atau kelola akun (<code>403</code> di <code>/admin</code>).</li>
+          </ul>
+        </div>
+
+        <div class="sk-role-card rc-admin">
+          <h3><span>🛡️ Level 3 — Administrator Sistem</span><span class="sk-role-pill role-admin">/admin</span></h3>
+          <ul>
+            <li>Kendali penuh CRUD + penghapusan permanen laporan, bencana, posko, &amp; jenis simbol.</li>
+            <li><strong>Manajemen Akun Multi-Level</strong>: tambah Pegawai/Admin, ubah role, aktif/nonaktifkan akun.</li>
+            <li>Pemantauan <strong>Log Audit Sistem</strong> seluruh aktivitas petugas dan perubahan data.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/masuk");
+
+    const loginForm = document.getElementById("loginForm");
+    const regForm = document.getElementById("registerForm");
+    const errBox = document.getElementById("authErr");
+
+    function setMode(mode) {
+      errBox.innerHTML = "";
+      document.querySelectorAll("#authTabs .sk-chip").forEach((b) => {
+        const active = b.dataset.mode === mode;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      loginForm.style.display = mode === "login" ? "block" : "none";
+      regForm.style.display = mode === "register" ? "block" : "none";
+    }
+
+    document.querySelectorAll("#authTabs .sk-chip").forEach((b) => {
+      b.onclick = () => setMode(b.dataset.mode);
+    });
+
+    if (window.location.pathname === "/daftar" || new URLSearchParams(window.location.search).get("tab") === "daftar") {
+      setMode("register");
+    }
+
+    SIAGA.apiJson("/api/data").then((d) => {
+      document.getElementById("regKab").innerHTML = (d.kabupaten || [])
+        .map((k) => `<option value="${SIAGA.esc(k.nama)}">${SIAGA.esc(k.nama)}</option>`).join("");
+    }).catch(() => {});
+
+    SIAGA.getAuth(true).then((a) => {
+      if (a.authenticated && a.user) {
+        const home = a.user.role === "admin" ? "/admin" : a.user.role === "pegawai" ? "/pegawai" : "/akun";
+        document.getElementById("authNotice").innerHTML = `
+          <div class="sk-alert sk-alert-ok">
+            <span>✅</span>
+            <span>Anda sudah masuk sebagai <strong>${SIAGA.esc(a.user.nama)}</strong> (level <strong>${SIAGA.esc(a.user.role)}</strong>).
+            <a href="${home}" style="text-decoration:underline;font-weight:800">Buka Dashboard Anda →</a></span>
+          </div>`;
+      }
+    });
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      errBox.innerHTML = "";
+      const btn = document.getElementById("btnLoginSubmit");
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi sesi…";
+      try {
+        const res = await SIAGA.apiJson("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("loginUser").value.trim(),
+            password: document.getElementById("loginPass").value,
+          }),
+        });
+        document.getElementById("loginPass").value = "";
+        await SIAGA.getAuth(true);
+        SIAGA.toast(`Selamat datang, ${res.user.nama}!`);
+        window.location.href = res.redirect || "/akun";
+      } catch (err) {
+        errBox.innerHTML = `<div class="sk-alert sk-alert-err">⚠️ ${SIAGA.esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Masuk sesuai Level Akun →";
+      }
+    };
+
+    regForm.onsubmit = async (e) => {
+      e.preventDefault();
+      errBox.innerHTML = "";
+      const btn = document.getElementById("btnRegSubmit");
+      btn.disabled = true;
+      btn.textContent = "Mendaftarkan akun…";
+      try {
+        const res = await SIAGA.apiJson("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama: document.getElementById("regNama").value.trim(),
+            username: document.getElementById("regUser").value.trim(),
+            kabupaten: document.getElementById("regKab").value,
+            telp: document.getElementById("regTelp").value.trim(),
+            password: document.getElementById("regPass").value,
+          }),
+        });
+        document.getElementById("regPass").value = "";
+        await SIAGA.getAuth(true);
+        SIAGA.toast("Akun pengguna berhasil dibuat!");
+        window.location.href = res.redirect || "/akun";
+      } catch (err) {
+        errBox.innerHTML = `<div class="sk-alert sk-alert-err">⚠️ ${SIAGA.esc(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Daftar & Masuk ke Portal Pengguna";
+      }
+    };
+  </script>
+</body>
+</html>

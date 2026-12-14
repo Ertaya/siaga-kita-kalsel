@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistik Bencana Kalimantan Selatan — SIAGA KITA</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero accent-navy">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Statistik</span></div>
+        <h1>Statistik Bencana Kalimantan Selatan</h1>
+        <p>Rekapitulasi data pelaporan masyarakat, verifikasi lapangan, dan tindak lanjut insiden di seluruh 13 Kabupaten/Kota.</p>
+      </div>
+      <button type="button" class="sk-btn sk-btn-white" id="btnExportCsv">⬇ Unduh Rekap CSV</button>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <div id="statErr" aria-live="polite"></div>
+
+    <section class="sk-charts-row">
+      <div class="sk-card sk-chart-card">
+        <h2>Laporan Berdasarkan 13 Kabupaten/Kota</h2>
+        <div class="sk-chart-box"><canvas id="chartKab"></canvas></div>
+      </div>
+      <div class="sk-card sk-chart-card">
+        <h2>Laporan Berdasarkan Jenis Bencana</h2>
+        <div class="sk-chart-box"><canvas id="chartJenis"></canvas></div>
+      </div>
+    </section>
+
+    <section class="sk-stats-bottom">
+      <div class="sk-card">
+        <div class="sk-section-head" style="margin-bottom:12px;">
+          <h2 style="font-size:1.15rem;">Data Bulanan</h2>
+          <span class="sk-badge sk-badge-navy">6 Bulan Terakhir</span>
+        </div>
+        <div class="sk-table-wrap">
+          <table class="sk-table tabular">
+            <thead>
+              <tr><th>Bulan</th><th>Total Laporan</th><th>Selesai</th><th>Dalam Proses</th></tr>
+            </thead>
+            <tbody id="bulananBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sk-kpi-stack">
+        <div class="sk-kpi-banner">
+          <div><div class="sk-kpi-val" id="stVerif">-</div><div class="sk-kpi-lbl">Laporan Terverifikasi</div></div>
+          <div><div class="sk-kpi-val" id="stProses" style="color:var(--sk-siaga)">-</div><div class="sk-kpi-lbl">Dalam Penanganan</div></div>
+          <div><div class="sk-kpi-val" id="stSelesai" style="color:var(--sk-selesai)">-</div><div class="sk-kpi-lbl">Selesai</div></div>
+        </div>
+        <div class="sk-kpi-banner">
+          <div><div class="sk-kpi-val" id="stAktif" style="color:var(--sk-primary)">-</div><div class="sk-kpi-lbl">Bencana Aktif</div></div>
+          <div><div class="sk-kpi-val" id="stMenunggu" style="color:var(--sk-siaga)">-</div><div class="sk-kpi-lbl">Menunggu Verifikasi</div></div>
+          <div><div class="sk-kpi-val" id="stKab" style="color:var(--sk-navy)">13</div><div class="sk-kpi-lbl">Kab/Kota Terpantau</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/statistik");
+    let statsCache = null, chartKabInst = null, chartJenisInst = null;
+
+    function applyChartTheme() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      const tickColor = dark ? "#CBD5E1" : "#374151";
+      const gridColor = dark ? "rgba(148,163,184,0.16)" : "rgba(148,163,184,0.25)";
+      const barColor = dark ? "#60A5FA" : "#163C60";
+      const sliceBorder = dark ? "#0F1E2E" : "#FFFFFF";
+      if (chartKabInst) {
+        chartKabInst.data.datasets[0].backgroundColor = barColor;
+        chartKabInst.options.scales.x.ticks.color = tickColor;
+        chartKabInst.options.scales.y.ticks.color = tickColor;
+        chartKabInst.options.scales.y.grid.color = gridColor;
+        chartKabInst.update();
+      }
+      if (chartJenisInst) {
+        chartJenisInst.data.datasets[0].borderColor = sliceBorder;
+        chartJenisInst.options.plugins.legend.labels.color = tickColor;
+        chartJenisInst.update();
+      }
+    }
+    window.addEventListener("sk-theme-change", applyChartTheme);
+
+    SIAGA.apiJson("/api/statistik").then((d) => {
+      statsCache = d;
+      document.getElementById("stVerif").textContent = d.kpi.terverifikasi;
+      document.getElementById("stProses").textContent = d.kpi.penanganan;
+      document.getElementById("stSelesai").textContent = d.kpi.selesai;
+      document.getElementById("stAktif").textContent = d.kpi.bencanaAktif;
+      document.getElementById("stMenunggu").textContent = d.kpi.menunggu;
+
+      chartKabInst = new Chart("chartKab", {
+        type: "bar",
+        data: {
+          labels: d.perKabupaten.map((x) => x[0]),
+          datasets: [{
+            label: "Jumlah Laporan",
+            data: d.perKabupaten.map((x) => x[1]),
+            backgroundColor: "#163C60",
+            borderRadius: 6,
+            maxBarThickness: 28,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: "rgba(148,163,184,0.22)" }, border: { display: false }, ticks: { color: "#374151" } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: "#374151", maxRotation: 40, minRotation: 25, font: { size: 11 } } },
+          },
+        },
+      });
+
+      chartJenisInst = new Chart("chartJenis", {
+        type: "doughnut",
+        data: {
+          labels: d.perJenis.map((x) => x.nama),
+          datasets: [{
+            data: d.perJenis.map((x) => x.jumlah),
+            backgroundColor: d.perJenis.map((x) => x.warna),
+            borderColor: "#FFFFFF",
+            borderWidth: 2,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "52%",
+          plugins: {
+            legend: { position: window.innerWidth < 640 ? "bottom" : "right", labels: { usePointStyle: true, padding: 12, color: "#374151" } },
+          },
+        },
+      });
+      applyChartTheme();
+
+      document.getElementById("bulananBody").innerHTML = d.bulanan.map((r) => `
+        <tr>
+          <td><strong>${SIAGA.esc(r.bulan)}</strong></td>
+          <td>${r.total}</td>
+          <td style="color:var(--sk-selesai);font-weight:700">${r.selesai}</td>
+          <td style="color:var(--sk-siaga);font-weight:700">${r.proses}</td>
+        </tr>`).join("");
+    }).catch((err) => {
+      document.getElementById("statErr").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ Gagal memuat statistik: ${SIAGA.esc(err.message)}</div>`;
+    });
+
+    function csvCell(v) {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    document.getElementById("btnExportCsv").onclick = () => {
+      if (!statsCache) return;
+      const lines = ["Bulan,Total Laporan,Selesai,Dalam Proses"];
+      statsCache.bulanan.forEach((r) => {
+        lines.push([csvCell(r.bulan), r.total, r.selesai, r.proses].join(","));
+      });
+      // UTF-8 BOM + CRLF for clean Indonesian display in Windows Excel
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "statistik-siaga-kita-kalsel.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: siaga-kita-kalsel
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: echo "SIAGA KITA zero-dependency Node.js ready"
+    startCommand: node web/server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: admin123

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Pengguna (Masyarakat) — SIAGA KITA Kalimantan Selatan</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <main class="sk-container" id="main-content">
+    <div id="userGate" style="display:none;"></div>
+
+    <div id="userDash" style="display:none;">
+      <div class="sk-section-head" style="margin-bottom:20px;">
+        <div>
+          <span class="sk-role-pill role-pengguna" style="margin-bottom:8px;">👤 Level 1 · Pengguna / Masyarakat</span>
+          <h1 style="margin:0;font-size:1.78rem;font-weight:800;" id="uGreet">Portal Warga Siaga</h1>
+          <p style="margin:4px 0 0;color:var(--sk-text-muted);font-size:0.9rem;" id="uSub">Pantau riwayat laporan Anda, peringatan wilayah domisili, dan posko evakuasi favorit keluarga.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="sk-btn sk-btn-crimson" href="/lapor">📷 Kirim Laporan Baru</a>
+          <a class="sk-btn sk-btn-outline" href="/edukasi">🎒 Tas Siaga 72 Jam</a>
+          <button type="button" class="sk-btn sk-btn-ghost" id="btnUserLogout">Keluar</button>
+        </div>
+      </div>
+
+      <section class="sk-admin-kpis" data-reveal>
+        <div class="sk-admin-kpi"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Total Laporan Saya</div><div class="sk-admin-kpi-val" id="ukTotal">0</div></div>
+        <div class="sk-admin-kpi kpi-amber"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Menunggu / Diproses</div><div class="sk-admin-kpi-val" id="ukAktif">0</div></div>
+        <div class="sk-admin-kpi kpi-green"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Posko Favorit</div><div class="sk-admin-kpi-val" id="ukFav">0</div></div>
+        <div class="sk-admin-kpi kpi-red"><div style="font-size:0.82rem;font-weight:700;color:var(--sk-text-muted)">Bencana di Wilayah</div><div class="sk-admin-kpi-val" id="ukLokal">0</div></div>
+      </section>
+
+      <div class="sk-chips" id="userTabs" role="tablist" aria-label="Menu portal pengguna">
+        <button type="button" class="sk-chip active" role="tab" aria-selected="true" data-tab="laporan">📋 Riwayat Laporan Saya</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="wilayah">🌊 Pantauan Wilayah Saya</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="favorit">⭐ Posko Evakuasi Favorit</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-tab="profil">⚙️ Profil &amp; Domisili</button>
+      </div>
+
+      <!-- TAB 1: MY REPORTS -->
+      <section id="utab-laporan">
+        <div id="myLaporanList" style="display:grid;gap:14px;"></div>
+      </section>
+
+      <!-- TAB 2: LOCAL ALERTS & TMA -->
+      <section id="utab-wilayah" style="display:none;">
+        <div class="sk-card" style="margin-bottom:18px;">
+          <h2 style="margin:0 0 12px;font-size:1.12rem;" id="wilHeading">Peringatan Bencana Sekitar Wilayah Anda</h2>
+          <div id="localBencanaList" style="display:grid;gap:10px;"></div>
+        </div>
+        <div class="sk-card">
+          <h2 style="margin:0 0 12px;font-size:1.12rem;">Tinggi Muka Air (TMA) Sungai Terdekat</h2>
+          <div class="sk-tma-grid" id="localSungaiGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SAVED SHELTERS -->
+      <section id="utab-favorit" style="display:none;">
+        <div class="sk-card" style="margin-bottom:18px;">
+          <h2 style="margin:0 0 10px;font-size:1.12rem;">⭐ Posko Evakuasi Tersimpan untuk Keluarga</h2>
+          <div class="sk-news-grid" id="savedEvakGrid"></div>
+        </div>
+        <div class="sk-card">
+          <h2 style="margin:0 0 10px;font-size:1.12rem;">Semua Posko Kalimantan Selatan (Klik Bintang untuk Simpan)</h2>
+          <div class="sk-news-grid" id="allEvakGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFILE -->
+      <section id="utab-profil" style="display:none;">
+        <form class="sk-card" id="profilForm" style="max-width:560px;">
+          <h2 style="margin:0 0 14px;font-size:1.15rem;">Pengaturan Profil &amp; Domisili Siaga</h2>
+          <p style="margin:0 0 14px;font-size:0.84rem;color:var(--sk-text-muted);">Data ini otomatis mengisi langkah pelapor di form <strong>Kirim Laporan</strong> dan memfilter peringatan wilayah Anda.</p>
+          <div class="sk-field">
+            <label class="sk-label" for="pfNama">Nama Lengkap</label>
+            <input class="sk-input" id="pfNama" maxlength="80" required>
+          </div>
+          <div class="sk-field-row">
+            <div class="sk-field">
+              <label class="sk-label" for="pfKab">Kabupaten/Kota Domisili</label>
+              <select class="sk-select" id="pfKab" required></select>
+            </div>
+            <div class="sk-field">
+              <label class="sk-label" for="pfTelp">Nomor HP / WhatsApp</label>
+              <input class="sk-input" id="pfTelp" maxlength="20" inputmode="tel" required>
+            </div>
+          </div>
+          <button type="submit" class="sk-btn sk-btn-navy">Simpan Perubahan Profil</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/akun");
+
+    let dash = null;
+    const WARNA = { waspada: "#CA8A04", siaga: "#D97706", awas: "#C81E25", normal: "#0C7A43" };
+
+    document.getElementById("btnUserLogout").onclick = () => SIAGA.logout();
+
+    document.querySelectorAll("#userTabs .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#userTabs .sk-chip").forEach((x) => {
+          x.classList.remove("active");
+          x.setAttribute("aria-selected", "false");
+        });
+        b.classList.add("active");
+        b.setAttribute("aria-selected", "true");
+        ["laporan", "wilayah", "favorit", "profil"].forEach((t) => {
+          document.getElementById(`utab-${t}`).style.display = b.dataset.tab === t ? "block" : "none";
+        });
+      };
+    });
+
+    window.cancelMyReport = async (id) => {
+      if (!confirm("Batalkan laporan ini? Hanya laporan berstatus Menunggu yang dapat dibatalkan.")) return;
+      try {
+        await SIAGA.apiJson(`/api/pengguna/laporan/${id}`, { method: "DELETE" });
+        SIAGA.toast("Laporan berhasil dibatalkan.", "info");
+        await loadDashboard();
+      } catch (err) {
+        SIAGA.toast(err.message, "err");
+      }
+    };
+
+    window.toggleFav = async (evakuasiId) => {
+      try {
+        const res = await SIAGA.apiJson("/api/pengguna/bookmark", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ evakuasiId }),
+        });
+        SIAGA.toast(res.saved ? "Posko disimpan ke daftar favorit!" : "Posko dihapus dari favorit.", "ok");
+        await loadDashboard();
+      } catch (err) {
+        SIAGA.toast(err.message, "err");
+      }
+    };
+
+    function shelterCard(e, isSaved) {
+      const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}`;
+      return `<article class="sk-news-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="sk-badge sk-badge-navy">${SIAGA.esc(e.kategori)}</span>
+            <span class="sk-badge sk-badge-green">${e.terisi}/${e.kapasitas} jiwa</span>
+          </div>
+          <h3>${SIAGA.esc(e.nama)}</h3>
+          <p style="margin:6px 0;font-size:0.84rem;color:var(--sk-text-muted);">${SIAGA.esc(e.alamat)} · <strong>${SIAGA.esc(e.kabupaten)}</strong></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--sk-border);">
+          <button type="button" class="sk-btn sk-btn-sm ${isSaved ? "sk-btn-crimson" : "sk-btn-outline"}" onclick="toggleFav(${e.id})">${isSaved ? "★ Hapus Favorit" : "☆ Simpan Favorit"}</button>
+          <a class="sk-btn sk-btn-sm sk-btn-green" href="${navUrl}" target="_blank" rel="noopener noreferrer">🧭 Rute</a>
+        </div>
+      </article>`;
+    }
+
+    async function loadDashboard() {
+      const gate = document.getElementById("userGate");
+      const wrap = document.getElementById("userDash");
+      try {
+        dash = await SIAGA.apiJson("/api/pengguna/dashboard");
+        gate.style.display = "none";
+        wrap.style.display = "block";
+        const u = dash.user;
+
+        document.getElementById("uGreet").textContent = `Halo, ${u.nama}`;
+        document.getElementById("uSub").textContent = `Domisili Siaga: ${u.kabupaten} · Username: @${u.username} · Level: ${u.role.toUpperCase()}`;
+
+        const aktifCount = dash.myLaporan.filter((l) => l.status !== "selesai").length;
+        SIAGA.animateNumber(document.getElementById("ukTotal"), dash.myLaporan.length);
+        SIAGA.animateNumber(document.getElementById("ukAktif"), aktifCount);
+        SIAGA.animateNumber(document.getElementById("ukFav"), dash.savedEvakuasi.length);
+        SIAGA.animateNumber(document.getElementById("ukLokal"), dash.localBencana.length);
+
+        document.getElementById("myLaporanList").innerHTML = dash.myLaporan.map((r) => `
+          <article class="sk-card">
+            <div class="sk-section-head" style="margin-bottom:8px;">
+              <div>
+                <strong>${SIAGA.esc(r.kode)} · ${SIAGA.esc(r.ikon)} ${SIAGA.esc(r.nama_jenis)}</strong>
+                <span style="font-size:0.82rem;color:var(--sk-text-subtle)"> · ${SIAGA.esc(r.created_at)}</span>
+              </div>
+              <span class="sk-badge sk-badge-${SIAGA.esc(r.status)}">${SIAGA.esc(r.status)}</span>
+            </div>
+            <p style="margin:0 0 6px;font-size:0.88rem;"><strong>Lokasi:</strong> ${SIAGA.esc(r.kabupaten)} — ${SIAGA.esc(r.lokasi)}</p>
+            <p style="margin:0 0 8px;font-size:0.88rem;color:var(--sk-text-muted);">${SIAGA.esc(r.deskripsi)}</p>
+            <div style="padding:10px 12px;border-radius:10px;background:var(--sk-surface-muted);font-size:0.84rem;margin-bottom:10px;">
+              <strong>Catatan Petugas BPBD:</strong> ${SIAGA.esc(r.catatan || "Sedang menunggu verifikasi tim Pusdalops BPBD.")}
+              ${r.updated_by ? `<div style="font-size:0.75rem;color:var(--sk-text-subtle);margin-top:3px;">Diperbarui oleh ${SIAGA.esc(r.updated_by)} (${SIAGA.esc(r.updated_at || "")})</div>` : ""}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="sk-btn sk-btn-sm sk-btn-outline" href="https://www.google.com/maps?q=${r.lat},${r.lng}" target="_blank" rel="noopener noreferrer">📍 Lihat Peta</a>
+              ${r.status === "menunggu" ? `<button type="button" class="sk-btn sk-btn-sm sk-btn-crimson" onclick="cancelMyReport(${r.id})">Batalkan Laporan</button>` : ""}
+            </div>
+          </article>`).join("") || `<div class="sk-card">Belum ada laporan atas akun ini. <a href="/lapor" style="text-decoration:underline;font-weight:700">Kirim laporan pertama Anda →</a></div>`;
+
+        document.getElementById("wilHeading").textContent = dash.isExactLocalBencana
+          ? `Peringatan Bencana Aktif di ${u.kabupaten}`
+          : `Situasi Bencana Terdekat Kalimantan Selatan (Belum ada titik aktif khusus di ${u.kabupaten})`;
+
+        document.getElementById("localBencanaList").innerHTML = dash.localBencana.map((b) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--sk-border);border-radius:12px;">
+            <div>
+              <strong>${SIAGA.esc(b.ikon)} ${SIAGA.esc(b.judul)}</strong>
+              <div style="font-size:0.83rem;color:var(--sk-text-muted);">${SIAGA.esc(b.kabupaten)} · ${SIAGA.esc(b.lokasi)}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="sk-badge sk-badge-${SIAGA.esc(b.tingkat)}">${SIAGA.esc(b.tingkat)}</span>
+              <a class="sk-btn sk-btn-sm sk-btn-navy" href="/live">Pantau Live</a>
+            </div>
+          </div>`).join("");
+
+        document.getElementById("localSungaiGrid").innerHTML = (dash.localSungai || []).map((s) => {
+          const col = WARNA[s.status] || "#0C7A43";
+          return `<article class="sk-tma-card st-${SIAGA.esc(s.status)}">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <div><strong>${SIAGA.esc(s.nama)}</strong><small style="display:block;color:var(--sk-text-subtle)">${SIAGA.esc(s.pos)}</small></div>
+              <span class="sk-badge sk-badge-${SIAGA.esc(s.status)}">${SIAGA.esc(s.status)}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span class="sk-tma-val" style="color:${col}">${s.tinggiCm} <small style="font-size:0.78rem">cm</small></span>
+              <span style="font-size:0.78rem;font-weight:700;color:${col}">${SIAGA.esc(s.tren)}</span>
+            </div>
+            ${SIAGA.riverSparklineSvg(s.riwayat, s.siagaCm, s.awasCm, col)}
+          </article>`;
+        }).join("");
+
+        const savedIds = new Set(u.saved_evakuasi || []);
+        document.getElementById("savedEvakGrid").innerHTML = dash.savedEvakuasi.map((e) => shelterCard(e, true)).join("")
+          || '<p style="color:var(--sk-text-subtle);margin:0">Belum ada posko favorit. Simpan posko di daftar bawah agar mudah diakses saat darurat.</p>';
+        document.getElementById("allEvakGrid").innerHTML = dash.allEvakuasi.map((e) => shelterCard(e, savedIds.has(e.id))).join("");
+
+        document.getElementById("pfNama").value = u.nama || "";
+        document.getElementById("pfTelp").value = u.telp || "";
+        document.getElementById("pfKab").innerHTML = dash.kabupaten.map((k) => `<option value="${SIAGA.esc(k.nama)}" ${k.nama === u.kabupaten ? "selected" : ""}>${SIAGA.esc(k.nama)}</option>`).join("");
+        SIAGA.initReveal();
+      } catch (err) {
+        wrap.style.display = "none";
+        gate.style.display = "block";
+        gate.innerHTML = `
+          <div class="sk-denied-card">
+            <div style="font-size:2.4rem;margin-bottom:8px;">🔐</div>
+            <h1 style="margin:0 0 8px;font-size:1.45rem;">Masuk Diperlukan</h1>
+            <p style="margin:0 0 18px;color:var(--sk-text-muted);">${SIAGA.esc(err.message)}</p>
+            <a class="sk-btn sk-btn-navy" href="/masuk">Masuk atau Daftar Akun →</a>
+          </div>`;
+      }
+    }
+
+    document.getElementById("profilForm").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await SIAGA.apiJson("/api/pengguna/profil", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama: document.getElementById("pfNama").value.trim(),
+            kabupaten: document.getElementById("pfKab").value,
+            telp: document.getElementById("pfTelp").value.trim(),
+          }),
+        });
+        await SIAGA.getAuth(true);
+        SIAGA.toast("Profil & domisili siaga berhasil diperbarui!");
+        await loadDashboard();
+      } catch (err) {
+        SIAGA.toast(err.message, "err");
+      }
+    };
+
+    loadDashboard();
+  </script>
+</body>
+</html>

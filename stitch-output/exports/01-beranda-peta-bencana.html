@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>SIAGA KITA - Tanggap Bencana Kalimantan Selatan</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{primary:"#C81E25","primary-hover":"#A8161C","primary-soft":"#FDE2E0","primary-surface":"#FEF0EF",secondary:"#163C60","secondary-hover":"#102D49","secondary-soft":"#E9EEF4","accent-gold":"#C99A49",background:"#F7F6F1",surface:"#FFFFFF","surface-muted":"#EEF1F6","text-primary":"#111827","text-secondary":"#4B5563",border:"#E2E6EC","status-awas":"#C81E25","status-siaga":"#D97706","status-waspada":"#B45309","status-selesai":"#0C7A43","status-diverifikasi":"#163C60"},fontFamily:{sans:["Plus Jakarta Sans","Inter","system-ui","sans-serif"]},borderRadius:{sm:"8px",md:"12px",lg:"16px",xl:"20px",pill:"9999px"}}}};</script></head><body class="bg-background font-sans text-text-primary antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 w-full z-50 bg-surface border-b border-border shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-[1240px] mx-auto px-6 h-[72px] flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><div class="w-10 h-10 rounded-md bg-primary flex items-center justify-center text-white shadow-sm ring-2 ring-primary/20"><span class="material-symbols-outlined text-[24px]">emergency</span></div><div class="flex flex-col"><span class="font-extrabold text-base tracking-tight text-secondary uppercase leading-none">SIAGA KITA</span><span class="text-[11px] font-semibold text-text-secondary tracking-wide uppercase mt-0.5">Kalimantan Selatan</span></div></div><nav class="hidden lg:flex items-center gap-7 h-full" data-active-classes="text-text-primary font-bold border-b-2 border-primary"><a aria-current="page" class="h-full flex items-center transition-colors text-text-primary font-bold border-b-2 border-primary" data-path="peta-bencana" href="#">Peta Bencana</a><a class="text-sm font-semibold text-text-secondary hover:text-text-primary h-full flex items-center transition-colors" data-path="kirim-laporan" href="#">Kirim Laporan</a><a class="text-sm font-semibold text-text-secondary hover:text-text-primary h-full flex items-center transition-colors" data-path="berita-utama" href="#">Berita Utama</a><a class="text-sm font-semibold text-text-secondary hover:text-text-primary h-full flex items-center transition-colors" data-path="kontak-darurat" href="#">Kontak Darurat</a><a class="text-sm font-semibold text-text-secondary hover:text-text-primary h-full flex items-center transition-colors" data-path="statistik" href="#">Statistik</a></nav><div class="flex items-center gap-3 shrink-0"><a class="px-4 py-2 rounded-sm border border-border text-sm font-semibold text-text-secondary hover:bg-surface-muted hover:text-text-primary transition-all" data-path="login-admin" href="#">Login Admin</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></div></div></header><main class="w-full pt-[72px] bg-background flex-1"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="w-full bg-white border-b border-border">
+<div class="max-w-[1240px] mx-auto px-6 pt-10 pb-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Column (Hero Content) -->
+<div class="lg:col-span-5 flex flex-col justify-center pr-0 lg:pr-2">
+<!-- Emergency live badge -->
+<div class="inline-flex items-center gap-2 bg-red-50 text-red-700 border border-red-200 text-xs px-3.5 py-1.5 rounded-full w-max mb-6 font-semibold shadow-xs">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span>Pusat Koordinasi &amp; Tanggap Bencana Kalsel</span>
+</div>
+<!-- Bold headline with brand styling -->
+<h1 class="text-[38px] xl:text-[44px] font-extrabold leading-[1.16] tracking-tight mb-4 text-[#111827]">
+<span class="text-primary block sm:inline">Siaga Kita:</span> Bersama Menghadapi Bencana di Kalimantan Selatan
+          </h1>
+<!-- Subtitle -->
+<p class="text-text-secondary text-[15px] xl:text-base leading-relaxed mb-8 max-w-lg">
+            Pantau peta bencana real-time, dapatkan rute evakuasi aman bebas banjir, dan kirimkan laporan visual di sekitar Anda untuk respon darurat cepat dari BPBD Kalsel.
+          </p>
+<!-- Dual-tier CTA cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mb-7">
+<!-- CTA 1: Emergency Reporting -->
+<a class="group flex flex-col rounded-lg overflow-hidden transition-transform active:scale-[0.98] shadow-sm hover:shadow-md" data-path="kirim-laporan" href="#">
+<div class="bg-primary group-hover:bg-[#A8161C] text-white font-bold py-3.5 px-4 flex items-center justify-center gap-2.5 transition-colors text-sm">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+<span>Kirim Laporan Bencana</span>
+</div>
+<div class="bg-[#FDE2E0] text-[#991B1B] text-xs font-semibold py-2 px-3 text-center border-t border-red-200">
+                Kirim laporan cepat &amp; bukti foto
+              </div>
+</a>
+<!-- CTA 2: Disaster Safe-Route Map -->
+<a class="group flex flex-col rounded-lg overflow-hidden transition-transform active:scale-[0.98] shadow-sm hover:shadow-md" data-path="peta-bencana" href="#">
+<div class="bg-secondary group-hover:bg-[#102D49] text-white font-bold py-3.5 px-4 ring-1 ring-[#C99A49] flex items-center justify-center gap-2.5 transition-colors text-sm">
+<span class="material-symbols-outlined text-[20px] text-[#C99A49]">explore</span>
+<span>Lihat Peta Rawan Bencana</span>
+</div>
+<div class="bg-[#E9EEF4] text-secondary text-xs font-semibold py-2 px-3 text-center border-t border-slate-200">
+                BPBD &amp; Masyarakat Kalsel
+              </div>
+</a>
+</div>
+<!-- Trust authority verification note -->
+<div class="flex items-center gap-2.5 text-xs text-text-secondary">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span class="leading-tight">Terintegrasi langsung dengan <strong>BPBD Kalsel, Basarnas, dan BMKG</strong></span>
+</div>
+</div>
+<!-- Right Column (Disaster Map Visual Dashboard) -->
+<div class="lg:col-span-7">
+<div class="w-full h-[520px] rounded-lg overflow-hidden relative bg-[#F1F5F9] border border-border shadow-xl flex flex-col">
+<!-- Map Top Bar: Filter & Status -->
+<div class="px-4 py-3 bg-white/95 backdrop-blur border-b border-border flex flex-wrap items-center justify-between gap-3 z-20">
+<div class="flex items-center gap-2.5">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-80"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<div>
+<div class="font-bold text-xs text-secondary leading-none">Peta Situasi Aktif Kalsel</div>
+<div class="text-[10px] text-text-secondary mt-0.5">Pembaruan: Baru saja (11:42 WITA)</div>
+</div>
+</div>
+<!-- Filter tabs -->
+<div class="flex items-center bg-surface-muted p-1 rounded-sm text-xs font-semibold">
+<button class="px-2.5 py-1 rounded-xs bg-white text-secondary shadow-xs">Semua Bencana</button>
+<button class="px-2.5 py-1 text-text-secondary hover:text-text-primary transition-colors">Banjir</button>
+<button class="px-2.5 py-1 text-text-secondary hover:text-text-primary transition-colors">Karhutla</button>
+<button class="px-2.5 py-1 text-text-secondary hover:text-text-primary transition-colors">Longsor</button>
+</div>
+<!-- Layer filter button -->
+<button class="flex items-center gap-1.5 text-xs font-semibold text-text-secondary hover:text-text-primary bg-white px-2.5 py-1.5 rounded-sm border border-border">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span>Lapisan</span>
+</button>
+</div>
+<!-- Stylized Cartographic SVG Map of South Kalimantan -->
+<div class="relative flex-1 w-full overflow-hidden bg-[#E2E8F0]">
+<svg class="w-full h-full object-cover select-none" viewbox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- River water gradient -->
+<lineargradient id="riverGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#93C5FD"></stop>
+<stop offset="100%" stop-color="#60A5FA"></stop>
+</lineargradient>
+<!-- Safe route glow filter -->
+<filter height="140%" id="safeGlow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+<!-- Disaster pulse anim -->
+<radialgradient id="alertGrad">
+<stop offset="0%" stop-color="#C81E25" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#C81E25" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<!-- Landmass Background: South Kalimantan Regional Polygons -->
+<path d="M 60,110 L 160,80 L 320,60 L 520,70 L 640,110 L 730,220 L 710,380 L 620,440 L 450,470 L 260,450 L 140,420 L 70,320 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"></path>
+<!-- Meratus Mountain Ridge Shading -->
+<path d="M 390,110 Q 430,230 460,340 Q 480,410 440,450" fill="none" stroke="#D1D5DB" stroke-linecap="round" stroke-opacity="0.5" stroke-width="28"></path>
+<path d="M 400,140 Q 435,240 455,320" fill="none" stroke="#9CA3AF" stroke-dasharray="2 6" stroke-linecap="round" stroke-opacity="0.6" stroke-width="8"></path>
+<!-- Major River Systems: Sungai Barito & Sungai Martapura -->
+<!-- Sungai Barito -->
+<path d="M 170,70 Q 185,150 180,240 T 160,350 T 130,440" fill="none" stroke="url(#riverGrad)" stroke-linecap="round" stroke-width="9"></path>
+<path d="M 170,70 Q 185,150 180,240 T 160,350 T 130,440" fill="none" stroke="#BFDBFE" stroke-linecap="round" stroke-width="3"></path>
+<!-- Sungai Martapura Branch -->
+<path d="M 180,290 Q 230,285 280,310 T 360,325" fill="none" stroke="url(#riverGrad)" stroke-linecap="round" stroke-width="6"></path>
+<!-- Sungai Negara -->
+<path d="M 182,190 Q 250,180 320,205 T 390,210" fill="none" stroke="url(#riverGrad)" stroke-linecap="round" stroke-width="4"></path>
+<!-- Regional Boundary lines (Dashed) -->
+<path d="M 180,240 L 300,240 L 370,270" fill="none" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<path d="M 280,310 L 320,380 L 290,440" fill="none" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<!-- Territorial Labels -->
+<text fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="1" x="95" y="270">BARITO KUALA</text>
+<text fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="1" x="310" y="170">HULU SUNGAI SELATAN</text>
+<text fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="1" x="500" y="260">TANAH BUMBU</text>
+<text fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="1" x="600" y="380">KOTABARU</text>
+<text fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" letter-spacing="1" x="320" y="440">TANAH LAUT</text>
+<!-- Flooded/Blocked Road Section (Jl. A. Yani KM 31 Terendam) -->
+<path d="M 220,310 L 275,320" fill="none" stroke="#EF4444" stroke-linecap="round" stroke-width="5"></path>
+<path d="M 220,310 L 275,320" fill="none" stroke="#FFFFFF" stroke-dasharray="3 4" stroke-width="2"></path>
+<!-- SAFE EVACUATION ROUTE LINE (Vibrant Green with glow) -->
+<!-- Banjarmasin North Bypass -> Martapura Baru -> Banjarbaru -->
+<path d="M 195,285 Q 230,260 280,275 T 325,325 T 285,340" fill="none" filter="url(#safeGlow)" stroke="#0C7A43" stroke-opacity="0.3" stroke-width="8"></path>
+<path d="M 195,285 Q 230,260 280,275 T 325,325 T 285,340" fill="none" stroke="#0C7A43" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Pulsing directional dots on route -->
+<path d="M 195,285 Q 230,260 280,275 T 325,325 T 285,340" fill="none" stroke="#FFFFFF" stroke-dasharray="6 12" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<!-- Map Pin: Banjarmasin (Banjir Pasang Rob) -->
+<div class="absolute top-[56%] left-[24%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<span class="relative flex h-8 w-8 items-center justify-center">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60"></span>
+<span class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shadow-lg ring-2 ring-white">
+<span class="material-symbols-outlined text-[16px]">waves</span>
+</span>
+</span>
+<div class="mt-1 bg-white/95 px-2 py-0.5 rounded shadow-sm border border-border flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-siaga"></span>
+<span class="text-[10px] font-bold text-text-primary whitespace-nowrap">Banjarmasin (Rob 45cm)</span>
+</div>
+</div>
+<!-- Map Pin: Banjarbaru / Liang Anggang (Karhutla) -->
+<div class="absolute top-[63%] left-[36%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<span class="relative flex h-8 w-8 items-center justify-center">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D97706] opacity-60"></span>
+<span class="w-7 h-7 rounded-full bg-[#D97706] text-white flex items-center justify-center shadow-lg ring-2 ring-white">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+</span>
+</span>
+<div class="mt-1 bg-white/95 px-2 py-0.5 rounded shadow-sm border border-border flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-[10px] font-bold text-text-primary whitespace-nowrap">Liang Anggang (Karhutla)</span>
+</div>
+</div>
+<!-- Map Pin: Barito Kuala (Genangan Jalan Utama) -->
+<div class="absolute top-[44%] left-[21%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<span class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md ring-2 ring-white">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+</span>
+<div class="mt-1 bg-white/90 px-1.5 py-0.5 rounded shadow-xs text-[9px] font-semibold text-text-secondary">
+                  Marabahan (Menunggu)
+                </div>
+</div>
+<!-- Map Pin: Martapura Tanggul (Selesai/Aman) -->
+<div class="absolute top-[52%] left-[41%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer">
+<span class="w-6 h-6 rounded-full bg-status-selesai text-white flex items-center justify-center shadow-md ring-2 ring-white">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</span>
+<div class="mt-1 bg-white/90 px-1.5 py-0.5 rounded shadow-xs text-[9px] font-semibold text-status-selesai">
+                  Martapura (Normal)
+                </div>
+</div>
+<!-- FLOATING INTERACTIVE TOOLTIP: Safe Route Banner -->
+<div class="absolute top-[40%] left-[34%] bg-secondary text-white text-xs px-3.5 py-2 rounded-lg shadow-xl border border-[#C99A49] flex items-center gap-2.5 z-10 animate-bounce duration-1000">
+<span class="material-symbols-outlined text-status-selesai text-[18px]">verified</span>
+<div>
+<div class="font-extrabold text-[11px] leading-tight text-white flex items-center gap-1">
+<span>Rute Aman Terverifikasi</span>
+<span class="bg-status-selesai text-white text-[9px] px-1 rounded">Bebas Banjir</span>
+</div>
+<div class="text-[10px] text-slate-300">Bypass Martapura • Est. 38 Menit</div>
+</div>
+</div>
+<!-- Right-docked Floating Map Controls -->
+<div class="absolute top-4 right-4 flex flex-col gap-1.5 bg-white p-1 rounded-md shadow-md border border-border z-20">
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-muted hover:text-text-primary transition-colors" title="Perbesar">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-muted hover:text-text-primary transition-colors" title="Perkecil">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<div class="w-full h-px bg-border my-0.5"></div>
+<button class="w-8 h-8 rounded flex items-center justify-center text-secondary hover:bg-surface-muted transition-colors" title="Lokasi Saya">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-status-selesai hover:bg-surface-muted transition-colors" title="Filter Rute Aman">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-text-secondary hover:bg-surface-muted hover:text-text-primary transition-colors" title="Layar Penuh">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+<!-- Bottom-right Floating Legend Card -->
+<div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur rounded-md p-3 shadow-lg border border-border max-w-[240px] z-20 text-[11px]">
+<div class="font-bold text-text-primary mb-2 flex items-center gap-1.5 pb-1 border-b border-border/70">
+<span class="material-symbols-outlined text-[14px] text-secondary">info</span>
+<span>Legenda Peta Pantauan</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+<span class="text-text-secondary">Bencana aktif (Awas)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-siaga shrink-0"></span>
+<span class="text-text-secondary">Dalam penanganan</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-status-selesai shrink-0"></span>
+<span class="text-text-secondary">Kondisi normal / surut</span>
+</div>
+<div class="flex items-center gap-2 pt-0.5">
+<span class="w-4 h-1 rounded bg-status-selesai shrink-0"></span>
+<span class="text-text-secondary leading-tight">Rute evakuasi aman bebas banjir</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURE HIGHLIGHTS STRIP -->
+<section class="w-full bg-[#FBFBFC] border-b border-border">
+<div class="max-w-[1240px] mx-auto px-6 py-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Feature 1 -->
+<a class="group p-5 bg-white rounded-lg border border-border shadow-xs hover:shadow-md transition-all flex flex-col" data-path="peta-bencana" href="#">
+<div class="w-12 h-12 rounded-md bg-red-50 border border-red-100 flex items-center justify-center text-primary mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">map</span>
+</div>
+<h3 class="font-bold text-base text-text-primary mb-1.5 group-hover:text-primary transition-colors">
+            Peta Rawan &amp; Rute Aman
+          </h3>
+<p class="text-text-secondary text-xs leading-relaxed">
+            Jalur alternatif bebas banjir serta peringatan radius bahaya terpantau BPBD secara real-time.
+          </p>
+</a>
+<!-- Feature 2 -->
+<a class="group p-5 bg-white rounded-lg border border-border shadow-xs hover:shadow-md transition-all flex flex-col" data-path="kirim-laporan" href="#">
+<div class="w-12 h-12 rounded-md bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">add_a_photo</span>
+</div>
+<h3 class="font-bold text-base text-text-primary mb-1.5 group-hover:text-amber-700 transition-colors">
+            Pelaporan Masyarakat
+          </h3>
+<p class="text-text-secondary text-xs leading-relaxed">
+            Form cepat unggah bukti foto lapangan dan koordinat GPS untuk respon evakuasi darurat.
+          </p>
+</a>
+<!-- Feature 3 -->
+<a class="group p-5 bg-white rounded-lg border border-border shadow-xs hover:shadow-md transition-all flex flex-col" data-path="kontak-darurat" href="#">
+<div class="w-12 h-12 rounded-md bg-[#FDE2E0] border border-red-200 flex items-center justify-center text-primary mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">emergency_home</span>
+</div>
+<h3 class="font-bold text-base text-text-primary mb-1.5 group-hover:text-primary transition-colors">
+            Kontak Darurat Cepat
+          </h3>
+<p class="text-text-secondary text-xs leading-relaxed">
+            Panggilan langsung satu sentuhan ke BPBD, Basarnas Kalsel, dan ambulans siaga 24 jam.
+          </p>
+</a>
+<!-- Feature 4 -->
+<a class="group p-5 bg-white rounded-lg border border-border shadow-xs hover:shadow-md transition-all flex flex-col" data-path="statistik" href="#">
+<div class="w-12 h-12 rounded-md bg-secondary-soft border border-slate-200 flex items-center justify-center text-secondary mb-4 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">insights</span>
+</div>
+<h3 class="font-bold text-base text-text-primary mb-1.5 group-hover:text-secondary transition-colors">
+            Statistik Bencana
+          </h3>
+<p class="text-text-secondary text-xs leading-relaxed">
+            Grafik akurat persebaran bencana 13 kabupaten/kota Kalsel serta progres tindak lanjut.
+          </p>
+</a>
+</div>
+</div>
+</section>
+<!-- BOTTOM SPLIT SECTION: News & 24h KPI Summary -->
+<section class="w-full bg-background py-14">
+<div class="max-w-[1240px] mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<!-- Left: News & Advisory (Col-span 7) -->
+<div class="lg:col-span-7 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">newspaper</span>
+<span>Informasi &amp; Berita Terkini</span>
+</h2>
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" data-path="berita-utama" href="#">
+<span>Lihat semua berita</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Featured News Card -->
+<div class="bg-white rounded-lg p-5 border border-border shadow-sm flex flex-col sm:flex-row gap-5 items-center flex-1">
+<!-- Thumbnail Photo Container -->
+<div class="w-full sm:w-52 h-44 rounded-md overflow-hidden relative shrink-0 bg-slate-800">
+<img class="w-full h-full object-cover" data-alt="Indonesian disaster response team in orange and navy BPBD uniforms operating rescue rubber boats through flooded residential streets in Martapura South Kalimantan, cloudy daylight, documentary realism, emergency orange equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm2uf70pNlkprBTlL76ZO4D4vpwCt6sMxZ6WnNbXy0djJYp1AajmO__PrA5YHwtd60rf_gocL5VC34THTP583bpLS9urB2pe3rTXsVZ31VwxY-TEZYoPDMRFHzRJ5qSXGe-NTOYvwjLZZB0W9TUCAkxvfFA8qfP80CFSpzqMbjQKpsn5FZUYrd5I2l2EK_sHm8BFgsKDfzStfmqCT_88dzHeQauK6pPjQlDJfVejJOBhIT3pOlTTg2EyBQou1TMv0"/>
+<div class="absolute top-2.5 left-2.5 bg-primary text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded shadow-sm">
+                Siaga Banjir
+              </div>
+</div>
+<!-- Content Area -->
+<div class="flex flex-col flex-1">
+<div class="text-[11px] font-semibold text-text-secondary mb-1.5 flex items-center gap-2 flex-wrap">
+<span class="text-secondary font-bold">BPBD Kalsel</span>
+<span>•</span>
+<span>15 Menit lalu</span>
+<span>•</span>
+<span class="bg-surface-muted px-1.5 py-0.5 rounded text-[10px]">Martapura &amp; Banjar</span>
+</div>
+<h3 class="text-base font-bold text-text-primary leading-snug mb-2 hover:text-primary transition-colors cursor-pointer">
+                BPBD Kalsel Siagakan 12 Posko Pengungsian &amp; Jalur Evakuasi Aman Bebas Genangan Martapura
+              </h3>
+<p class="text-xs text-text-secondary line-clamp-3 leading-relaxed mb-4">
+                Pemerintah Provinsi bersama tim SAR gabungan mendirikan pos siaga logistik serta membuka rekayasa lalu lintas bypass bagi pengendara yang melintasi jalur rawan pasang air pasang Sungai Martapura.
+              </p>
+<div class="mt-auto">
+<a class="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-hover" data-path="berita-utama" href="#">
+<span>Baca selengkapnya</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: 24h KPI Summary Dashboard (Col-span 5) -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">pulse_alert</span>
+<span>Ringkasan Laporan</span>
+</h2>
+<a class="text-xs font-bold text-secondary hover:underline flex items-center gap-1" data-path="statistik" href="#">
+<span>Detail grafik</span>
+<span class="material-symbols-outlined text-[14px]">query_stats</span>
+</a>
+</div>
+<!-- KPI Container Card -->
+<div class="bg-surface-muted rounded-lg p-6 border border-border shadow-sm flex flex-col justify-between flex-1">
+<!-- Header status row -->
+<div class="flex items-center justify-between mb-4">
+<div class="text-xs font-bold uppercase tracking-wider text-text-secondary">
+                Status Pelaporan 24 Jam Terakhir
+              </div>
+<div class="flex items-center gap-1.5 text-[11px] font-bold text-status-selesai bg-white px-2 py-0.5 rounded-full border border-border">
+<span class="w-1.5 h-1.5 rounded-full bg-status-selesai animate-pulse"></span>
+<span>Real-time</span>
+</div>
+</div>
+<!-- 3 Stat Metrics -->
+<div class="grid grid-cols-3 gap-2 py-5 border-y border-border/80 my-auto bg-white rounded-md px-3 shadow-xs text-center">
+<!-- Metric 1: Verified -->
+<div class="flex flex-col items-center">
+<span class="text-2xl xl:text-3xl font-extrabold text-text-primary tabular-nums tracking-tight">297</span>
+<span class="text-[11px] font-bold text-text-secondary mt-1">Terverifikasi</span>
+<span class="text-[10px] text-status-selesai font-semibold mt-0.5">+18 hari ini</span>
+</div>
+<!-- Metric 2: In-Progress -->
+<div class="flex flex-col items-center border-x border-border/80 px-1">
+<span class="text-2xl xl:text-3xl font-extrabold text-status-siaga tabular-nums tracking-tight">24</span>
+<span class="text-[11px] font-bold text-text-secondary mt-1">Ditindak</span>
+<span class="text-[10px] text-amber-700 font-semibold mt-0.5">Tim bertugas</span>
+</div>
+<!-- Metric 3: Resolved -->
+<div class="flex flex-col items-center">
+<span class="text-2xl xl:text-3xl font-extrabold text-status-selesai tabular-nums tracking-tight">56</span>
+<span class="text-[11px] font-bold text-text-secondary mt-1">Selesai</span>
+<span class="text-[10px] text-status-selesai font-semibold mt-0.5">Air surut</span>
+</div>
+</div>
+<!-- Footer note and quick alert hotline pill -->
+<div class="mt-4 pt-3 flex flex-col gap-2">
+<p class="text-[11px] text-text-secondary leading-snug">
+                Laporan masyarakat diverifikasi langsung oleh operator Command Center BPBD Kalsel dengan rata-rata waktu respon <strong>&lt; 7 menit</strong>.
+              </p>
+<div class="flex items-center justify-between pt-2 border-t border-border/60 text-xs">
+<span class="text-text-secondary">Pusdalops Bencana Kalsel:</span>
+<span class="font-extrabold text-primary tracking-wide">0511-4770001</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface border-t border-border mt-auto"><div class="max-w-[1240px] mx-auto px-6 py-12"><div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8"><div class="md:col-span-2 flex flex-col gap-3"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center text-white"><span class="material-symbols-outlined text-[20px]">emergency</span></div><span class="font-extrabold text-lg text-secondary uppercase">SIAGA KITA</span></div><p class="text-sm text-text-secondary max-w-md leading-relaxed">Sistem Informasi Tanggap Bencana &amp; Jalur Evakuasi Aman Terpadu Provinsi Kalimantan Selatan. Kolaborasi resmi Badan Penanggulangan Bencana Daerah (BPBD) Kalsel bersama relawan SAR dan masyarakat tangguh.</p><div class="flex items-center gap-2 mt-1 text-xs font-semibold text-status-selesai"><span class="material-symbols-outlined text-[16px]">verified</span>Sistem Resmi Pemantau Bencana Kalsel 24 Jam</div></div><div class="flex flex-col gap-2.5"><h4 class="text-xs font-bold uppercase tracking-wider text-text-primary">Akses Cepat</h4><a class="text-sm text-text-secondary hover:text-primary transition-colors" data-path="peta-bencana" href="#">Peta Rawan Banjir &amp; Karhutla</a><a class="text-sm text-text-secondary hover:text-primary transition-colors" data-path="kirim-laporan" href="#">Lapor Situasi Darurat</a><a class="text-sm text-text-secondary hover:text-primary transition-colors" data-path="statistik" href="#">Statistik Bulanan Bencana</a><a class="text-sm text-text-secondary hover:text-primary transition-colors" data-path="berita-utama" href="#">Peringatan Dini BMKG Kalsel</a></div><div class="flex flex-col gap-2.5"><h4 class="text-xs font-bold uppercase tracking-wider text-text-primary">Layanan Siaga</h4><div class="p-3 rounded-md bg-primary-surface border border-primary-soft"><div class="text-xs font-semibold text-primary uppercase">Call Center Darurat</div><div class="text-lg font-extrabold text-primary tracking-tight mt-0.5">112 / 115</div><div class="text-[11px] text-text-secondary mt-1">Bebas pulsa 24 jam nonstop</div></div></div></div><div class="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-secondary"><div>© 2025 BPBD Kalimantan Selatan &amp; Tim SIAGA KITA. Hak cipta dilindungi.</div><div class="flex items-center gap-6"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-status-selesai"></span>Server Siaga Aktif</span><span>Banjarmasin - Banjarbaru</span></div></div></div></footer></body></html>

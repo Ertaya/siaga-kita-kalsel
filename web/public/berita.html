@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berita Utama, Gempa BMKG &amp; Cuaca Kalsel — SIAGA KITA</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero accent-amber">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Berita &amp; BMKG</span></div>
+        <h1>Informasi, Cuaca &amp; Berita Terkini</h1>
+        <p>Pantauan gempa bumi BMKG TEWS, prakiraan cuaca langsung 13 Kabupaten/Kota Kalimantan Selatan, dan berita kebencanaan terbaru.</p>
+      </div>
+      <span class="sk-badge sk-badge-awas" style="padding:7px 14px;font-size:0.82rem;">● Sinkron Otomatis BMKG &amp; RSS</span>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <div id="beritaErr" aria-live="polite"></div>
+
+    <section class="sk-card" style="border-left:4px solid var(--sk-primary);margin-bottom:24px;">
+      <div class="sk-section-head">
+        <div>
+          <h2 style="font-size:1.18rem;">Gempa Terkini (BMKG) – Wilayah Kalimantan</h2>
+          <small style="color:var(--sk-text-subtle)" id="bmkgSource">Memuat data BMKG TEWS…</small>
+        </div>
+        <span class="sk-badge sk-badge-red">Live BMKG</span>
+      </div>
+      <div class="sk-table-wrap">
+        <table class="sk-table tabular">
+          <thead>
+            <tr><th>Waktu</th><th>Magnitudo</th><th>Wilayah / Pusat Gempa</th><th>Kedalaman</th><th>Keterangan</th></tr>
+          </thead>
+          <tbody id="gempaBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sk-card" id="cuaca" style="margin-bottom:24px;">
+      <div class="sk-section-head">
+        <div>
+          <h2 style="font-size:1.18rem;">Prakiraan Cuaca Real-Time · 13 Kabupaten/Kota Kalsel</h2>
+          <small style="color:var(--sk-text-subtle)" id="cuacaSource">Memuat Open-Meteo…</small>
+        </div>
+      </div>
+      <div class="sk-weather-strip" id="weatherStrip"></div>
+    </section>
+
+    <div class="sk-section-head">
+      <h2>Berita Bencana Kalimantan Selatan</h2>
+      <div>
+        <label for="searchNews" class="sr-only">Cari berita kebencanaan</label>
+        <input class="sk-input" id="searchNews" placeholder="Cari berita kebencanaan…" style="max-width:280px;">
+      </div>
+    </div>
+    <div class="sk-chips" id="newsChips">
+      <button type="button" class="sk-chip active" data-k="Semua">Semua</button>
+      <button type="button" class="sk-chip" data-k="Banjir">Banjir</button>
+      <button type="button" class="sk-chip" data-k="Karhutla">Karhutla</button>
+      <button type="button" class="sk-chip" data-k="Tanah Longsor">Tanah Longsor</button>
+      <button type="button" class="sk-chip" data-k="Puting Beliung">Puting Beliung</button>
+    </div>
+    <section class="sk-news-grid" id="newsGrid"></section>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/berita");
+
+    let allNews = [], catFilter = "Semua", qFilter = "";
+
+    function renderNews() {
+      const list = allNews.filter((n) => {
+        const okCat = catFilter === "Semua" || n.kategori === catFilter;
+        const okQ = !qFilter || `${n.judul} ${n.sumber} ${n.ringkasan}`.toLowerCase().includes(qFilter);
+        return okCat && okQ;
+      });
+      document.getElementById("newsGrid").innerHTML = list.map((n) => {
+        const href = SIAGA.esc(SIAGA.safeUrl(n.link));
+        const ext = n.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `<article class="sk-news-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="sk-badge sk-badge-navy">${SIAGA.esc(n.kategori)}</span>
+              <span style="font-size:0.76rem;color:var(--sk-text-subtle)">${SIAGA.esc(n.tanggal)}</span>
+            </div>
+            <h3><a href="${href}"${ext}>${SIAGA.esc(n.judul)}</a></h3>
+            <p style="margin:7px 0 0;font-size:0.87rem;color:var(--sk-text-muted);">${SIAGA.esc(n.ringkasan)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--sk-border);">
+            <small style="font-weight:700;color:var(--sk-text-subtle)">${SIAGA.esc(n.sumber)}</small>
+            <a class="sk-link-more" href="${href}"${ext}>Baca selengkapnya ↗</a>
+          </div>
+        </article>`;
+      }).join("") || '<p style="color:var(--sk-text-subtle)">Tidak ada berita yang cocok.</p>';
+    }
+
+    document.querySelectorAll("#newsChips .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#newsChips .sk-chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        catFilter = b.dataset.k;
+        renderNews();
+      };
+    });
+    document.getElementById("searchNews").oninput = (e) => { qFilter = e.target.value.trim().toLowerCase(); renderNews(); };
+
+    Promise.all([
+      SIAGA.apiJson("/api/bmkg"),
+      SIAGA.apiJson("/api/cuaca"),
+      SIAGA.apiJson("/api/berita"),
+    ]).then(([bmkg, cuaca, berita]) => {
+      document.getElementById("bmkgSource").textContent = `Sumber: ${bmkg.source}`;
+      document.getElementById("gempaBody").innerHTML = (bmkg.kalimantan || []).map((g) => `
+        <tr>
+          <td>${SIAGA.esc(g.Tanggal)} ${SIAGA.esc(g.Jam)}</td>
+          <td><span class="sk-badge sk-badge-siaga">M ${SIAGA.esc(g.Magnitude)}</span></td>
+          <td><strong>${SIAGA.esc(g.Wilayah)}</strong></td>
+          <td>${SIAGA.esc(g.Kedalaman)}</td>
+          <td style="color:var(--sk-text-muted)">${SIAGA.esc(g.Potensi || "Dipantau BMKG")}</td>
+        </tr>`).join("");
+
+      document.getElementById("cuacaSource").textContent = `${cuaca.source} · Diperbarui ${cuaca.updatedAt}`;
+      document.getElementById("weatherStrip").innerHTML = (cuaca.kota || []).map((c) => `
+        <div class="sk-weather-tile">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.86rem;">${SIAGA.esc(c.kabupaten)}</strong>
+            <span style="font-size:1.3rem;">${SIAGA.esc(c.ikon)}</span>
+          </div>
+          <div style="font-size:1.35rem;font-weight:800;" class="tabular">${Math.round(c.suhu)}°C</div>
+          <div style="font-size:0.78rem;color:var(--sk-text-muted);">${SIAGA.esc(c.kondisi)}</div>
+          <div style="font-size:0.74rem;color:var(--sk-text-subtle);">Hujan ${c.hujanMm} mm · Angin ${c.anginKmh} km/j</div>
+        </div>`).join("");
+
+      allNews = berita.items || [];
+      renderNews();
+    }).catch((err) => {
+      document.getElementById("beritaErr").innerHTML = `<div class="sk-alert sk-alert-err">⚠️ Gagal memuat sebagian feed berita/cuaca: ${SIAGA.esc(err.message)}</div>`;
+    });
+  </script>
+</body>
+</html>

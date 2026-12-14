@@ -1,0 +1,82 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Siaga Kita - Kalimantan Selatan",
+                "theme": {
+                  "bodyFont": "PLUS_JAKARTA_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#C81E25",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "labelFont": "PLUS_JAKARTA_SANS",
+                  "overrideNeutralColor": "#F7F6F1",
+                  "overridePrimaryColor": "#C81E25",
+                  "overrideSecondaryColor": "#163C60",
+                  "overrideTertiaryColor": "#0C7A43",
+                  "roundness": "ROUND_TWELVE"
+                }
+              },
+              "name": "assets/7335549754570861608",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "3564",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/56691a33657b4730b5aa73bf4c7ccc4c:download",
+              "mimeType": "text/html",
+              "name": "projects/17798211302150374564/files/56691a33657b4730b5aa73bf4c7ccc4c"
+            },
+            "id": "0dec8c5bddc3470cae02ce7c44fdc120",
+            "name": "projects/17798211302150374564/screens/0dec8c5bddc3470cae02ce7c44fdc120",
+            "prompt": "Halaman Dashboard Admin BPBD untuk SIAGA KITA.\nKanvas bernuansa warm off-white (#F7F6F1) dengan layout terpusat max-width 1200px.\n\nSemua teks berbahasa Indonesia profesional dan terstruktur rapi:\n\n1. HEADER ROW:\n- Kiri: Judul besar 'Dashboard Admin BPBD' (text-2xl font-bold text-gray-900) dengan subjudul 'Ringkasan insiden kebencanaan dan pemantauan laporan masyarakat di Kalimantan Selatan' (text-sm text-gray-500).\n- Kanan: Tombol aksi utama Crimson Red (#C81E25) dengan ikon plus: '+ Tambah Titik Bencana' (hover:bg-red-700 shadow-sm text-white px-4 py-2.5 rounded-xl font-medium flex items-center gap-2).\n\n2. 4-COLUMN KPI CARDS ROW (Grid 4 kolom, kartu rounded-2xl bg-white p-5 shadow-sm border border-gray-100 relative overflow-hidden):\nSetiap kartu memiliki aksen garis atas 4px tebal berwarna:\n- Card 1: Aksen atas Merah (#C81E25). Label: 'Bencana Aktif'. Angka besar '6' (text-3xl font-extrabold text-gray-900). Subteks badge: '2 Siaga Darurat, 4 Waspada' dengan tren '+1 hari ini' (merah muda soft badge).\n- Card 2: Aksen atas Amber/Kuning (#F59E0B). Label: 'Laporan Menunggu'. Angka besar '14' (text-3xl font-extrabold text-gray-900). Subteks: 'Perlu verifikasi cepat Pusdalops' (amber soft badge).\n- Card 3: Aksen atas Navy (#1E3A8A / #1E293B). Label: 'Ditindaklanjuti'. Angka besar '24' (text-3xl font-extrabold text-gray-900). Subteks: 'Tim TRC & relawan di lapangan' (blue soft badge).\n- Card 4: Aksen atas Hijau (#10B981). Label: 'Selesai'. Angka besar '56' (text-3xl font-extrabold text-gray-900). Subteks: 'Air surut / pemadaman tuntas' (green soft badge).\n\n3. MAIN TABLE CARD (Kartu putih rounded-2xl bg-white p-6 shadow-sm border border-gray-100):\n- Table Header:\n  - Judul 'Laporan Masyarakat Terbaru' (text-lg font-bold text-gray-900) dengan deskripsi singkat 'Verifikasi keabsahan laporan warga dan koordinasikan armada penanganan'.\n  - Filter chips / tabs di kanan atau bawah judul: 'Semua' (aktif, bg-gray-900 text-white), 'Menunggu' (badge amber), 'Diverifikasi' (badge blue), 'Ditindaklanjuti' (badge indigo), 'Selesai' (badge green).\n  - Search input dan tombol 'Filter Wilayah' (Kabupaten/Kota).\n- Clean Table (border-collapse, header abu-abu halus text-xs font-semibold uppercase text-gray-500):\n  - Kolom:\n    1. 'Waktu' (misal: '10:45 WITA (5 mnt lalu)', '09:20 WITA (1 jam lalu)', '08:15 WITA (3 jam lalu)', 'Kemarin, 21:30 WITA', 'Kemarin, 17:10 WITA')\n    2. 'Pelapor' (Nama pelapor bold + no. HP di bawahnya, misal: 'Ahmad Fauzan' + '0812-5541-XXXX', 'Siti Rahmah' + '0852-7890-XXXX', 'Dedi Supriatna' + '0821-4321-XXXX', 'Nurul Hidayah' + '0878-1122-XXXX', 'Budi Santoso' + '0813-9988-XXXX')\n    3. 'Jenis Bencana' dengan emoji & deskripsi ringkas (misal: '🌊 Banjir Luapan (40-60 cm)', '🔥 Karhutla Lahan Gambut', '🌊 Banjir Rob Pasang', '🌪️ Angin Puting Beliung', '⛰️ Tanah Longsor Tebing')\n    4. 'Kabupaten / Kota' (misal: 'Kab. Banjar (Martapura Barat)', 'Kota Banjarbaru (Liang Anggang)', 'Kota Banjarmasin (Sungai Jingah)', 'Kab. Barito Kuala (Alalak)', 'Kab. Hulu Sungai Tengah')\n    5. 'Status' dengan pill badge warna kontras:\n       - 'Menunggu Verifikasi' (bg-amber-50 text-amber-700 border border-amber-200)\n       - 'Diverifikasi' (bg-blue-50 text-blue-700 border border-blue-200)\n       - 'Ditindaklanjuti' (bg-indigo-50 text-indigo-700 border border-indigo-200)\n       - 'Selesai' (bg-emerald-50 text-emerald-700 border border-emerald-200)\n       - 'Menunggu Verifikasi' (bg-amber-50 text-amber-700 border border-amber-200)\n    6. 'Aksi' - Tombol Civic Navy (#1E293B / #1E3A8A) 'Kelola' (px-3 py-1.5 text-xs font-medium text-white rounded-lg hover:bg-slate-800 transition shadow-xs flex items-center gap-1).\n- Pagination di bawah tabel: 'Menampilkan 1 - 5 dari 14 laporan menunggu' dengan tombol Sebelumnya dan Selanjutnya.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/77c2e212036c43968ccc77b2eb88c1b4:download",
+              "name": "projects/17798211302150374564/files/77c2e212036c43968ccc77b2eb88c1b4"
+            },
+            "theme": {
+              "bodyFont": "PLUS_JAKARTA_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#C81E25",
+              "headlineFont": "PLUS_JAKARTA_SANS",
+              "labelFont": "PLUS_JAKARTA_SANS",
+              "overrideNeutralColor": "#F7F6F1",
+              "overridePrimaryColor": "#C81E25",
+              "overrideSecondaryColor": "#163C60",
+              "overrideTertiaryColor": "#0C7A43",
+              "roundness": "ROUND_TWELVE"
+            },
+            "title": "Dashboard Admin BPBD - SIAGA KITA",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "Berikut adalah desain layar desktop **\"Dashboard Admin BPBD\"** untuk **SIAGA KITA** yang dirancang dengan kanvas *warm off-white* (`#F7F6F1`) dan selaras penuh dengan panduan *design system* Siaga Kita:\n\n### Rincian Elemen Desain:\n1. **Top Admin Navbar (72px White Header)**:\n   - **Kiri**: Lambang darurat/sirene khas SIAGA KITA + teks tebal dengan *badge pill* warna navy *\"Admin BPBD\"*.\n   - **Tengah**: Navigasi utama dengan tab aktif *\"Dashboard\"* (garis bawah merah crimson), serta menu *\"Data Bencana\"*, *\"Simbol & Jenis\"*, *\"Laporan\"*, dan *\"Statistik\"*.\n   - **Kanan**: Tombol outline *\"Peta Publik\"* untuk meninjau peta warga serta tombol merah crimson kompak *\"Keluar\"*.\n\n2. **Header Area & Quick Actions**:\n   - Judul layar *\"Dashboard Admin BPBD\"* beserta deskripsi operasional Pusat Pengendalian Operasi Penanggulangan Bencana (Pusdalops-PB) Kalsel.\n   - Tombol utama crimson red `+ Tambah Titik Bencana` untuk pelaporan insiden darurat langsung oleh petugas.\n\n3. **4-Column KPI Cards (Rounded-2xl dengan 4px Colored Top Accent Bar)**:\n   - **Bencana Aktif** (Aksen Merah `#C81E25`): **6** insiden (2 Siaga Darurat, 4 Waspada).\n   - **Laporan Menunggu** (Aksen Amber `#F59E0B`): **14** antrean warga yang memerlukan verifikasi cepat.\n   - **Ditindaklanjuti** (Aksen Navy `#1E293B`): **24** titik dalam penanganan TRC & armada relawan lapangan.\n   - **Selesai** (Aksen Hijau `#10B981`): **56** titik tertangani tuntas bulan ini.\n\n4. **Main Table Card (\"Laporan Masyarakat Terbaru\")**:\n   - Filter status cepat (*Semua (48)*, *Menunggu*, *Diverifikasi*, *Ditindaklanjuti*, *Selesai*) dan kotak pencarian pelapor/wilayah.\n   - Tabel berstruktur rapi mencakup: Waktu kejadian & rentang waktu, Data Pelapor (nama & kontak tersamarkan), Jenis Bencana dengan ikon grafis (Banjir Luapan, Karhutla Gambut, Banjir Rob, Angin Puting Beliung, Longsor), Wilayah Administratif Kab/Kota di Kalsel, *Pill status badge*, serta tombol aksi *\"Kelola\"*.\n   - Dilengkapi widget status kesiapsiagaan armada TRC, hotline darurat 112, dan peringatan dini cuaca BMKG Kalsel."
+    },
+    {
+      "suggestion": "Buka modal detail 'Kelola Laporan' untuk verifikasi foto dan koordinat lapangan"
+    },
+    {
+      "suggestion": "Tambahkan halaman 'Data Titik Bencana' dengan pemetaan peta interaktif khusus admin"
+    },
+    {
+      "suggestion": "Desain halaman 'Statistik & Tren Bencana' per kabupaten/kota di Kalsel"
+    }
+  ],
+  "projectId": "17798211302150374564",
+  "sessionId": "6329679252057793481"
+}

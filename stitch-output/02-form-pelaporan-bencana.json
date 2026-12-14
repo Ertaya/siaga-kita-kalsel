@@ -1,0 +1,82 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Siaga Kita - Kalimantan Selatan",
+                "theme": {
+                  "bodyFont": "PLUS_JAKARTA_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#C81E25",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "labelFont": "PLUS_JAKARTA_SANS",
+                  "overrideNeutralColor": "#F7F6F1",
+                  "overridePrimaryColor": "#C81E25",
+                  "overrideSecondaryColor": "#163C60",
+                  "overrideTertiaryColor": "#0C7A43",
+                  "roundness": "ROUND_TWELVE"
+                }
+              },
+              "name": "assets/7335549754570861608",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "4038",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/00888d6e5e2140c1bba13373e05ad4a1:download",
+              "mimeType": "text/html",
+              "name": "projects/17798211302150374564/files/00888d6e5e2140c1bba13373e05ad4a1"
+            },
+            "id": "8ca289051ef44f57ac4f38853384bfb1",
+            "name": "projects/17798211302150374564/screens/8ca289051ef44f57ac4f38853384bfb1",
+            "prompt": "Desktop page content for \"Form Pelaporan Bencana\" on a warm off-white canvas (#F7F6F1):\n\nPage Layout:\nA centered main container (max-width: 740px, mx-auto, py-10 px-4):\n\n1. Page Heading Section:\n- Subtitle badge: \"Layanan Tanggap Bencana Kalsel • Respons Cepat BPBD\" (inline-flex, red badge, rounded-full, text-xs font-semibold px-3 py-1 bg-red-50 text-[#C81E25] border border-red-100 mb-3).\n- Page Title: \"Form Pelaporan Bencana\" (text-[32px] font-bold text-[#111827] tracking-tight mb-2).\n- Description: \"Sampaikan informasi kejadian bencana di sekitar Anda secara akurat untuk mempercepat mobilisasi bantuan logistik dan tim penyelamat di Kalimantan Selatan.\" (text-gray-600 text-sm leading-relaxed mb-8).\n\n2. Main Elevated White Card (bg-white rounded-2xl border border-[#E2E6EC] shadow-sm overflow-hidden mb-6):\n- Integrated 3-segment top progress bar along card's top: \n  A 4px or 5px tall bar divided into 3 equal parts:\n  - Part 1 (First third): Emergency crimson (#C81E25)\n  - Part 2 (Second third): Light gray (#E5E7EB)\n  - Part 3 (Third third): Light gray (#E5E7EB)\n- Card Header Row (px-8 pt-7 pb-5 border-b border-gray-100 flex items-center justify-between):\n  - Left: Bold title \"1/3: Lokasi\" (text-xl font-bold text-gray-900 flex items-center gap-2 with a map-pin or location icon in #C81E25)\n  - Right: Compact step pills:\n    - \"1. Lokasi\" (active: bg-red-50 text-[#C81E25] font-semibold text-xs px-3 py-1.5 rounded-full border border-red-200)\n    - \"2. Bukti\" (inactive: bg-gray-100 text-gray-400 font-medium text-xs px-3 py-1.5 rounded-full)\n    - \"3. Pelapor\" (inactive: bg-gray-100 text-gray-400 font-medium text-xs px-3 py-1.5 rounded-full)\n\n- Card Body Form Fields (px-8 py-6 space-y-5):\n  - Interactive Map Container of South Kalimantan (rounded-xl, 230px tall, overflow-hidden relative border border-gray-200 shadow-inner bg-slate-100):\n    - Map styling representing Kalimantan Selatan terrain / rivers (Sungai Martapura / Barito, Banjarmasin, Banjarbaru roads) with subtle topographic styling.\n    - Centered red pinpoint radar pulse marker with a centered dark navy tooltip badge: \"📍 Pinpoint Lokasi Terpilih (-3.3194, 114.5908)\" (bg-[#163C60] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md flex items-center gap-1.5).\n    - Bottom-left floating white GPS button: \"📍 Lokasi Saya (GPS)\" (bg-white hover:bg-gray-50 text-gray-800 text-xs font-semibold px-3 py-2 rounded-lg shadow-md border border-gray-200 flex items-center gap-1.5 cursor-pointer).\n    - Bottom-right or top-right zoom controls: vertical pill with \"+\" and \"−\" buttons (bg-white rounded-lg shadow border border-gray-200 text-gray-700 font-bold text-sm w-8 h-16 flex flex-col items-center justify-center divide-y divide-gray-200).\n    - Bottom subtle label: \"Geser pin ke titik koordinat kejadian yang tepat\".\n\n  - Input Field: \"Jenis Bencana *\"\n    - Label: \"Jenis Bencana\" (text-sm font-semibold text-gray-800 mb-1.5 block)\n    - Styled Select dropdown with custom chevron, showing options like \"Banjir Luapan Sungai\", \"Kebakaran Hutan & Lahan (Karhutla)\", \"Tanah Longsor\", \"Puting Beliung\", \"Kekeringan / Krisis Air Bersih\". Default selected: \"Banjir Luapan Sungai\".\n    - Helper tag: \"Pilih jenis insiden yang paling sesuai\"\n\n  - 2-Column Row (grid grid-cols-1 md:grid-cols-2 gap-4):\n    - Column 1: \"Kabupaten / Kota *\"\n      - Select dropdown displaying \"Kota Banjarmasin\" (with options: Kota Banjarmasin, Kota Banjarbaru, Kab. Banjar, Kab. Barito Kuala, Kab. Tanah Laut, Kab. Hulu Sungai Tengah, dll.).\n    - Column 2: \"Alamat / Patokan Lokasi *\"\n      - Text input with value/placeholder \"Contoh: Jl. Ahmad Yani Km 4.5, dekat Jembatan Martapura\".\n\n  - Input Field: \"Deskripsi Kejadian *\"\n    - Label: \"Deskripsi & Kondisi Terkini\" (text-sm font-semibold text-gray-800 mb-1.5 block)\n    - Multiline Textarea (rows=3, rounded-xl border border-gray-300 p-3 text-sm focus:border-red-500 focus:ring-1 focus:ring-red-500) with Indonesian placeholder: \"Jelaskan ketinggian air/luas area terdampak, akses jalan terputus, warga rentan (lansia/anak-anak), dan kebutuhan mendesak...\"\n\n  - Upload Dropzone Card:\n    - Dashed-border upload box (border-2 border-dashed border-gray-300 hover:border-red-400 bg-gray-50/70 hover:bg-red-50/20 transition-all rounded-xl p-6 text-center cursor-pointer):\n      - Red rounded icon container with Cloud Upload arrow icon.\n      - Bold headline: \"Unggah Bukti Foto/Video\" (text-sm font-bold text-gray-900 mt-2)\n      - Helper text: \"JPG, PNG, WEBP, atau MP4 • Maksimal 8 MB\" (text-xs text-gray-500 mt-1)\n      - Small button/link: \"Pilih File dari Perangkat\" (text-xs font-semibold text-[#C81E25] underline mt-1 block)\n\n  - Card Action Button:\n    - Full-width Civic Navy (#163C60) primary button (h-12 w-full rounded-xl font-bold text-white bg-[#163C60] hover:bg-[#112F4C] transition shadow flex items-center justify-center gap-2 text-base cursor-pointer):\n      - Text: \"Lanjut Ke Bukti\" followed by an arrow icon (→).\n\n3. TIPS CALLOUT BOX (Directly below the main card, bg-[#EEF1F6] rounded-2xl p-5 border border-slate-200/80):\n  - Header: flex items-center gap-2 mb-3.\n    - Blue-navy info badge icon (shield or information circle).\n    - Heading: \"Tips Laporan Efektif\" (text-base font-bold text-[#163C60]).\n  - 3 clean Indonesian bullet points with custom styled check/bullet icons:\n    - 1. \"Pinpoint Peta Akurat: Geser penanda lokasi sedekat mungkin dengan pusat bencana untuk memandu relawan & armada evakuasi.\"\n    - 2. \"Lampirkan Foto/Video Jelas: Dokumentasi visual membantu BPBD memverifikasi tingkat keparahan dan prioritas armada bantuan.\"\n    - 3. \"Nomor Kontak Aktif: Pastikan nomor telepon Anda dapat dihubungi via WhatsApp/Telepon untuk konfirmasi status lapangan oleh petugas.\"\n\nBackground & Styling:\n- Background is explicitly warm off-white (#F7F6F1).\n- Typography is clean Inter or Plus Jakarta Sans.\n- Clean borders, modern radius (rounded-xl, rounded-2xl), high legibility and civic authority.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/3012d85ee4714cae8ea2347716c0740a:download",
+              "name": "projects/17798211302150374564/files/3012d85ee4714cae8ea2347716c0740a"
+            },
+            "theme": {
+              "bodyFont": "PLUS_JAKARTA_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#C81E25",
+              "headlineFont": "PLUS_JAKARTA_SANS",
+              "labelFont": "PLUS_JAKARTA_SANS",
+              "overrideNeutralColor": "#F7F6F1",
+              "overridePrimaryColor": "#C81E25",
+              "overrideSecondaryColor": "#163C60",
+              "overrideTertiaryColor": "#0C7A43",
+              "roundness": "ROUND_TWELVE"
+            },
+            "title": "Form Pelaporan Bencana - SIAGA KITA",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "Halaman desktop web (1440px) **\"Form Pelaporan Bencana\"** untuk **SIAGA KITA (Kalimantan Selatan)** telah selesai didesain dengan detail spesifikasi berikut:\n\n### Rangkuman Desain & Fitur:\n1. **Navigasi Konsisten (App Shell SIAGA KITA)**:\n   - Header putih bersih dengan logo perisai darurat SIAGA KITA (*Kalsel Tanggap Bencana*).\n   - Menu navigasi dengan item aktif **\"Kirim Laporan\"** (garis bawah merah tebal `#C81E25`), hotline cepat BPBD 112, dan tombol outline **\"Login Admin\"**.\n   - Kanvas berlatar hangat netral (*warm off-white* `#F7F6F1`).\n\n2. **Wadah Terpusat (Max-width 740px)**:\n   - **Judul Halaman**: *\"Form Pelaporan Bencana\"* (32px bold `#111827`) dilengkapi badge respons cepat BPBD dan pengantar penanganan bencana.\n   - **Kartu Utama Elevasi Putih (`rounded-2xl`, border `#E2E6EC`)**:\n     - **3-Segment Progress Bar Terintegrasi**: Bagian 1 terisi warna merah darurat (*emergency crimson* `#C81E25`), bagian 2 & 3 abu-abu lembut (`#E5E7EB`).\n     - **Header Langkah (Step Header)**: Judul jelas *\"1/3: Lokasi & Identifikasi\"* dengan deretan pil tahapan (*\"1. Lokasi\"*, *\"2. Bukti\"*, *\"3. Pelapor\"*).\n     - **Peta Interaktif Wilayah Kalsel (Tinggi 230px)**: Dilengkapi pin radar, badge koordinat navy *\"Pinpoint Lokasi (-3.3194, 114.5908)\"*, tombol GPS *\"Lokasi Saya (GPS)\"*, dan tombol zoom `+` / `−`.\n     - **Formulir Input Presisi**:\n       - Dropdown **Jenis Bencana** (*Banjir Luapan Sungai, Karhutla, Tanah Longsor*).\n       - Baris 2 Kolom: Pilihan **Kabupaten / Kota** (*Kota Banjarmasin, Banjarbaru, dsb.*) dan input **Alamat / Patokan Lokasi**.\n       - Textarea **Deskripsi & Kondisi Terkini** dengan placeholder informatif (ketinggian air, akses, warga rentan).\n       - Dropzone unggah file bergaris putus-putus (*dashed border*) untuk bukti foto/video (JPG, PNG, WEBP, MP4 maks 8 MB).\n     - **Tombol Utama Civic Navy (`#163C60`, tinggi 48px)**: *\"Lanjut Ke Bukti →\"*.\n\n3. **Kotak Tips Laporan Efektif (`#EEF1F6`)**:\n   - Terletak tepat di bawah kartu formulir dengan 3 panduan taktis bagi pelapor: akurasi pinpoint peta, kejelasan foto/video dokumentasi, dan pentingnya nomor kontak aktif untuk verifikasi petugas Pusdalops BPBD Kalsel."
+    },
+    {
+      "suggestion": "Lanjutkan ke desain langkah 2 (Unggah Bukti & Dampak Bencana)"
+    },
+    {
+      "suggestion": "Desain versi tampilan saat form berhasil dikirim (Success Confirmation)"
+    },
+    {
+      "suggestion": "Sesuaikan tampilan ke mode responsif mobile (390px)"
+    }
+  ],
+  "projectId": "17798211302150374564",
+  "sessionId": "2974705796678032165"
+}

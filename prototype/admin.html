@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Admin BPBD — SIAGA KITA</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sk-header">
+    <div class="sk-header-inner">
+      <a class="sk-brand" href="index.html">
+        <span id="brandLogo"></span>
+        <span>SIAGA KITA</span>
+        <span class="sk-brand-badge">Admin BPBD</span>
+      </a>
+      <nav class="sk-nav" id="mainNav">
+        <a href="index.html">← Peta Publik</a>
+        <a href="#dash" id="navDash" style="display:none" class="active">Dashboard</a>
+        <a href="statistik.html">Statistik</a>
+      </nav>
+      <div class="sk-header-actions">
+        <button class="sk-btn-outline" id="btnToggleAuth">Masuk Demo Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- View 1: Admin Login -->
+  <main class="sk-container-narrow" id="loginView" style="max-width:460px;padding-top:56px;">
+    <form class="sk-card" id="loginForm">
+      <div style="text-align:center;margin-bottom:22px;">
+        <div id="loginLogo" style="display:inline-block;margin-bottom:8px;"></div>
+        <h1 style="margin:0;font-size:1.5rem;font-weight:800;">Login Admin BPBD</h1>
+        <p style="margin:6px 0 0;font-size:0.88rem;color:var(--sk-text-muted);">Masuk untuk mengelola titik bencana, simbol, dan verifikasi laporan warga.</p>
+      </div>
+      <div class="sk-field">
+        <label class="sk-label" for="u">Username</label>
+        <input class="sk-input" id="u" value="admin" required>
+      </div>
+      <div class="sk-field">
+        <label class="sk-label" for="p">Password</label>
+        <input class="sk-input" id="p" type="password" value="admin123" required>
+      </div>
+      <button type="submit" class="sk-btn sk-btn-navy sk-btn-full">Masuk ke Dashboard</button>
+      <p style="text-align:center;margin:14px 0 0;font-size:0.82rem;color:var(--sk-text-subtle);">
+        Mode pratinjau UI · Kredensial awal PHP: <code>admin / admin123</code>
+      </p>
+    </form>
+  </main>
+
+  <!-- View 2: Admin Dashboard Preview -->
+  <main class="sk-container" id="dashView" style="display:none;">
+    <div class="sk-page-header">
+      <div>
+        <h1 class="sk-page-title">Dashboard Admin BPBD</h1>
+        <p class="sk-page-subtitle">Pantauan langsung kejadian aktif dan antrean verifikasi laporan masyarakat Kalimantan Selatan.</p>
+      </div>
+      <button type="button" class="sk-btn sk-btn-crimson" onclick="alert('Di versi PHP aktif: membuka admin/bencana.php untuk menambah titik bencana baru.')">+ Tambah Titik Bencana</button>
+    </div>
+
+    <section class="sk-admin-kpis">
+      <div class="sk-admin-kpi kpi-red">
+        <div class="sk-admin-kpi-label">Bencana Aktif</div>
+        <div class="sk-admin-kpi-val">6</div>
+      </div>
+      <div class="sk-admin-kpi kpi-amber">
+        <div class="sk-admin-kpi-label">Laporan Menunggu</div>
+        <div class="sk-admin-kpi-val">14</div>
+      </div>
+      <div class="sk-admin-kpi">
+        <div class="sk-admin-kpi-label">Ditindaklanjuti</div>
+        <div class="sk-admin-kpi-val">24</div>
+      </div>
+      <div class="sk-admin-kpi kpi-green">
+        <div class="sk-admin-kpi-label">Selesai</div>
+        <div class="sk-admin-kpi-val">56</div>
+      </div>
+    </section>
+
+    <section class="sk-card">
+      <div class="sk-section-head">
+        <h2>Laporan Masyarakat Terbaru</h2>
+        <span class="sk-badge sk-badge-navy">4 Laporan Teratas</span>
+      </div>
+      <div class="sk-table-wrap">
+        <table class="sk-table">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Pelapor</th>
+              <th>Jenis</th>
+              <th>Kabupaten/Kota</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>30 Nov 2026 09:42</td>
+              <td><strong>Ahmad Fauzi</strong><br><small style="color:var(--sk-text-subtle)">0812-5110-xxxx</small></td>
+              <td>🌊 Banjir</td>
+              <td>Banjarmasin</td>
+              <td><span class="sk-badge sk-badge-menunggu">menunggu</span></td>
+              <td><button class="sk-btn sk-btn-sm sk-btn-navy">Kelola</button></td>
+            </tr>
+            <tr>
+              <td>30 Nov 2026 08:15</td>
+              <td><strong>Rina Marlina</strong><br><small style="color:var(--sk-text-subtle)">0852-4880-xxxx</small></td>
+              <td>🔥 Karhutla</td>
+              <td>Banjarbaru</td>
+              <td><span class="sk-badge sk-badge-diverifikasi">diverifikasi</span></td>
+              <td><button class="sk-btn sk-btn-sm sk-btn-navy">Kelola</button></td>
+            </tr>
+            <tr>
+              <td>29 Nov 2026 19:30</td>
+              <td><strong>Hendra Saputra</strong><br><small style="color:var(--sk-text-subtle)">0821-5330-xxxx</small></td>
+              <td>⛰️ Tanah Longsor</td>
+              <td>Hulu Sungai Tengah</td>
+              <td><span class="sk-badge sk-badge-ditindaklanjuti">ditindaklanjuti</span></td>
+              <td><button class="sk-btn sk-btn-sm sk-btn-navy">Kelola</button></td>
+            </tr>
+            <tr>
+              <td>29 Nov 2026 14:05</td>
+              <td><strong>Siti Rahmah</strong><br><small style="color:var(--sk-text-subtle)">0813-4990-xxxx</small></td>
+              <td>🌊 Banjir</td>
+              <td>Tanah Bumbu</td>
+              <td><span class="sk-badge sk-badge-selesai">selesai</span></td>
+              <td><button class="sk-btn sk-btn-sm sk-btn-navy">Kelola</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sk-footer">
+    SIAGA KITA · Portal Administrasi BPBD Kalimantan Selatan
+  </footer>
+
+  <script src="assets/mock-data.js"></script>
+  <script>
+    document.getElementById('brandLogo').innerHTML = SIAGA_LOGO_SVG;
+    document.getElementById('loginLogo').innerHTML = SIAGA_LOGO_SVG;
+    let loggedIn = false;
+    function setAuth(v) {
+      loggedIn = v;
+      document.getElementById('loginView').style.display = v ? 'none' : 'block';
+      document.getElementById('dashView').style.display = v ? 'block' : 'none';
+      document.getElementById('navDash').style.display = v ? 'inline-block' : 'none';
+      document.getElementById('btnToggleAuth').textContent = v ? 'Keluar' : 'Masuk Demo Dashboard';
+    }
+    document.getElementById('loginForm').onsubmit = (e) => { e.preventDefault(); setAuth(true); };
+    document.getElementById('btnToggleAuth').onclick = () => setAuth(!loggedIn);
+  </script>
+</body>
+</html>

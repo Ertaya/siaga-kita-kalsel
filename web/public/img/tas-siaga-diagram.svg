@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="tas-siaga-title tas-siaga-desc">
+  <title id="tas-siaga-title">Infografik Tas Siaga Darurat 72 Jam</title>
+  <desc id="tas-siaga-desc">Daftar 7 perlengkapan wajib dalam Tas Siaga Darurat 72 Jam: Senter dan Baterai, Kotak P3K, Air Minum, Dokumen Kedap Air, Powerbank, Masker N95 Karhutla, dan Peluit Darurat.</desc>
+
+  <!-- Warm alabaster paper base -->
+  <rect x="0" y="0" width="640" height="360" rx="12" fill="#F7F6F1"/>
+  <rect x="8" y="8" width="624" height="344" rx="8" fill="none" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#163C60" stroke-opacity="0.06" stroke-width="1">
+    <line x1="216" y1="60" x2="216" y2="332"/>
+    <line x1="424" y1="60" x2="424" y2="332"/>
+    <line x1="20" y1="60" x2="620" y2="60"/>
+  </g>
+
+  <!-- Header bar (Swiss / Tokyo Bosai style) -->
+  <rect x="20" y="20" width="84" height="24" rx="4" fill="#C81E25"/>
+  <text x="62" y="36" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#F7F6F1">SIAGA 72 JAM</text>
+  <text x="114" y="37" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="800" letter-spacing="0.3" fill="#163C60">TAS SIAGA DARURAT</text>
+
+  <rect x="454" y="21" width="166" height="22" rx="11" fill="#163C60" fill-opacity="0.08" stroke="#163C60" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="468" cy="32" r="3.5" fill="#0C7A43"/>
+  <text x="478" y="35.5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.3" fill="#163C60">7 PERLENGKAPAN WAJIB</text>
+
+  <!-- Connector lines from backpack to 7 item cards -->
+  <g fill="none" stroke="#163C60" stroke-opacity="0.35" stroke-width="1.3" stroke-dasharray="3 3">
+    <!-- Left connectors -->
+    <path d="M202 108 H234 L256 124"/>
+    <path d="M202 192 H250"/>
+    <path d="M202 276 H234 L260 220"/>
+    <!-- Right connectors -->
+    <path d="M438 108 H406 L384 124"/>
+    <path d="M438 192 H390"/>
+    <path d="M438 276 H406 L380 220"/>
+    <!-- Bottom center connector -->
+    <path d="M320 236 V260"/>
+  </g>
+  <!-- Connector anchor dots -->
+  <g fill="#163C60">
+    <circle cx="202" cy="108" r="2.6"/>
+    <circle cx="202" cy="192" r="2.6"/>
+    <circle cx="202" cy="276" r="2.6"/>
+    <circle cx="438" cy="108" r="2.6"/>
+    <circle cx="438" cy="192" r="2.6"/>
+    <circle cx="438" cy="276" r="2.6"/>
+    <circle cx="320" cy="260" r="2.6"/>
+  </g>
+
+  <!-- CENTERPIECE: Flat 2D Civic Emergency Go-Bag -->
+  <g id="go-bag">
+    <!-- Subtle halo ring behind bag -->
+    <circle cx="320" cy="164" r="74" fill="#163C60" fill-opacity="0.045" stroke="#163C60" stroke-opacity="0.12" stroke-width="1"/>
+    <!-- Ground shadow -->
+    <ellipse cx="320" cy="233" rx="54" ry="6.5" fill="#163C60" fill-opacity="0.12"/>
+
+    <!-- Top handle loop -->
+    <path d="M302 98 V88 A18 14 0 0 1 338 88 V98" fill="none" stroke="#163C60" stroke-width="7" stroke-linecap="round"/>
+    <path d="M306 98 V90 A14 10 0 0 1 334 90 V98" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Side straps / pockets -->
+    <rect x="257" y="156" width="14" height="50" rx="5" fill="#0C7A43"/>
+    <rect x="259" y="168" width="10" height="5" rx="2" fill="#F7F6F1" fill-opacity="0.85"/>
+    <rect x="369" y="156" width="14" height="50" rx="5" fill="#0C7A43"/>
+    <rect x="371" y="168" width="10" height="5" rx="2" fill="#F7F6F1" fill-opacity="0.85"/>
+
+    <!-- Main backpack body -->
+    <rect x="268" y="96" width="104" height="134" rx="24" fill="#163C60"/>
+
+    <!-- Upper flap seam & reflective safety stripe -->
+    <path d="M274 134 H366" stroke="#F7F6F1" stroke-opacity="0.22" stroke-width="2"/>
+    <rect x="284" y="114" width="72" height="10" rx="5" fill="#D97706"/>
+    <rect x="292" y="117.5" width="56" height="3" rx="1.5" fill="#F7F6F1" fill-opacity="0.85"/>
+
+    <!-- Front crimson emergency pocket -->
+    <rect x="280" y="148" width="80" height="68" rx="12" fill="#C81E25"/>
+    <!-- Pocket zipper line & pull -->
+    <line x1="288" y1="160" x2="352" y2="160" stroke="#F7F6F1" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="345" y="156" width="7" height="11" rx="2" fill="#D97706"/>
+
+    <!-- White civic first-aid / emergency badge on pocket -->
+    <circle cx="320" cy="188" r="17" fill="#F7F6F1"/>
+    <rect x="316" y="178" width="8" height="20" rx="1.5" fill="#C81E25"/>
+    <rect x="310" y="184" width="20" height="8" rx="1.5" fill="#C81E25"/>
+  </g>
+
+  <!-- ==================== LEFT COLUMN (3 ITEMS) ==================== -->
+
+  <!-- 1. Senter & Baterai -->
+  <g transform="translate(20, 74)">
+    <rect width="182" height="68" rx="8" fill="#FFFFFF" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="10" y="12" width="44" height="44" rx="8" fill="#D97706" fill-opacity="0.14"/>
+    <!-- Flashlight geometric icon (centered at 32, 34) -->
+    <rect x="15" y="29.5" width="17" height="9" rx="2.5" fill="#163C60"/>
+    <path d="M32 28 L39 24.5 V43.5 L32 40 Z" fill="#163C60"/>
+    <rect x="20" y="32" width="5" height="4" rx="1" fill="#D97706"/>
+    <path d="M40.5 27.5 L49.5 22.5 V45.5 L40.5 40.5 Z" fill="#D97706" fill-opacity="0.28"/>
+    <line x1="42" y1="34" x2="49" y2="34" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+    <line x1="42" y1="28.5" x2="48" y2="25.5" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+    <line x1="42" y1="39.5" x2="48" y2="42.5" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+    <!-- Label -->
+    <text x="64" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Senter &amp; Baterai</text>
+    <text x="64" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">Penerangan saat listrik</text>
+    <text x="64" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">padam + baterai cadangan</text>
+  </g>
+
+  <!-- 2. Kotak P3K & Obat -->
+  <g transform="translate(20, 158)">
+    <rect width="182" height="68" rx="8" fill="#FFFFFF" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="10" y="12" width="44" height="44" rx="8" fill="#C81E25" fill-opacity="0.12"/>
+    <!-- First-aid kit geometric icon -->
+    <path d="M26 24 V21 A2 2 0 0 1 28 19 H36 A2 2 0 0 1 38 21 V24" fill="none" stroke="#163C60" stroke-width="2.4"/>
+    <rect x="18" y="24" width="28" height="22" rx="4" fill="#C81E25"/>
+    <rect x="29.5" y="29" width="5" height="12" rx="1" fill="#F7F6F1"/>
+    <rect x="26" y="32.5" width="12" height="5" rx="1" fill="#F7F6F1"/>
+    <!-- Label -->
+    <text x="64" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Kotak P3K &amp; Obat</text>
+    <text x="64" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">Antiseptik, perban, serta</text>
+    <text x="64" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">obat pribadi rutin</text>
+  </g>
+
+  <!-- 3. Air Minum -->
+  <g transform="translate(20, 242)">
+    <rect width="182" height="68" rx="8" fill="#FFFFFF" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="10" y="12" width="44" height="44" rx="8" fill="#0C7A43" fill-opacity="0.12"/>
+    <!-- Water bottle geometric icon -->
+    <rect x="28" y="18" width="8" height="4" rx="1" fill="#163C60"/>
+    <path d="M29 22 H35 L39 28 V47 A3 3 0 0 1 36 50 H28 A3 3 0 0 1 25 47 V28 Z" fill="#0C7A43"/>
+    <rect x="25" y="33" width="14" height="8" fill="#F7F6F1" fill-opacity="0.88"/>
+    <path d="M32 34.5 C34 37, 34.5 39, 32 39.5 C29.5 39, 30 37, 32 34.5 Z" fill="#163C60"/>
+    <!-- Label -->
+    <text x="64" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Air Minum &amp; Logistik</text>
+    <text x="64" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">Min. 3 liter/orang &amp;</text>
+    <text x="64" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">makanan siap santap</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN (3 ITEMS) ==================== -->
+
+  <!-- 4. Dokumen Kedap Air -->
+  <g transform="translate(438, 74)">
+    <rect width="182" height="68" rx="8" fill="#FFFFFF" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="10" y="12" width="44" height="44" rx="8" fill="#163C60" fill-opacity="0.1"/>
+    <!-- Waterproof document pouch icon -->
+    <rect x="19" y="20" width="26" height="29" rx="3.5" fill="#163C60"/>
+    <line x1="19" y1="26" x2="45" y2="26" stroke="#D97706" stroke-width="2.5"/>
+    <rect x="24" y="31" width="16" height="2.4" rx="1.2" fill="#F7F6F1"/>
+    <rect x="24" y="36" width="12" height="2.4" rx="1.2" fill="#F7F6F1" fill-opacity="0.8"/>
+    <rect x="24" y="41" width="14" height="2.4" rx="1.2" fill="#F7F6F1" fill-opacity="0.8"/>
+    <!-- Label -->
+    <text x="64" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Dokumen Kedap Air</text>
+    <text x="64" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">KTP, KK, sertifikat &amp; uang</text>
+    <text x="64" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">tunai dalam map ziplock</text>
+  </g>
+
+  <!-- 5. Powerbank -->
+  <g transform="translate(438, 158)">
+    <rect width="182" height="68" rx="8" fill="#FFFFFF" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="10" y="12" width="44" height="44" rx="8" fill="#0C7A43" fill-opacity="0.12"/>
+    <!-- Powerbank geometric icon -->
+    <rect x="22" y="19" width="20" height="30" rx="4" fill="#163C60"/>
+    <path d="M33 24 L27.5 34 H32 L30.5 42 L36.5 32 H32 Z" fill="#D97706"/>
+    <circle cx="28" cy="45" r="1.4" fill="#0C7A43"/>
+    <circle cx="32" cy="45" r="1.4" fill="#0C7A43"/>
+    <circle cx="36" cy="45" r="1.4" fill="#0C7A43"/>
+    <!-- Label -->
+    <text x="64" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Powerbank &amp; Kabel</text>
+    <text x="64" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">Terisi penuh untuk akses</text>
+    <text x="64" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">peringatan dini &amp; SOS</text>
+  </g>
+
+  <!-- 6. Masker N95 Karhutla -->
+  <g transform="translate(438, 242)">
+    <rect width="182" height="68" rx="8" fill="#FFFFFF" stroke="#163C60" stroke-opacity="0.16" stroke-width="1"/>
+    <rect x="10" y="12" width="44" height="44" rx="8" fill="#D97706" fill-opacity="0.14"/>
+    <!-- N95 smoke mask geometric icon -->
+    <path d="M17 31 C14 31, 14 39, 18 39" fill="none" stroke="#163C60" stroke-width="2" stroke-linecap="round"/>
+    <path d="M47 31 C50 31, 50 39, 46 39" fill="none" stroke="#163C60" stroke-width="2" stroke-linecap="round"/>
+    <path d="M19 30 Q32 21 45 30 L43 42 Q32 48 21 42 Z" fill="#163C60"/>
+    <path d="M27 25 Q32 23 37 25" fill="none" stroke="#F7F6F1" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="35" cy="36" r="4.2" fill="#F7F6F1"/>
+    <circle cx="35" cy="36" r="2.2" fill="#C81E25"/>
+    <!-- Label -->
+    <text x="64" y="30" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Masker N95 Karhutla</text>
+    <text x="64" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">Filter partikel kabut asap</text>
+    <text x="64" y="56" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">lahan gambut Kalsel</text>
+  </g>
+
+  <!-- ==================== BOTTOM CENTER (7TH ITEM) ==================== -->
+
+  <!-- 7. Peluit Darurat -->
+  <g transform="translate(228, 260)">
+    <rect width="184" height="62" rx="8" fill="#FFFFFF" stroke="#C81E25" stroke-opacity="0.32" stroke-width="1.2"/>
+    <rect x="10" y="10" width="42" height="42" rx="8" fill="#C81E25" fill-opacity="0.12"/>
+    <!-- Whistle geometric icon (centered at 31, 31) -->
+    <circle cx="26" cy="34.5" r="8.5" fill="#C81E25"/>
+    <rect x="26" y="26" width="18" height="6.8" rx="2" fill="#C81E25"/>
+    <rect x="33" y="26" width="4" height="2.4" fill="#F7F6F1"/>
+    <circle cx="26" cy="34.5" r="3.2" fill="#F7F6F1"/>
+    <circle cx="17.5" cy="34.5" r="2.2" fill="none" stroke="#163C60" stroke-width="1.6"/>
+    <path d="M40 21.5 L44 17.5 M45 24 L49 22" stroke="#163C60" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Label -->
+    <text x="62" y="28" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" fill="#163C60">Peluit Darurat</text>
+    <text x="62" y="42" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">Sinyal suara 3x berulang</text>
+    <text x="62" y="53" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="500" fill="#516274">saat meminta pertolongan</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="320" y="343" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.4" fill="#5E6E7E">SIMPAN DI DEKAT PINTU KELUAR  •  PERIKSA MASA KEDALUWARSA TIAP 6 BULAN  •  SIAGA KITA KALSEL</text>
+</svg>

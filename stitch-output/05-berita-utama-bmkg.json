@@ -1,0 +1,82 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "Siaga Kita - Kalimantan Selatan",
+                "theme": {
+                  "bodyFont": "PLUS_JAKARTA_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#C81E25",
+                  "headlineFont": "PLUS_JAKARTA_SANS",
+                  "labelFont": "PLUS_JAKARTA_SANS",
+                  "overrideNeutralColor": "#F7F6F1",
+                  "overridePrimaryColor": "#C81E25",
+                  "overrideSecondaryColor": "#163C60",
+                  "overrideTertiaryColor": "#0C7A43",
+                  "roundness": "ROUND_TWELVE"
+                }
+              },
+              "name": "assets/7335549754570861608",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "4270",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/d94b30016d65489fbd0df7c36de5e8cf:download",
+              "mimeType": "text/html",
+              "name": "projects/17798211302150374564/files/d94b30016d65489fbd0df7c36de5e8cf"
+            },
+            "id": "3dd1df01ff9f432097615600b02c14fa",
+            "name": "projects/17798211302150374564/screens/3dd1df01ff9f432097615600b02c14fa",
+            "prompt": "Design the main content for the desktop web page (1440px viewport) \"Informasi & Berita Terkini\" for \"SIAGA KITA\" on a warm off-white canvas background (#F7F6F1).\n\nAll text in clean Bahasa Indonesia.\n\nLAYOUT CONTAINER:\n- Centered container with max-w-[1200px] mx-auto px-6 py-10 space-y-8.\n\n1. PAGE HEADING SECTION:\n- Small eyebrow pill: Red soft badge \"Pusat Informasi & Buletin Resmi Kalsel\" with pulse indicator.\n- Main Title: \"Informasi & Berita Terkini\" in bold civic typography (font-bold text-3xl md:text-4xl text-slate-900).\n- Subtitle: \"Pantauan gempa BMKG wilayah Kalimantan dan kronologi berita kebencanaan Kalimantan Selatan.\" (text-slate-600 text-base).\n\n2. TOP BMKG ALERT CARD (Card rounded-2xl bg-white border border-slate-200/80 shadow-sm border-l-4 border-l-[#C81E25] p-6):\n- Header flex row:\n  - Left: Title \"Gempa Terkini (BMKG) – Wilayah Kalimantan\" with seismic activity icon and red \"Live BMKG\" pill badge (bg-red-50 text-[#C81E25] border border-red-200 font-semibold px-2.5 py-0.5 rounded-full text-xs animate-pulse).\n  - Right: Meta note \"Pembaruan Otomatis: 10 Menit Lalu • Stasiun Geofisika Balikpapan / Banjarbaru\".\n- Clean responsive table / structured list with headers:\n  - Columns: \"WAKTU (WITA)\", \"MAGNITUDO\", \"WILAYAH / PUSAT GEMPA\", \"KEDALAMAN\", \"STATUS\".\n  - Row 1: \"Hari ini, 09:42 WITA\" | Magnitudo badge: \"M 4.1\" (amber/yellow-amber badge bg-amber-50 text-amber-800 border border-amber-200 font-bold px-2.5 py-1 rounded-lg) | \"54 km Timur Laut Paser - Perbatasan Kalsel-Kaltim\" | \"10 km\" | \"Dirasakan (II MMI), Tidak Berpotensi Tsunami\".\n  - Row 2: \"Kemarin, 21:15 WITA\" | Magnitudo badge: \"M 3.4\" (green/amber soft badge) | \"38 km Barat Daya Tabalong (Kalimantan Selatan)\" | \"15 km\" | \"Getaran Lemah, Tidak Merusak\".\n  - Row 3: \"24 Okt, 14:08 WITA\" | Magnitudo badge: \"M 4.6\" (amber badge) | \"112 km Timur Laut Kotabaru (Selat Makassar)\" | \"12 km\" | \"Dirasakan di Batulicin & Kotabaru\".\n- Footer info row in the card: A concise reassurance note: \"Catatan: Wilayah Kalimantan Selatan relatif stabil secara tektonik, data gempa dipantau sinergis bersama BMKG Pusat & BPBD Kalsel.\" with a link \"Detail Sumber Data BMKG ↗\".\n\n3. FILTER CHIPS ROW:\n- Flex items-center justify-between gap-4 flex-wrap pt-2:\n  - Left side (Category Filter chips):\n    - \"Semua Berita\" (Active button: bg-[#1B365D] text-white font-medium px-4 py-2 rounded-xl text-sm shadow-sm).\n    - \"Banjir & Genangan\" (Pill button: bg-white border border-slate-200 text-slate-700 hover:border-slate-300 px-4 py-2 rounded-xl text-sm font-medium).\n    - \"Karhutla\" (Pill button: bg-white border border-slate-200 text-slate-700 hover:border-slate-300 px-4 py-2 rounded-xl text-sm font-medium).\n    - \"Tanah Longsor\" (Pill button: bg-white border border-slate-200 text-slate-700 hover:border-slate-300 px-4 py-2 rounded-xl text-sm font-medium).\n    - \"Puting Beliung & Cuaca Ekstrem\" (Pill button: bg-white border border-slate-200 text-slate-700 hover:border-slate-300 px-4 py-2 rounded-xl text-sm font-medium).\n  - Right side:\n    - Search input field: \"Cari berita kebencanaan...\" with magnifying glass icon and district selector (\"Semua Kabupaten/Kota\").\n\n4. 2-COLUMN NEWS GRID (grid grid-cols-1 md:grid-cols-2 gap-6):\n- 6 crisp white rounded-2xl cards with subtle borders (border border-slate-200/90 hover:shadow-md transition bg-white p-6 flex flex-col justify-between):\n\n  - Card 1:\n    - Top meta: Navy category badge \"Banjir\" (bg-blue-50 text-[#1B365D] border border-blue-200/60 font-semibold px-2.5 py-0.5 rounded-full text-xs) + \"25 Menit lalu • Martapura, Kab. Banjar\".\n    - Headline: \"BPBD Kalsel Siagakan 12 Posko Pengungsian & Jalur Evakuasi Aman Bebas Genangan di Martapura\"\n    - Excerpt (2 lines): \"Pemerintah Provinsi bersama tim SAR gabungan mendirikan pos siaga logistik dan membuka rekayasa lalu lintas bypass bagi warga yang terdampak limpasan Sungai Martapura.\"\n    - Card bottom: Source label \"BPBD Prov. Kalsel\" (with verified checkmark) and action link \"Baca selengkapnya ↗\" in Civic Navy (#1B365D font-semibold hover:underline).\n\n  - Card 2:\n    - Top meta: Category badge \"Karhutla\" (bg-orange-50 text-orange-800 border border-orange-200 font-semibold px-2.5 py-0.5 rounded-full text-xs) + \"2 Jam lalu • Liang Anggang, Banjarbaru\".\n    - Headline: \"Satgas Karhutla Kalsel Lakukan Pembasahan Lahan Gambut Seluas 15 Hektare Dekat Bandara\"\n    - Excerpt (2 lines): \"Armada helikopter water bombing bersama personel darat BPBD Banjarbaru dikerahkan untuk memadamkan titik api guna menjaga jarak pandang aman penerbangan.\"\n    - Card bottom: Source label \"BPBD Prov. Kalsel\" and action link \"Baca selengkapnya ↗\" in Civic Navy.\n\n  - Card 3:\n    - Top meta: Category badge \"Cuaca Ekstrem\" (bg-amber-50 text-amber-900 border border-amber-200 font-semibold px-2.5 py-0.5 rounded-full text-xs) + \"4 Jam lalu • Banjarmasin & Barito Kuala\".\n    - Headline: \"BMKG Syamsudin Noor Rilis Peringatan Dini Pasang Air Laut Maksimum (Rob) di Pesisir Kalsel\"\n    - Excerpt (2 lines): \"Masyarakat di sepanjang bantaran Sungai Barito dan Martapura diimbau waspada kenaikan muka air berkisar 2,2 meter saat puncak pasang malam hari.\"\n    - Card bottom: Source label \"BMKG Syamsudin Noor\" and action link \"Baca selengkapnya ↗\" in Civic Navy.\n\n  - Card 4:\n    - Top meta: Category badge \"Tanah Longsor\" (bg-stone-100 text-stone-800 border border-stone-200 font-semibold px-2.5 py-0.5 rounded-full text-xs) + \"6 Jam lalu • Pegunungan Meratus, HST\".\n    - Headline: \"Akses Jalan Antar-Desa di Hantakan Kembali Terbuka Pasca Pembersihan Material Longsor\"\n    - Excerpt (2 lines): \"Dinas PUPR Kalsel dan relawan gabungan mengerahkan alat berat membersihkan timbunan tanah dan bebatuan yang sempat memutus mobilitas logistik warga.\"\n    - Card bottom: Source label \"Antara Kalsel\" and action link \"Baca selengkapnya ↗\" in Civic Navy.\n\n  - Card 5:\n    - Top meta: Category badge \"Banjir\" (bg-blue-50 text-[#1B365D] border border-blue-200/60 font-semibold px-2.5 py-0.5 rounded-full text-xs) + \"8 Jam lalu • Hulu Sungai Selatan\".\n    - Headline: \"Distribusi Bantuan Pangan dan Obat-obatan Bergerak Cepat Menuju Titik Terdampak di Kandangan\"\n    - Excerpt (2 lines): \"Dinas Sosial bersama Tagana Kalsel mendistribusikan ribuan paket sembako serta mendirikan dapur umum lapangan untuk mencukupi kebutuhan harian warga.\"\n    - Card bottom: Source label \"Banjarmasin Post\" and action link \"Baca selengkapnya ↗\" in Civic Navy.\n\n  - Card 6:\n    - Top meta: Category badge \"Puting Beliung\" (bg-purple-50 text-purple-900 border border-purple-200 font-semibold px-2.5 py-0.5 rounded-full text-xs) + \"12 Jam lalu • Aluh-Aluh, Kab. Banjar\".\n    - Headline: \"Perbaikan Atap Pemukiman Terdampak Angin Kencang Selesai Berkat Gotong Royong Warga & Relawan\"\n    - Excerpt (2 lines): \"Bantuan material darurat berupa terpal, seng, dan kayu balok telah disalurkan Pusdalops BPBD kepada 24 kepala keluarga yang terdampak cuaca buruk.\"\n    - Card bottom: Source label \"BPBD Prov. Kalsel\" and action link \"Baca selengkapnya ↗\" in Civic Navy.\n\n5. PAGINATION & FEED SUBSCRIPTION:\n- A pagination row with Prev, Page 1 (Active navy), Page 2, Page 3, Next, and total indicator \"Menampilkan 1-6 dari 48 Berita Terverifikasi\".\n- RSS / Siaran Darurat card banner at bottom: Clean container with bell icon: \"Dapatkan Peringatan Dini Kebencanaan Kalsel Langsung via WhatsApp & Telegram Resmi BPBD Kalsel\" with button \"Langganan Notifikasi ↗\".",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/17798211302150374564/files/1346fee214bc413c8ba87f0223842607:download",
+              "name": "projects/17798211302150374564/files/1346fee214bc413c8ba87f0223842607"
+            },
+            "theme": {
+              "bodyFont": "PLUS_JAKARTA_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#C81E25",
+              "headlineFont": "PLUS_JAKARTA_SANS",
+              "labelFont": "PLUS_JAKARTA_SANS",
+              "overrideNeutralColor": "#F7F6F1",
+              "overridePrimaryColor": "#C81E25",
+              "overrideSecondaryColor": "#163C60",
+              "overrideTertiaryColor": "#0C7A43",
+              "roundness": "ROUND_TWELVE"
+            },
+            "title": "Informasi & Berita Terkini - SIAGA KITA",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "Halaman **\"Informasi & Berita Terkini\"** untuk portal **SIAGA KITA (Kalimantan Selatan)** telah selesai dirancang dengan resolusi desktop 1440px sesuai spesifikasi yang diminta:\n\n### Rangkuman Desain & Fitur Utama:\n1. **Navigasi Konsisten SIAGA KITA**:\n   - Navbar terintegrasi dengan brand Siaga Kita Kalsel.\n   - Status menu **\"Berita Utama\"** aktif dengan garis bawah merah (*crimson accent*).\n   - Tombol **\"Login Admin\"** bergaris (*outline*) di sisi kanan lengkap dengan avatar profil.\n\n2. **Tata Letak Kontainer Utama (Maks. 1200px di atas Kanvas `#F7F6F1`)**:\n   - **Header Halaman**: Dilengkapi pill badge resmi Pusdalops Kalsel, judul tebal *\"Informasi & Berita Terkini\"*, serta subjudul pantauan gempa BMKG & berita kebencanaan.\n   - **Kartu Siaga Gempa BMKG (*Top Alert Card*)**:\n     - Sudut membulat (*rounded-2xl*) dengan aksen garis kiri 4px merah kirmizi (`#C81E25`).\n     - Badge animasi *\"Live BMKG\"* dengan meta waktu pembaruan otomatis Stasiun Geofisika Balikpapan / Banjarbaru.\n     - Tabel terstruktur: Kolom *Waktu*, *Magnitudo* (badge amber kontras mis. M 4.1), *Wilayah Pusat Gempa*, *Kedalaman*, dan *Status*.\n   - **Baris Filter Kategori & Pencarian**:\n     - Tombol chip *\"Semua Berita\"* (aktif navy `#1B365D`), disusul filter *\"Banjir & Genangan\"*, *\"Karhutla\"*, *\"Tanah Longsor\"*, dan *\"Puting Beliung & Cuaca Ekstrem\"*.\n     - Bilah pencarian kata kunci dan pemilih filter Kabupaten/Kota.\n   - **Grid Berita 2-Kolom Terverifikasi**:\n     - 6 kartu berita berlatar putih dengan badge kategori bertema sipil, penanda waktu (*timestamp*), judul tebal Bahasa Indonesia yang kontekstual bagi Kalimantan Selatan (Martapura, Banjarbaru, Barito Kuala, Hantakan Meratus, Kandangan, Aluh-aluh), kutipan ringkas 2 baris, label sumber resmi (*BPBD Prov. Kalsel*, *BMKG Syamsudin Noor*, *Antara Kalsel*, *Banjarmasin Post*), dan tautan aksi *\"Baca selengkapnya ↗\"*.\n   - **Paginasi & Langganan Notifikasi**:\n     - Navigasi halaman serta kartu integrasi notifikasi siaga darurat via WhatsApp & Telegram resmi BPBD Kalsel."
+    },
+    {
+      "suggestion": "Buat halaman detail artikel berita (Single News Article View)"
+    },
+    {
+      "suggestion": "Buat halaman portal data 'Statistik Kebencanaan Kalsel'"
+    },
+    {
+      "suggestion": "Tambahkan interaktivitas filter kategori atau pop-up detail gempa BMKG"
+    }
+  ],
+  "projectId": "17798211302150374564",
+  "sessionId": "4545296142693138925"
+}

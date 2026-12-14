@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIAGA KITA TV — Mode Monitor Posko BPBD Kalimantan Selatan</title>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    body { margin: 0; padding: 0 !important; background: #081523; color: #F8FAFC; min-height: 100dvh; display: flex; flex-direction: column; }
+    .tv-top { background: #0F2439; border-bottom: 2px solid #C81E25; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .tv-main { flex: 1; display: grid; grid-template-columns: 1.75fr 1fr; gap: 16px; padding: 16px 24px; min-height: 0; }
+    .tv-map-box { border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); min-height: 440px; height: 100%; }
+    .tv-side { display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+    .tv-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tv-kpi { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-top: 3px solid #C81E25; border-radius: 12px; padding: 12px; text-align: center; }
+    .tv-kpi strong { display: block; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .tv-kpi span { font-size: 0.77rem; color: #CBD5E1; }
+    .tv-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; max-height: 60vh; }
+    .tv-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-left: 4px solid #D97706; border-radius: 10px; padding: 11px 14px; }
+    .tv-card.awas { border-left-color: #EF4444; background: rgba(239,68,68,0.12); }
+    .tv-ticker { background: #C81E25; color: #FFFFFF; padding: 9px 24px; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; gap: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    @media (max-width: 1024px) { .tv-main { grid-template-columns: 1fr; } .tv-map-box { height: 380px; } }
+  </style>
+</head>
+<body>
+  <header class="tv-top">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span id="tvLogo"></span>
+      <div>
+        <strong style="font-size:1.25rem;letter-spacing:-0.02em;">SIAGA KITA TV · POSKO KALIMANTAN SELATAN</strong>
+        <div style="font-size:0.79rem;color:#94A3B8;">Pemantauan Bencana Real-Time 13 Kabupaten/Kota · Auto-Refresh 15 Detik</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="text-align:right;">
+        <div data-sk-clock="full" class="tabular" style="font-size:1.15rem;font-weight:800;color:#93C5FD;"></div>
+        <div style="font-size:0.75rem;color:#86EFAC;">● Terhubung BMKG &amp; Pusdalops BPBD</div>
+      </div>
+      <button type="button" class="sk-live-ctrl" id="btnTvFs">⛶ Layar Penuh</button>
+      <a class="sk-live-ctrl" href="/live">✕ Keluar TV</a>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <div class="tv-map-box sk-map-compact" id="tvMap"></div>
+    <aside class="tv-side">
+      <div class="tv-kpi-grid">
+        <div class="tv-kpi"><strong id="tvAktif">-</strong><span>Bencana Aktif</span></div>
+        <div class="tv-kpi" style="border-top-color:#D97706"><strong id="tvProses">-</strong><span>Penanganan</span></div>
+        <div class="tv-kpi" style="border-top-color:#10B981"><strong id="tvPosko">-</strong><span>Posko Buka</span></div>
+      </div>
+      <div style="font-size:0.84rem;font-weight:800;color:#93C5FD;letter-spacing:0.04em;text-transform:uppercase;">
+        Situasi Aktif Kalimantan Selatan
+      </div>
+      <div class="tv-list" id="tvList"></div>
+    </aside>
+  </main>
+
+  <footer class="tv-ticker">
+    <span style="background:#0F2439;padding:3px 10px;border-radius:6px;font-size:0.76rem;flex-shrink:0;">INFO POSKO</span>
+    <span id="tvTickerText" style="overflow:hidden;text-overflow:ellipsis;">Memuat peringatan dan status situasi Kalimantan Selatan…</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    document.getElementById("tvLogo").innerHTML = SIAGA.LOGO_SVG;
+    const tick = () => {
+      if (!document.hidden) document.querySelectorAll("[data-sk-clock]").forEach((el) => (el.textContent = SIAGA.formatNow(true)));
+    };
+    tick();
+    SIAGA.createPoller(tick, 1000);
+
+    document.getElementById("btnTvFs").onclick = function () {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    const map = L.map("tvMap", { zoomControl: false, preferCanvas: true }).setView([-3.08, 115.18], 8);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+    let lastTvSig = "";
+
+    async function loadTv() {
+      try {
+        const [data, bmkg] = await Promise.all([SIAGA.apiJson("/api/data"), SIAGA.apiJson("/api/bmkg")]);
+        const sig = `${data.bencana.map((b) => `${b.id}:${b.tingkat}`).join(",")}|${data.kpi.penanganan}|${data.kpi.poskoSiap}|${bmkg.kalimantan?.[0]?.Magnitude}`;
+        if (sig === lastTvSig) return;
+        lastTvSig = sig;
+        SIAGA.animateNumber(document.getElementById("tvAktif"), data.kpi.bencanaAktif);
+        SIAGA.animateNumber(document.getElementById("tvProses"), data.kpi.penanganan);
+        SIAGA.animateNumber(document.getElementById("tvPosko"), data.kpi.poskoSiap);
+
+        layer.clearLayers();
+        (data.ruteAman || []).forEach((r) => L.polyline(r.koordinat, { color: "#10B981", weight: 5, opacity: 0.9 }).addTo(layer));
+
+        const WARNA = { waspada: "#EAB308", siaga: "#F97316", awas: "#EF4444" };
+        document.getElementById("tvList").innerHTML = data.bencana.map((b) => {
+          const c = WARNA[b.tingkat] || "#EF4444";
+          L.circle([b.lat, b.lng], { radius: b.radius_km * 1000, color: c, fillOpacity: 0.2 }).addTo(layer);
+          const ic = L.divIcon({
+            className: "", iconSize: [28, 28], iconAnchor: [14, 14],
+            html: `<div class="sk-pin-wrap"><span class="sk-pin-circle" style="background:${c}">${SIAGA.esc(b.ikon)}</span></div>`,
+          });
+          L.marker([b.lat, b.lng], { icon: ic }).bindTooltip(`${SIAGA.esc(b.nama_jenis)} · ${SIAGA.esc(b.kabupaten)}`, { direction: "top" }).addTo(layer);
+
+          return `<div class="tv-card ${SIAGA.esc(b.tingkat)}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong style="font-size:0.93rem;">${SIAGA.esc(b.ikon)} ${SIAGA.esc(b.judul)}</strong>
+              <span class="sk-badge sk-badge-${SIAGA.esc(b.tingkat)}">${SIAGA.esc(b.tingkat)}</span>
+            </div>
+            <div style="font-size:0.81rem;color:#CBD5E1;margin-top:4px;">${SIAGA.esc(b.kabupaten)} · ${SIAGA.esc(b.lokasi)}</div>
+          </div>`;
+        }).join("");
+
+        const g = bmkg.kalimantan?.[0];
+        const parts = [
+          "DARURAT 112 / BASARNAS 115 / BPBD KALSEL 0511-4777112",
+          ...data.bencana.slice(0, 3).map((b) => `[${b.tingkat.toUpperCase()}] ${b.judul} (${b.kabupaten})`),
+          g ? `BMKG: Gempa M ${g.Magnitude} · ${g.Wilayah}` : "",
+        ].filter(Boolean);
+        document.getElementById("tvTickerText").textContent = parts.join("   ●   ");
+      } catch {}
+    }
+
+    loadTv();
+    SIAGA.createPoller(loadTv, 15000);
+  </script>
+</body>
+</html>

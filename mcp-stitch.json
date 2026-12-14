@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "stitch": {
+      "command": "npx.cmd",
+      "args": [
+        "-y",
+        "@_davideast/stitch-mcp@latest",
+        "proxy"
+      ],
+      "env": {
+        "STITCH_API_KEY": "ISI_DENGAN_API_KEY_DARI_STITCH_SETTINGS",
+        "DOTENV_CONFIG_QUIET": "true",
+        "DOTENV_QUIET": "true",
+        "NO_COLOR": "1"
+      }
+    }
+  }
+}

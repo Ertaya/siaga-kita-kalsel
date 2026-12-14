@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistik Bencana Kalimantan Selatan — SIAGA KITA</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sk-header">
+    <div class="sk-header-inner">
+      <a class="sk-brand" href="index.html">
+        <span id="brandLogo"></span>
+        <span>SIAGA KITA</span>
+      </a>
+      <nav class="sk-nav" id="mainNav">
+        <a href="index.html">Peta Bencana</a>
+        <a href="lapor.html">Kirim Laporan</a>
+        <a href="berita.html">Berita Utama</a>
+        <a href="kontak.html">Kontak Darurat</a>
+        <a href="statistik.html" class="active">Statistik</a>
+      </nav>
+      <div class="sk-header-actions">
+        <a class="sk-btn-outline" href="admin.html">Login Admin</a>
+        <button class="sk-menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sk-container">
+    <div class="sk-page-header">
+      <div>
+        <h1 class="sk-page-title">Statistik Bencana Kalimantan Selatan</h1>
+        <p class="sk-page-subtitle">Ringkasan laporan masyarakat dan penanganan bencana pada 13 kabupaten/kota.</p>
+      </div>
+      <span class="sk-badge sk-badge-navy" style="padding:7px 14px;font-size:0.82rem;">Periode 12 Bulan Terakhir</span>
+    </div>
+
+    <!-- Top Row: 2 Equal Chart Cards (Exact Match to WhatsApp Mockup #2 Bottom-Left) -->
+    <section class="sk-charts-row">
+      <div class="sk-card sk-chart-card">
+        <h2>Laporan Berdasarkan Kabupaten/Kota</h2>
+        <div class="sk-chart-box">
+          <canvas id="chartKab"></canvas>
+        </div>
+      </div>
+
+      <div class="sk-card sk-chart-card">
+        <h2>Laporan Berdasarkan Jenis Bencana</h2>
+        <div class="sk-chart-box">
+          <canvas id="chartJenis"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row: Data Bulanan Table (Left) + Stacked KPI Cards (Right) -->
+    <section class="sk-stats-bottom">
+      <div class="sk-card">
+        <h2 style="margin:0 0 14px;font-size:1.15rem;font-weight:800;">Data Bulanan</h2>
+        <div class="sk-table-wrap">
+          <table class="sk-table tabular">
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th>Total Laporan</th>
+                <th>Selesai</th>
+                <th>Dalam Proses</th>
+              </tr>
+            </thead>
+            <tbody id="bulananBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sk-kpi-stack">
+        <div class="sk-kpi-banner">
+          <div>
+            <div class="sk-kpi-val">297</div>
+            <div class="sk-kpi-lbl">Laporan Terverifikasi</div>
+          </div>
+          <div>
+            <div class="sk-kpi-val">24</div>
+            <div class="sk-kpi-lbl">Dalam Penanganan</div>
+          </div>
+          <div>
+            <div class="sk-kpi-val">56</div>
+            <div class="sk-kpi-lbl">Selesai</div>
+          </div>
+        </div>
+
+        <div class="sk-kpi-banner">
+          <div>
+            <div class="sk-kpi-val" style="color:var(--sk-primary)">6</div>
+            <div class="sk-kpi-lbl">Bencana Aktif</div>
+          </div>
+          <div>
+            <div class="sk-kpi-val" style="color:var(--sk-siaga)">14</div>
+            <div class="sk-kpi-lbl">Menunggu Verifikasi</div>
+          </div>
+          <div>
+            <div class="sk-kpi-val" style="color:var(--sk-navy)">13</div>
+            <div class="sk-kpi-lbl">Kab/Kota Terpantau</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sk-footer">
+    SIAGA KITA · Statistik Penanggulangan Bencana Kalimantan Selatan
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/mock-data.js"></script>
+  <script>
+    document.getElementById('brandLogo').innerHTML = SIAGA_LOGO_SVG;
+    document.getElementById('menuToggle').onclick = () => document.getElementById('mainNav').classList.toggle('open');
+
+    // Bar Chart — Kabupaten/Kota (Solid Civic Navy #163C60 matching mockup)
+    new Chart(document.getElementById('chartKab'), {
+      type: 'bar',
+      data: {
+        labels: SIAGA_DATA.statistik.perKabupaten.labels,
+        datasets: [{
+          label: 'Jumlah Laporan',
+          data: SIAGA_DATA.statistik.perKabupaten.values,
+          backgroundColor: '#163C60',
+          borderRadius: 6,
+          maxBarThickness: 36
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: '#EEF1F6' }, border: { display: false } },
+          x: { grid: { display: false }, border: { display: false } }
+        }
+      }
+    });
+
+    // Pie Chart — Jenis Bencana (Navy, Crimson, Emerald, Amber, Blue matching mockup)
+    new Chart(document.getElementById('chartJenis'), {
+      type: 'pie',
+      data: {
+        labels: SIAGA_DATA.statistik.perJenis.labels,
+        datasets: [{
+          data: SIAGA_DATA.statistik.perJenis.values,
+          backgroundColor: SIAGA_DATA.statistik.perJenis.colors,
+          borderColor: '#FFFFFF',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: { usePointStyle: true, padding: 14, font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    // Data Bulanan Table (Clean Indonesian Months)
+    document.getElementById('bulananBody').innerHTML = SIAGA_DATA.statistik.bulanan.map(r => `
+      <tr>
+        <td><strong>${r.bulan}</strong></td>
+        <td>${r.total}</td>
+        <td style="color:var(--sk-selesai);font-weight:700">${r.selesai}</td>
+        <td style="color:var(--sk-siaga);font-weight:700">${r.proses}</td>
+      </tr>
+    `).join('');
+  </script>
+</body>
+</html>

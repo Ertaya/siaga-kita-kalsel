@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak Darurat &amp; Penyelamat — SIAGA KITA</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sk-header">
+    <div class="sk-header-inner">
+      <a class="sk-brand" href="index.html">
+        <span id="brandLogo"></span>
+        <span>SIAGA KITA</span>
+      </a>
+      <nav class="sk-nav" id="mainNav">
+        <a href="index.html">Peta Bencana</a>
+        <a href="lapor.html">Kirim Laporan</a>
+        <a href="berita.html">Berita Utama</a>
+        <a href="kontak.html" class="active">Kontak Darurat</a>
+        <a href="statistik.html">Statistik</a>
+      </nav>
+      <div class="sk-header-actions">
+        <a class="sk-btn-outline" href="admin.html">Login Admin</a>
+        <button class="sk-menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sk-container">
+    <div class="sk-page-header">
+      <div>
+        <h1 class="sk-page-title">Kontak Darurat &amp; Penyelamat</h1>
+        <p class="sk-page-subtitle">Hubungi layanan darurat Kalimantan Selatan dan posko penyelamatan 24 jam secara langsung.</p>
+      </div>
+    </div>
+
+    <!-- 2x2 Priority Emergency Grid (Exact Match to WhatsApp Mockup #2 Top-Left) -->
+    <section class="sk-emergency-grid" id="priorityGrid">
+      <!-- Populated by JS + Special Tombol Panik Card -->
+    </section>
+
+    <!-- Full National & Regional Emergency Hotline Directory (`kontak` table) -->
+    <section class="sk-card">
+      <div class="sk-section-head">
+        <div>
+          <h2 style="margin:0;font-size:1.2rem;">Nomor Layanan Darurat Nasional &amp; Wilayah</h2>
+          <small style="color:var(--sk-text-subtle)">Ketuk nomor telepon untuk langsung melakukan panggilan darurat</small>
+        </div>
+      </div>
+      <div class="sk-table-wrap">
+        <table class="sk-table">
+          <thead>
+            <tr>
+              <th>Instansi / Layanan</th>
+              <th>Nomor Darurat</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="nationalTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Emergency Panic Modal -->
+  <div class="sk-modal-backdrop" id="panicModal" role="dialog" aria-modal="true" aria-labelledby="panicTitle">
+    <div class="sk-modal">
+      <h3 id="panicTitle">🚨 Mode Panggilan Darurat Aktif</h3>
+      <p style="margin:0 0 12px;font-size:0.93rem;color:#374151;">
+        Pilih layanan penyelamatan segera. Koordinat lokasi Anda dapat disalin untuk dibacakan atau dikirim ke operator darurat.
+      </p>
+      <div id="panicGps" class="sk-alert sk-alert-warn" style="margin-bottom:14px;">
+        📍 Mengambil koordinat GPS Anda...
+      </div>
+      <div class="sk-modal-actions">
+        <a class="sk-btn sk-btn-crimson sk-btn-full" href="tel:112">📞 Panggil Darurat Terpadu (112)</a>
+        <a class="sk-btn sk-btn-navy sk-btn-full" href="tel:115">🚤 Panggil Basarnas / SAR (115)</a>
+        <a class="sk-btn sk-btn-outline sk-btn-full" href="lapor.html">📷 Kirim Laporan Cepat + Lokasi</a>
+        <button type="button" class="sk-btn sk-btn-ghost sk-btn-full" id="closePanic">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sk-footer">
+    SIAGA KITA · Layanan Kontak Darurat Terpadu Kalimantan Selatan
+  </footer>
+
+  <script src="assets/mock-data.js"></script>
+  <script>
+    document.getElementById('brandLogo').innerHTML = SIAGA_LOGO_SVG;
+    document.getElementById('menuToggle').onclick = () => document.getElementById('mainNav').classList.toggle('open');
+
+    const phoneSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>`;
+
+    const grid = document.getElementById('priorityGrid');
+    grid.innerHTML = SIAGA_DATA.kontakPrioritas.map(c => `
+      <div class="sk-contact-card">
+        <div class="sk-contact-head">
+          <h2>${c.nama}</h2>
+          <span class="sk-badge sk-badge-navy">${c.badge}</span>
+        </div>
+        <a class="sk-contact-call" href="tel:${c.tel}">
+          <span class="sk-phone-circle">${phoneSvg}</span>
+          <span>
+            <span class="sk-phone-number">${c.nomor}</span>
+            <span class="sk-phone-hint">${c.ket}</span>
+          </span>
+        </a>
+      </div>
+    `).join('') + `
+      <div class="sk-panic-card">
+        <h2>Tombol Panik</h2>
+        <button type="button" class="sk-panic-btn" id="btnPanic">Tombol Panik</button>
+        <p class="sk-panic-note">Akses cepat panggilan 112 &amp; bagikan titik koordinat GPS darurat</p>
+      </div>
+    `;
+
+    document.getElementById('nationalTable').innerHTML = SIAGA_DATA.kontakNasional.map(k => `
+      <tr>
+        <td><strong>${k.nama}</strong></td>
+        <td><a class="sk-btn sk-btn-sm sk-btn-crimson tabular" href="tel:${k.nomor}">📞 ${k.nomor}</a></td>
+        <td style="color:var(--sk-text-muted)">${k.keterangan}</td>
+      </tr>
+    `).join('');
+
+    // Panic Modal Interaction
+    const modal = document.getElementById('panicModal');
+    const gpsEl = document.getElementById('panicGps');
+    document.getElementById('btnPanic').onclick = () => {
+      modal.classList.add('open');
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(p => {
+          gpsEl.className = 'sk-alert sk-alert-ok';
+          gpsEl.innerHTML = `📍 Koordinat GPS Anda: <strong>${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}</strong>`;
+        }, () => {
+          gpsEl.className = 'sk-alert sk-alert-warn';
+          gpsEl.textContent = '📍 GPS belum aktif — Anda tetap dapat menghubungi 112 atau 115 sekarang.';
+        });
+      }
+    };
+    document.getElementById('closePanic').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+  </script>
+</body>
+</html>

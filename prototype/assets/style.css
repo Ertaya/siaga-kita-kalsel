@@ -1,0 +1,1395 @@
+/* ==========================================================================
+   SIAGA KITA — Design System Stylesheet (Synced with DESIGN.md)
+   Kalimantan Selatan Disaster Monitoring & Rapid Reporting Platform
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand & Semantic Palette (DESIGN.md) */
+  --sk-primary: #C81E25;
+  --sk-primary-bright: #DF2027;
+  --sk-primary-hover: #A8161C;
+  --sk-primary-soft: #FDE2E0;
+  --sk-primary-surface: #FEF0EF;
+
+  --sk-navy: #163C60;
+  --sk-navy-hover: #102D49;
+  --sk-navy-soft: #E9EEF4;
+  --sk-gold: #C99A49;
+
+  --sk-bg: #F7F6F1;
+  --sk-surface: #FFFFFF;
+  --sk-surface-muted: #EEF1F6;
+
+  --sk-text: #111827;
+  --sk-text-muted: #4B5563;
+  --sk-text-subtle: #6B7280;
+  --sk-border: #E2E6EC;
+
+  --sk-awas: #C81E25;
+  --sk-siaga: #D97706;
+  --sk-waspada: #CA8A04;
+  --sk-selesai: #0C7A43;
+  --sk-diverifikasi: #163C60;
+
+  --sk-radius-sm: 8px;
+  --sk-radius-md: 12px;
+  --sk-radius-lg: 16px;
+  --sk-radius-xl: 20px;
+
+  --sk-shadow-card: 0 4px 16px rgba(17, 24, 39, 0.05);
+  --sk-shadow-float: 0 8px 24px rgba(17, 24, 39, 0.12);
+  --sk-shadow-panic: 0 8px 24px rgba(200, 30, 37, 0.34);
+
+  --sk-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sk-font);
+  background: var(--sk-bg);
+  color: var(--sk-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.page-home {
+  background: var(--sk-surface);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Top Navbar
+   ========================================================================== */
+.sk-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--sk-surface);
+  border-bottom: 1px solid var(--sk-border);
+  height: 74px;
+}
+
+.sk-header-inner {
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--sk-text);
+  flex-shrink: 0;
+}
+
+.sk-brand-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--sk-navy-soft);
+  color: var(--sk-navy);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.sk-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.sk-nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1F2937;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.sk-nav a:hover {
+  color: var(--sk-primary);
+}
+
+.sk-nav a.active {
+  color: var(--sk-primary);
+  font-weight: 700;
+  border-bottom-color: var(--sk-primary);
+}
+
+.sk-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sk-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--sk-radius-sm);
+  border: 1.5px solid #9CA3AF;
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.sk-btn-outline:hover {
+  border-color: var(--sk-navy);
+  color: var(--sk-navy);
+  background: var(--sk-navy-soft);
+}
+
+.sk-menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--sk-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--sk-text);
+}
+
+/* ==========================================================================
+   Containers & Page Headers
+   ========================================================================== */
+.sk-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+.sk-container-narrow {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.sk-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sk-page-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--sk-text);
+}
+
+.sk-page-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  color: var(--sk-text-muted);
+}
+
+/* ==========================================================================
+   Hero Section (Home / Beranda)
+   ========================================================================== */
+.sk-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 36px;
+  align-items: center;
+  padding: 24px 0 36px;
+}
+
+.sk-hero-title {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--sk-text);
+}
+
+.sk-hero-title .sk-crimson {
+  color: var(--sk-primary);
+}
+
+.sk-hero-desc {
+  margin: 0 0 26px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #374151;
+  max-width: 520px;
+}
+
+/* Dual-Tier CTA Button Cards (Exact WhatsApp Mockup Match) */
+.sk-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 540px;
+}
+
+.sk-cta-tier {
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sk-cta-tier:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.11);
+}
+
+.sk-cta-tier-red {
+  background: var(--sk-primary-soft);
+}
+
+.sk-cta-tier-navy {
+  background: var(--sk-navy-soft);
+}
+
+.sk-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.sk-cta-btn-red {
+  background: linear-gradient(180deg, #E31C24 0%, #C81E25 100%);
+  box-shadow: 0 4px 12px rgba(200, 30, 37, 0.25);
+}
+
+.sk-cta-btn-navy {
+  background: linear-gradient(180deg, #1B4670 0%, #143657 100%);
+  border: 2px solid var(--sk-gold);
+  box-shadow: 0 4px 12px rgba(22, 60, 96, 0.22);
+}
+
+.sk-cta-sub {
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+/* Interactive Map Card (Hero Right) */
+.sk-map-shell {
+  position: relative;
+  border-radius: var(--sk-radius-lg);
+  overflow: hidden;
+  border: 1px solid #D8E0EA;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+  background: #DCECF7;
+}
+
+#map, .sk-map-canvas {
+  width: 100%;
+  height: 410px;
+  z-index: 1;
+}
+
+.sk-map-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sk-map-ctrl-group {
+  background: var(--sk-surface);
+  border-radius: 10px;
+  box-shadow: var(--sk-shadow-float);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-map-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: var(--sk-surface);
+  color: #1F2937;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sk-map-ctrl-btn + .sk-map-ctrl-btn {
+  border-top: 1px solid #ECEFF4;
+}
+
+.sk-map-ctrl-btn:hover {
+  background: var(--sk-navy-soft);
+  color: var(--sk-navy);
+}
+
+.sk-map-ctrl-btn.active {
+  background: var(--sk-selesai);
+  color: #FFFFFF;
+}
+
+.sk-map-legend {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 12px;
+  padding: 10px 13px;
+  box-shadow: var(--sk-shadow-float);
+  max-width: 195px;
+  font-size: 0.78rem;
+  color: #1F2937;
+}
+
+.sk-map-legend h4 {
+  margin: 0 0 7px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.sk-legend-item:last-child {
+  margin-bottom: 0;
+}
+
+.sk-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.sk-dot-red { background: var(--sk-awas); }
+.sk-dot-orange { background: var(--sk-siaga); }
+.sk-dot-green { background: var(--sk-selesai); }
+
+.sk-line-green {
+  width: 14px;
+  height: 3.5px;
+  border-radius: 3px;
+  background: var(--sk-selesai);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* Custom Leaflet Disaster Marker Badges */
+.sk-pin-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.sk-pin-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.sk-pin-pill {
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  font-family: var(--sk-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   4-Column Feature Highlights Row
+   ========================================================================== */
+.sk-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 20px 0 36px;
+  border-top: 1px solid #F1F3F6;
+}
+
+.sk-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: var(--sk-radius-md);
+  transition: background 0.15s ease;
+}
+
+.sk-feature-item:hover {
+  background: #F9FAFB;
+}
+
+.sk-feature-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sk-fi-red { background: #FDE2E0; color: var(--sk-primary); }
+.sk-fi-amber { background: #FEF0DC; color: #D97706; }
+.sk-fi-pink { background: #FCE4E8; color: var(--sk-primary); }
+.sk-fi-slate { background: #E3ECF6; color: var(--sk-navy); }
+
+.sk-feature-item h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sk-text);
+}
+
+.sk-feature-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--sk-text-muted);
+}
+
+/* ==========================================================================
+   Bottom Home Split: News + KPI Strip
+   ========================================================================== */
+.sk-home-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+  padding-top: 8px;
+}
+
+.sk-home-bottom > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-home-bottom .sk-kpi-banner {
+  flex: 1;
+  align-content: center;
+}
+
+.sk-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sk-section-head h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-link-more {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sk-navy);
+  text-decoration: none;
+}
+
+.sk-link-more:hover {
+  color: var(--sk-primary);
+  text-decoration: underline;
+}
+
+.sk-news-featured {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  padding: 14px;
+  box-shadow: var(--sk-shadow-card);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.sk-news-featured:hover {
+  border-color: var(--sk-navy);
+  transform: translateY(-1px);
+}
+
+.sk-news-thumb {
+  width: 100%;
+  height: 144px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #163C60 0%, #275A8A 55%, #C81E25 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px;
+  color: #FFFFFF;
+}
+
+.sk-news-thumb-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sk-news-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sk-text-subtle);
+  margin-bottom: 6px;
+}
+
+.sk-news-featured h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--sk-text);
+}
+
+.sk-news-featured p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sk-text-muted);
+  line-height: 1.5;
+}
+
+/* KPI 3-Column Soft Slate Card (Exact Mockup Match) */
+.sk-kpi-banner {
+  background: var(--sk-surface-muted);
+  border-radius: var(--sk-radius-lg);
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: center;
+}
+
+.sk-kpi-val {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--sk-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sk-kpi-lbl {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sk-text-muted);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   Generic Cards, Tables, Badges, Alerts
+   ========================================================================== */
+.sk-card {
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  padding: 22px;
+  box-shadow: var(--sk-shadow-card);
+}
+
+main > .sk-card + .sk-card,
+main > section + .sk-card,
+.sk-card + section.sk-card {
+  margin-top: 20px;
+}
+
+.sk-alert {
+  padding: 13px 16px;
+  border-radius: var(--sk-radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sk-alert-warn {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+}
+
+.sk-alert-err {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+.sk-alert-ok {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+
+.sk-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.sk-table th {
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--sk-surface-muted);
+  color: var(--sk-text);
+  font-weight: 700;
+  font-size: 0.84rem;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-table th:first-child { border-radius: 8px 0 0 8px; }
+.sk-table th:last-child { border-radius: 0 8px 8px 0; }
+
+.sk-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #F1F3F6;
+  vertical-align: middle;
+}
+
+.sk-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.sk-badge-awas, .sk-badge-red { background: #FEE2E2; color: #B91C1C; }
+.sk-badge-siaga, .sk-badge-ditindaklanjuti { background: #FFEDD5; color: #C2410C; }
+.sk-badge-waspada, .sk-badge-menunggu { background: #FEF3C7; color: #A16207; }
+.sk-badge-diverifikasi, .sk-badge-navy { background: #E0EBF6; color: var(--sk-navy); }
+.sk-badge-selesai, .sk-badge-green { background: #DCFCE7; color: #15803D; }
+
+/* ==========================================================================
+   Kontak Darurat & Tombol Panik (Screen 3)
+   ========================================================================== */
+.sk-emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.sk-contact-card {
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--sk-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.sk-contact-card:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+}
+
+.sk-contact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 18px;
+}
+
+.sk-contact-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-contact-call {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.sk-phone-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--sk-primary-soft);
+  color: var(--sk-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sk-phone-number {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--sk-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.sk-phone-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--sk-text-subtle);
+  margin-top: 2px;
+}
+
+/* Special Tombol Panik Card */
+.sk-panic-card {
+  background: var(--sk-primary-surface);
+  border: 1.5px solid #F2B5B8;
+  border-radius: var(--sk-radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--sk-shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.sk-panic-card h2 {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-panic-btn {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #E8272D 0%, #C81E25 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: var(--sk-shadow-panic), 0 0 0 6px rgba(200, 30, 37, 0.14);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sk-panic-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 28px rgba(200, 30, 37, 0.44), 0 0 0 10px rgba(200, 30, 37, 0.18);
+}
+
+.sk-panic-btn:active {
+  transform: scale(0.99);
+}
+
+.sk-panic-note {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #7F1D1D;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Form Pelaporan 3-Langkah (Screen 2)
+   ========================================================================== */
+.sk-wizard-card {
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  box-shadow: var(--sk-shadow-card);
+  overflow: hidden;
+}
+
+.sk-progress-track {
+  height: 5px;
+  background: #E5E7EB;
+  width: 100%;
+}
+
+.sk-progress-fill {
+  height: 100%;
+  background: var(--sk-primary);
+  transition: width 0.25s ease;
+}
+
+.sk-wizard-body {
+  padding: 24px 28px 28px;
+}
+
+.sk-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sk-step-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-step-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.sk-step-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F3F4F6;
+  color: #6B7280;
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+}
+
+.sk-step-pill.active {
+  background: var(--sk-primary-soft);
+  color: var(--sk-primary);
+}
+
+.sk-step-pill.done {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.sk-pick-map-wrap {
+  position: relative;
+  border-radius: var(--sk-radius-md);
+  overflow: hidden;
+  border: 1px solid #D1D5DB;
+  margin-bottom: 18px;
+}
+
+.sk-map-sm {
+  height: 230px;
+  width: 100%;
+}
+
+.sk-pinpoint-tag {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 450;
+  background: var(--sk-navy);
+  color: #FFFFFF;
+  padding: 7px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: var(--sk-shadow-float);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sk-gps-btn {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 450;
+  background: var(--sk-surface);
+  color: var(--sk-navy);
+  border: 1px solid var(--sk-border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--sk-shadow-float);
+}
+
+.sk-gps-btn:hover {
+  background: var(--sk-navy-soft);
+}
+
+.sk-field {
+  margin-bottom: 16px;
+}
+
+.sk-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sk-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.sk-input, .sk-select, .sk-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sk-input:focus, .sk-select:focus, .sk-textarea:focus {
+  outline: none;
+  border-color: var(--sk-navy);
+  box-shadow: 0 0 0 3px rgba(22, 60, 96, 0.12);
+}
+
+.sk-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 22px 16px;
+  border: 1.5px dashed #9CA3AF;
+  border-radius: var(--sk-radius-md);
+  background: #FAFAFA;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  margin-bottom: 18px;
+}
+
+.sk-dropzone:hover {
+  border-color: var(--sk-navy);
+  background: var(--sk-navy-soft);
+}
+
+.sk-dropzone-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--sk-text);
+}
+
+.sk-dropzone-hint {
+  font-size: 0.8rem;
+  color: var(--sk-text-subtle);
+}
+
+.sk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.sk-btn-full {
+  width: 100%;
+  padding: 13px 20px;
+}
+
+.sk-btn-navy {
+  background: var(--sk-navy);
+  color: #FFFFFF;
+}
+
+.sk-btn-navy:hover {
+  background: var(--sk-navy-hover);
+}
+
+.sk-btn-crimson {
+  background: var(--sk-primary);
+  color: #FFFFFF;
+}
+
+.sk-btn-crimson:hover {
+  background: var(--sk-primary-hover);
+}
+
+.sk-btn-ghost {
+  background: #F3F4F6;
+  color: #1F2937;
+}
+
+.sk-btn-ghost:hover {
+  background: #E5E7EB;
+}
+
+.sk-btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+.sk-tips-box {
+  margin-top: 20px;
+  background: var(--sk-surface-muted);
+  border-radius: var(--sk-radius-lg);
+  padding: 20px 24px;
+}
+
+.sk-tips-box h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-tips-box ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #374151;
+  font-size: 0.9rem;
+  display: grid;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Statistik Bencana (Screen 4)
+   ========================================================================== */
+.sk-charts-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.sk-chart-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--sk-text);
+}
+
+.sk-chart-box {
+  position: relative;
+  height: 270px;
+}
+
+.sk-stats-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sk-kpi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   Berita Utama & Filter Chips (Screen 5)
+   ========================================================================== */
+.sk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sk-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sk-border);
+  background: var(--sk-surface);
+  color: #374151;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.sk-chip.active, .sk-chip:hover {
+  background: var(--sk-navy);
+  border-color: var(--sk-navy);
+  color: #FFFFFF;
+}
+
+.sk-news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sk-news-card {
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--sk-shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sk-news-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sk-news-card h3 a {
+  text-decoration: none;
+}
+
+.sk-news-card h3 a:hover {
+  color: var(--sk-primary);
+}
+
+.sk-bmkg-card {
+  border-left: 4px solid var(--sk-primary);
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   Admin KPI Grid
+   ========================================================================== */
+.sk-admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sk-admin-kpi {
+  background: var(--sk-surface);
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--sk-shadow-card);
+  border-top: 4px solid var(--sk-navy);
+}
+
+.sk-admin-kpi.kpi-red { border-top-color: var(--sk-primary); }
+.sk-admin-kpi.kpi-amber { border-top-color: var(--sk-siaga); }
+.sk-admin-kpi.kpi-green { border-top-color: var(--sk-selesai); }
+
+.sk-admin-kpi-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sk-text-muted);
+}
+
+.sk-admin-kpi-val {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Modal (Tombol Panik)
+   ========================================================================== */
+.sk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.58);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: none;
+  place-items: center;
+  padding: 16px;
+}
+
+.sk-modal-backdrop.open {
+  display: grid;
+}
+
+.sk-modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--sk-surface);
+  border-radius: var(--sk-radius-xl);
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  border-top: 5px solid var(--sk-primary);
+}
+
+.sk-modal h3 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--sk-primary);
+}
+
+.sk-modal-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.sk-footer {
+  border-top: 1px solid var(--sk-border);
+  background: var(--sk-surface);
+  padding: 22px 24px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--sk-text-subtle);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .sk-hero { grid-template-columns: 1fr; }
+  .sk-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sk-home-bottom, .sk-charts-row, .sk-stats-bottom { grid-template-columns: 1fr; }
+  .sk-admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .sk-nav {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background: var(--sk-surface);
+    border-bottom: 1px solid var(--sk-border);
+    padding: 14px 24px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--sk-shadow-float);
+  }
+  .sk-nav.open { display: flex; }
+  .sk-menu-toggle { display: inline-flex; }
+  .sk-cta-grid, .sk-emergency-grid, .sk-field-row, .sk-news-grid, .sk-news-featured {
+    grid-template-columns: 1fr;
+  }
+  .sk-features { grid-template-columns: 1fr; }
+  .sk-kpi-banner { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 10px; }
+  .sk-kpi-val { font-size: 1.65rem; }
+}

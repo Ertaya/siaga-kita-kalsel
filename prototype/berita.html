@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berita Utama &amp; Info Gempa BMKG — SIAGA KITA</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="sk-header">
+    <div class="sk-header-inner">
+      <a class="sk-brand" href="index.html">
+        <span id="brandLogo"></span>
+        <span>SIAGA KITA</span>
+      </a>
+      <nav class="sk-nav" id="mainNav">
+        <a href="index.html">Peta Bencana</a>
+        <a href="lapor.html">Kirim Laporan</a>
+        <a href="berita.html" class="active">Berita Utama</a>
+        <a href="kontak.html">Kontak Darurat</a>
+        <a href="statistik.html">Statistik</a>
+      </nav>
+      <div class="sk-header-actions">
+        <a class="sk-btn-outline" href="admin.html">Login Admin</a>
+        <button class="sk-menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sk-container">
+    <div class="sk-page-header">
+      <div>
+        <h1 class="sk-page-title">Informasi &amp; Berita Terkini</h1>
+        <p class="sk-page-subtitle">Pantauan gempa BMKG wilayah Kalimantan dan kronologi berita bencana Kalimantan Selatan.</p>
+      </div>
+    </div>
+
+    <!-- BMKG Gempa Kalimantan Card -->
+    <section class="sk-card sk-bmkg-card">
+      <div class="sk-section-head">
+        <div>
+          <h2 style="margin:0;font-size:1.18rem;">Gempa Terkini (BMKG) – Wilayah Kalimantan</h2>
+          <small style="color:var(--sk-text-subtle)">Sumber data otomatis: data.bmkg.go.id/DataMKG/TEWS/gempaterkini.json</small>
+        </div>
+        <span class="sk-badge sk-badge-red">Live BMKG</span>
+      </div>
+      <div class="sk-table-wrap">
+        <table class="sk-table tabular">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Magnitudo</th>
+              <th>Wilayah</th>
+              <th>Kedalaman</th>
+            </tr>
+          </thead>
+          <tbody id="gempaBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Category Filter Chips -->
+    <div class="sk-chips" id="newsChips">
+      <button class="sk-chip active" data-k="Semua">Semua</button>
+      <button class="sk-chip" data-k="Banjir">Banjir</button>
+      <button class="sk-chip" data-k="Karhutla">Karhutla</button>
+      <button class="sk-chip" data-k="Tanah Longsor">Tanah Longsor</button>
+      <button class="sk-chip" data-k="Puting Beliung">Puting Beliung</button>
+    </div>
+
+    <!-- Berita Bencana Grid -->
+    <section class="sk-news-grid" id="newsGrid"></section>
+  </main>
+
+  <footer class="sk-footer">
+    SIAGA KITA · Agregasi Informasi Kebencanaan BMKG &amp; Kalimantan Selatan
+  </footer>
+
+  <script src="assets/mock-data.js"></script>
+  <script>
+    document.getElementById('brandLogo').innerHTML = SIAGA_LOGO_SVG;
+    document.getElementById('menuToggle').onclick = () => document.getElementById('mainNav').classList.toggle('open');
+
+    document.getElementById('gempaBody').innerHTML = SIAGA_DATA.gempaBmkg.map(g => `
+      <tr>
+        <td>${g.waktu}</td>
+        <td><span class="sk-badge sk-badge-siaga">M ${g.mag}</span></td>
+        <td><strong>${g.wilayah}</strong></td>
+        <td>${g.kedalaman}</td>
+      </tr>
+    `).join('');
+
+    function renderNews(cat = 'Semua') {
+      const list = SIAGA_DATA.berita.filter(b => cat === 'Semua' || b.kategori === cat);
+      document.getElementById('newsGrid').innerHTML = list.map(n => `
+        <article class="sk-news-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="sk-badge sk-badge-navy">${n.kategori}</span>
+              <span style="font-size:0.78rem;color:var(--sk-text-subtle)">${n.tanggal}</span>
+            </div>
+            <h3><a href="${n.url}">${n.judul}</a></h3>
+            <p style="margin:8px 0 0;font-size:0.89rem;color:var(--sk-text-muted)">${n.ringkasan}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #F1F3F6;">
+            <small style="font-weight:700;color:var(--sk-text-subtle)">${n.sumber}</small>
+            <a class="sk-link-more" href="${n.url}">Baca selengkapnya ↗</a>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderNews();
+
+    document.querySelectorAll('#newsChips .sk-chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#newsChips .sk-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderNews(btn.dataset.k);
+      };
+    });
+  </script>
+</body>
+</html>

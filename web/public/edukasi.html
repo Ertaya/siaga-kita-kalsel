@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edukasi &amp; Panduan Siaga Bencana — SIAGA KITA Kalimantan Selatan</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-topbar"></div>
+  <div id="sk-header"></div>
+
+  <section class="sk-subhero accent-amber">
+    <div class="sk-subhero-inner">
+      <div>
+        <div class="sk-breadcrumb"><a href="/">Beranda</a> › <span>Edukasi Siaga</span></div>
+        <h1>Panduan &amp; Edukasi Siaga Bencana Kalsel</h1>
+        <p>Langkah praktis Sebelum, Saat, dan Sesudah bencana khas Kalimantan Selatan (banjir sungai, karhutla &amp; asap gambut, longsor Meratus, rob pesisir, puting beliung) serta checklist Tas Siaga Darurat 72 Jam.</p>
+      </div>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="sk-btn sk-btn-white" href="#tas-siaga">🎒 Checklist Tas Siaga</a>
+        <button type="button" class="sk-btn sk-btn-crimson" onclick="window.print()">🖨️ Cetak Poster A4</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="sk-container" id="main-content">
+    <!-- Clean Editorial Graphic Design Banner (Swiss / Tokyo Bosai Inspired) -->
+    <section class="sk-card" style="padding:0;overflow:hidden;margin-bottom:26px;">
+      <div class="sk-bosai-stripe"></div>
+      <div class="sk-edu-banner-grid">
+        <div style="padding:22px 26px;">
+          <span class="sk-badge sk-badge-navy" style="margin-bottom:10px;">Buku Saku Siaga Keluarga · Kalsel</span>
+          <h2 style="margin:0 0 8px;font-size:1.35rem;font-weight:800;">Siapkan Rencana Keluarga Sebelum Darurat Terjadi</h2>
+          <p style="margin:0 0 14px;color:var(--sk-text-muted);font-size:0.9rem;">
+            Tentukan titik kumpul keluarga di dataran tinggi, simpan nomor BPBD kabupaten/kota di kontak cepat ponsel, dan kenali tanda awal banjir kiriman Sungai Martapura/Barito maupun retakan lereng Meratus.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+            <a class="sk-btn sk-btn-sm sk-btn-navy" href="/evakuasi">🏕️ Cek Posko Terdekat</a>
+            <a class="sk-btn sk-btn-sm sk-btn-outline" href="/kontak">📞 Simpan Nomor Darurat</a>
+          </div>
+        </div>
+        <div class="sk-edu-banner-media">
+          <img src="/img/edukasi-hero-graphic.png" width="1344" height="756" alt="Ilustrasi grafis kesiapsiagaan bencana Kalimantan Selatan">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Kalsel Hazard Guide Tabs -->
+    <section style="margin-bottom:34px;">
+      <div class="sk-section-head">
+        <div>
+          <h2>Panduan Tindakan per Jenis Bencana</h2>
+          <small style="color:var(--sk-text-subtle)">Pilih jenis ancaman untuk melihat langkah Sebelum, Saat, dan Sesudah bencana</small>
+        </div>
+      </div>
+
+      <div class="sk-chips no-print" id="eduTabs" role="tablist" aria-label="Pilih jenis bencana">
+        <button type="button" class="sk-chip active" role="tab" aria-selected="true" data-h="banjir">🌊 Banjir Sungai</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-h="karhutla">🔥 Karhutla &amp; Kabut Asap</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-h="longsor">⛰️ Tanah Longsor Meratus</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-h="rob">🌀 Banjir Rob Pesisir</button>
+        <button type="button" class="sk-chip" role="tab" aria-selected="false" data-h="angin">🌪️ Puting Beliung</button>
+      </div>
+
+      <div id="eduGuideBox" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <!-- Interactive 72-Hour Tas Siaga Darurat Checklist (Saved in localStorage) -->
+    <section id="tas-siaga" class="sk-card" style="padding:0;overflow:hidden;">
+      <div class="sk-bosai-stripe"></div>
+      <div style="padding:24px 26px;">
+        <div class="sk-section-head" style="margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:1.3rem;">🎒 Checklist Tas Siaga Darurat 72 Jam</h2>
+            <small style="color:var(--sk-text-subtle)">Centang perlengkapan yang sudah Anda siapkan di rumah — progres tersimpan otomatis di browser Anda</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="sk-badge sk-badge-green" id="tasProgressBadge" style="padding:6px 12px;font-size:0.82rem;">0 / 9 Siap</span>
+            <button type="button" class="sk-btn sk-btn-sm sk-btn-ghost no-print" id="btnResetTas">Reset</button>
+          </div>
+        </div>
+
+        <div class="sk-tma-bar-track" style="height:10px;margin-bottom:20px;">
+          <div class="sk-tma-bar-fill" id="tasProgressBar" style="width:0%;background:var(--sk-selesai);transition:width 0.25s ease;"></div>
+        </div>
+
+        <div class="sk-edukasi-split">
+          <div>
+            <img src="/img/tas-siaga-diagram.svg" width="640" height="360" loading="lazy" alt="Diagram infografis isi Tas Siaga Darurat 72 Jam SIAGA KITA" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--sk-border);">
+            <div class="sk-tips-box" style="margin-top:16px;">
+              <h3>Catatan Penting Keluarga Kalsel</h3>
+              <ul>
+                <li>Simpan tas di dekat pintu keluar atau lantai atas rumah panggung agar mudah diraih dalam 30 detik.</li>
+                <li>Periksa baterai senter, tanggal kedaluwarsa obat, dan isi powerbank setiap 3 bulan sekali.</li>
+                <li>Gunakan kantong plastik zip-lock ganda untuk melindungi KTP, KK, sertifikat, dan uang tunai dari air banjir.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="sk-check-list" id="tasChecklist"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sk-footer"></div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/edukasi");
+
+    const GUIDES = {
+      banjir: {
+        title: "Banjir Sungai & Banjir Kiriman (DAS Martapura, Barito, Nagara)",
+        tldr: "Pantau Tinggi Muka Air (TMA) hulu 6–12 jam sebelumnya. Matikan MCB listrik saat air mendekati stopkontak dan hindari berjalan/berkendara menembus arus deras.",
+        sebelum: [
+          "Pantau status TMA Sungai Martapura, Barito, dan Nagara secara rutin di SIAGA KITA.",
+          "Amankan dokumen penting, obat-obatan, dan peralatan elektronik di bagian atas rumah panggung.",
+          "Kenali rute aman bebas genangan serta lokasi Posko BPBD / shelter terdekat dari rumah Anda.",
+          "Pastikan saluran drainase sekitar rumah bersih dari sampah plastik dan ranting.",
+        ],
+        saat: [
+          "Matikan aliran listrik (MCB) dan cabut regulator gas jika air mulai masuk lantai rumah.",
+          "Prioritaskan evakuasi lansia, balita, ibu hamil, dan warga sakit sebelum air mencapai lutut (>50 cm).",
+          "Jangan memaksakan sepeda motor atau mobil menerobos jalan tergenang dengan arus deras.",
+          "Laporkan ketinggian air & kebutuhan perahu karet melalui menu Kirim Laporan atau hubungi 112/115.",
+        ],
+        sesudah: [
+          "Periksa instalasi listrik dan struktur bangunan sebelum menyalakan aliran listrik kembali.",
+          "Waspadai hewan berbisa (ular/lipan) yang mungkin terbawa arus ke dalam rumah.",
+          "Gunakan air bersih kemasan untuk minum & bersihkan lumpur dengan sepatu bot serta sarung tangan.",
+          "Periksakan keluarga ke Puskesmas/PSC jika muncul gejala demam, diare, atau gatal kulit.",
+        ],
+      },
+      karhutla: {
+        title: "Kebakaran Hutan/Lahan Gambut & Kabut Asap (Banjarbaru, Banjar, Tanah Laut, Batola)",
+        tldr: "Gunakan masker N95/KN95 saat kualitas udara memburuk, kurangi aktivitas luar ruangan bagi anak & lansia, dan segera laporkan titik api baru dengan koordinat peta.",
+        sebelum: [
+          "Jangan membuka lahan dengan cara membakar, terutama di area gambut kering saat kemarau.",
+          "Sediakan masker respirator (N95/KN95) dan air minum cadangan di rumah.",
+          "Bersihkan semak belukar kering di radius minimal 10 meter dari dinding rumah kayu.",
+          "Pantau lokasi titik panas dan arah angin di menu Live Monitor SIAGA KITA.",
+        ],
+        saat: [
+          "Tutup rapat pintu, jendela, dan ventilasi dengan kain basah bila kabut asap masuk rumah.",
+          "Nyalakan lampu utama kendaraan saat jarak pandang di jalan utama (Jl. A. Yani / Bandara) menurun.",
+          "Laporkan asap pekat atau titik api baru ke Satgas Karhutla / Damkar (113) disertai foto lokasi.",
+          "Segera menuju posko kesehatan jika mengalami sesak napas, batuk parah, atau iritasi mata.",
+        ],
+        sesudah: [
+          "Lakukan pembasahan ulang di sekitar lahan gambut karena api bawah tanah dapat menyala kembali.",
+          "Bersihkan abu sisa kebakaran di atap, teras, dan penampungan air hujan.",
+          "Perbanyak minum air putih dan konsumsi makanan bergizi untuk memulihkan saluran pernapasan.",
+        ],
+      },
+      longsor: {
+        title: "Tanah Longsor (Lereng Pegunungan Meratus: HST, HSS, Balangan, Tanah Bumbu, Kotabaru)",
+        tldr: "Kenali tanda awal longsor: retakan tanah baru, air sumur mendadak keruh, atau pohon/tiang mulai miring setelah hujan lebat >2 jam. Segera menjauh dari kaki lereng.",
+        sebelum: [
+          "Periksa kondisi tebing sekitar rumah secara berkala saat musim hujan lebat.",
+          "Buat saluran pembuangan air agar air hujan tidak meresap dan menjenuhkan lereng.",
+          "Jangan membangun rumah tepat di bawah tebing curam atau di bibir jurang labil.",
+        ],
+        saat: [
+          "Segera keluar rumah dan bergerak menyamping menjauhi jalur luncuran longsor bila terdengar suara gemuruh.",
+          "Jangan berhenti atau berteduh di bawah tebing jalan poros saat hujan deras.",
+          "Waspadai longsor susulan — jangan kembali ke lokasi sebelum dinyatakan aman oleh BPBD.",
+        ],
+        sesudah: [
+          "Bantu memeriksa keberadaan anggota keluarga & tetangga di titik kumpul aman.",
+          "Laporkan jalan poros yang tertimbun material agar alat berat PUPR & TRC segera dikerahkan.",
+          "Jauhi kabel listrik yang putus atau tiang miring di sekitar area longsor.",
+        ],
+      },
+      rob: {
+        title: "Banjir Rob & Gelombang Pasang Pesisir (Takisung, Pagatan, Kotabaru, Muara Barito)",
+        tldr: "Pantau jadwal pasang maksimum laut pada sore–malam hari, lindungi perahu nelayan, dan amankan peralatan elektronik serta kendaraan dari korosi air asin.",
+        sebelum: [
+          "Perhatikan peringatan gelombang tinggi BMKG dan fase bulan purnama/pasang maksimum.",
+          "Tambatkan perahu dengan tali cadangan di area tambatan yang terlindung dari ombak.",
+          "Tinggikan posisi barang penting dan siapkan tanggul karung pasir di pintu masuk.",
+        ],
+        saat: [
+          "Tunda melaut bagi kapal kecil/nelayan saat tinggi gelombang ≥ 2,5 meter.",
+          "Hindari menyentuh kabel atau sambungan listrik di area genangan air payau/asin.",
+          "Evakuasi warga pesisir ke balai desa atau posko dataran lebih tinggi bila pasang terus naik.",
+        ],
+        sesudah: [
+          "Bilas kendaraan dan peralatan logam dengan air tawar segera untuk mencegah karat.",
+          "Periksa tanggul pesisir atau jalan desa yang tergerus abrasi dan laporkan ke BPBD.",
+        ],
+      },
+      angin: {
+        title: "Angin Puting Beliung & Cuaca Ekstrem",
+        tldr: "Kenali awan cumulonimbus gelap menjulang disertai udara gerah mendadak. Segera masuk bangunan permanen yang kokoh dan jauhi pohon tua, baliho, serta tiang listrik.",
+        sebelum: [
+          "Pangkas dahan pohon tua yang condong ke arah atap rumah atau kabel listrik.",
+          "Periksa kekuatan paku/baut atap seng agar tidak mudah terangkat angin kencang.",
+          "Simpan barang-barang ringan di halaman yang berpotensi beterbangan saat badai.",
+        ],
+        saat: [
+          "Masuk ke ruangan dalam rumah yang jauh dari jendela kaca; lindungi kepala.",
+          "Jika sedang berkendara, menepi di tempat terbuka aman — JANGAN berteduh di bawah pohon besar atau papan reklame.",
+          "Matikan perangkat elektronik dan cabut colokan listrik bila disertai petir intens.",
+        ],
+        sesudah: [
+          "Waspadai kabel listrik putus di jalan yang tergenang air dan laporkan ke PLN / 112.",
+          "Bergotong royong membersihkan ranting tumbang setelah angin benar-benar reda.",
+        ],
+      },
+    };
+
+    function renderGuide(key) {
+      const g = GUIDES[key] || GUIDES.banjir;
+      document.getElementById("eduGuideBox").innerHTML = `
+        <div class="sk-alert sk-alert-info" style="margin-bottom:18px;">
+          <span>📌</span>
+          <div><strong>Ringkasan Cepat (${SIAGA.esc(g.title)}):</strong> ${SIAGA.esc(g.tldr)}</div>
+        </div>
+        <div class="sk-phase-grid">
+          <article class="sk-phase-card ph-before">
+            <h3><span class="sk-badge sk-badge-navy">1</span> Sebelum Bencana</h3>
+            <ol>${g.sebelum.map((x) => `<li>${SIAGA.esc(x)}</li>`).join("")}</ol>
+          </article>
+          <article class="sk-phase-card ph-during">
+            <h3><span class="sk-badge sk-badge-awas">2</span> Saat Terjadi</h3>
+            <ol>${g.saat.map((x) => `<li>${SIAGA.esc(x)}</li>`).join("")}</ol>
+          </article>
+          <article class="sk-phase-card ph-after">
+            <h3><span class="sk-badge sk-badge-green">3</span> Sesudah Bencana</h3>
+            <ol>${g.sesudah.map((x) => `<li>${SIAGA.esc(x)}</li>`).join("")}</ol>
+          </article>
+        </div>`;
+    }
+
+    document.querySelectorAll("#eduTabs .sk-chip").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#eduTabs .sk-chip").forEach((x) => {
+          x.classList.remove("active");
+          x.setAttribute("aria-selected", "false");
+        });
+        b.classList.add("active");
+        b.setAttribute("aria-selected", "true");
+        renderGuide(b.dataset.h);
+      };
+    });
+    renderGuide("banjir");
+
+    // Interactive Tas Siaga 72 Jam Checklist persisted in localStorage
+    const TAS_ITEMS = [
+      { id: "air", title: "Air Minum & Makanan Siap Saji (3 Hari)", desc: "Minimal 3 liter air per orang/hari + biskuit energi/makanan kaleng." },
+      { id: "dokumen", title: "Dokumen Penting dalam Map Kedap Air", desc: "KTP, KK, akta, BPJS, ijazah, polis asuransi & salinan digital." },
+      { id: "p3k", title: "Kotak P3K & Obat Rutin Keluarga", desc: "Antiseptik, perban, obat demam/diare, serta obat rutin lansia/anak." },
+      { id: "senter", title: "Senter LED & Baterai Cadangan", desc: "Penting saat banjir atau badai memicu pemadaman listrik PLN." },
+      { id: "powerbank", title: "Powerbank Terisi Penuh & Kabel Charger", desc: "Agar tetap bisa menerima peringatan & menghubungi 112/BPBD." },
+      { id: "masker", title: "Masker Respirator (N95/KN95) & Jas Hujan", desc: "Perlindungan ganda terhadap kabut asap karhutla dan hujan lebat." },
+      { id: "peluit", title: "Peluit Darurat & Pisau Lipat Serbaguna", desc: "Untuk memberi sinyal lokasi kepada tim SAR tanpa menguras tenaga." },
+      { id: "pakaian", title: "Pakaian Ganti Kering, Selimut & Handuk", desc: "Termasuk popok/susu bayi jika ada balita dalam keluarga." },
+      { id: "tunai", title: "Uang Tunai Pecahan Kecil & Daftar Kontak", desc: "ATM/QRIS sering tidak berfungsi saat listrik dan sinyal terputus." },
+    ];
+
+    const STORAGE_KEY = "sk_tas_siaga_v1";
+    function loadChecked() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveChecked(set) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    }
+
+    function updateTasProgress(checked) {
+      const pct = Math.round((checked.size / TAS_ITEMS.length) * 100);
+      document.getElementById("tasProgressBadge").textContent = `${checked.size} / ${TAS_ITEMS.length} Siap (${pct}%)`;
+      document.getElementById("tasProgressBar").style.width = `${pct}%`;
+    }
+
+    function renderTas() {
+      const checked = loadChecked();
+      updateTasProgress(checked);
+
+      document.getElementById("tasChecklist").innerHTML = TAS_ITEMS.map((it) => {
+        const isCk = checked.has(it.id);
+        return `<label class="sk-check-item ${isCk ? "checked" : ""}">
+          <input type="checkbox" data-id="${it.id}" ${isCk ? "checked" : ""}>
+          <span>
+            <strong style="display:block;">${SIAGA.esc(it.title)}</strong>
+            <small style="color:var(--sk-text-subtle);">${SIAGA.esc(it.desc)}</small>
+          </span>
+        </label>`;
+      }).join("");
+
+      // Update class & progress in-place to preserve keyboard focus
+      document.querySelectorAll('#tasChecklist input[type="checkbox"]').forEach((cb) => {
+        cb.onchange = () => {
+          const cur = loadChecked();
+          if (cb.checked) cur.add(cb.dataset.id); else cur.delete(cb.dataset.id);
+          saveChecked(cur);
+          cb.closest(".sk-check-item")?.classList.toggle("checked", cb.checked);
+          updateTasProgress(cur);
+        };
+      });
+    }
+
+    document.getElementById("btnResetTas").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderTas();
+    };
+    renderTas();
+  </script>
+</body>
+</html>

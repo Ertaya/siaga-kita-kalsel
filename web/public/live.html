@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantau Live Command Center — SIAGA KITA Kalimantan Selatan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="sk-header"></div>
+
+  <main id="main-content">
+  <section class="sk-live-bar">
+    <div class="sk-live-bar-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="sk-live-pill"><span class="sk-live-dot"></span> LIVE MONITOR</span>
+        <strong style="font-size:0.93rem;">Command Center Kalimantan Selatan</strong>
+        <span style="opacity:.4">|</span>
+        <span data-sk-clock="full" class="tabular" style="font-size:0.84rem;color:#93C5FD;"></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="sk-live-ctrl" id="btnSound" aria-pressed="false">🔔 Bunyi: Mati</button>
+        <button type="button" class="sk-live-ctrl" id="btnMyDist">📍 Jarak GPS</button>
+        <button type="button" class="sk-live-ctrl" id="btnLiveLabels" aria-pressed="false">🏷️ Label Pin</button>
+        <button type="button" class="sk-live-ctrl" id="btnFullscreen">⛶ Layar Penuh</button>
+        <a class="sk-live-ctrl" href="/tv">📺 Posko TV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sk-live-kpis">
+    <div class="sk-live-kpi k-red"><div class="sk-live-kpi-lbl">Bencana Aktif</div><div class="sk-live-kpi-val" id="lkBencana">-</div><div class="sk-live-kpi-sub">Radius bahaya aktif</div></div>
+    <div class="sk-live-kpi k-orange"><div class="sk-live-kpi-lbl">Dalam Penanganan</div><div class="sk-live-kpi-val" id="lkProses">-</div><div class="sk-live-kpi-sub">Tim TRC di lapangan</div></div>
+    <div class="sk-live-kpi"><div class="sk-live-kpi-lbl">Laporan Terverifikasi</div><div class="sk-live-kpi-val" id="lkVerif">-</div><div class="sk-live-kpi-sub" id="lkMenunggu">- menunggu</div></div>
+    <div class="sk-live-kpi k-purple"><div class="sk-live-kpi-lbl">Gempa BMKG Kalsel</div><div class="sk-live-kpi-val" id="lkGempa">-</div><div class="sk-live-kpi-sub" id="lkGempaWil">Memuat BMKG…</div></div>
+    <div class="sk-live-kpi k-blue"><div class="sk-live-kpi-lbl">Cuaca Banjarmasin</div><div class="sk-live-kpi-val" id="lkCuaca">-</div><div class="sk-live-kpi-sub" id="lkCuacaSub">Open-Meteo Live</div></div>
+    <div class="sk-live-kpi k-green"><div class="sk-live-kpi-lbl">Posko Evakuasi</div><div class="sk-live-kpi-val" id="lkPosko">-</div><div class="sk-live-kpi-sub">Siaga &amp; menerima warga</div></div>
+  </section>
+
+  <section class="sk-live-workspace" id="liveWorkspace">
+    <div>
+      <div class="sk-chips" style="margin-bottom:10px;" id="layerToggles">
+        <button type="button" class="sk-chip active" data-layer="bencana" aria-pressed="true">🚨 Bencana &amp; Radius</button>
+        <button type="button" class="sk-chip active" data-layer="rute" aria-pressed="true">🛣️ Rute Aman Hijau</button>
+        <button type="button" class="sk-chip active" data-layer="laporan" aria-pressed="true">📢 Laporan Warga</button>
+        <button type="button" class="sk-chip" data-layer="evakuasi" aria-pressed="false">🏕️ Titik Evakuasi</button>
+        <button type="button" class="sk-chip" data-layer="radar" aria-pressed="false">🌧️ Radar Hujan Live</button>
+      </div>
+
+      <div class="sk-map-shell sk-map-compact" id="liveMapShell">
+        <div id="liveMap" class="sk-live-map-canvas"></div>
+        <div class="sk-map-legend">
+          <h4>Lapisan Peta</h4>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-red"></span><span>Bencana (Awas)</span></div>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-orange"></span><span>Siaga / Ditindaklanjuti</span></div>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-blue"></span><span>Laporan Terverifikasi</span></div>
+          <div class="sk-legend-item"><span class="sk-dot sk-dot-green"></span><span>Posko Evakuasi</span></div>
+          <div class="sk-legend-item"><span class="sk-line-green"></span><span>Rute Aman Evakuasi</span></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sk-feed-panel">
+      <div class="sk-feed-head">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.96rem;">Kejadian &amp; Status Terbaru</strong>
+          <small style="color:var(--sk-text-subtle)" id="feedSync">Auto 15d</small>
+        </div>
+        <div style="margin-bottom:8px;">
+          <label for="feedSearch" class="sr-only">Cari kejadian di feed</label>
+          <input class="sk-input" id="feedSearch" placeholder="🔍 Filter kabupaten / kejadian…" style="padding:7px 11px;font-size:0.82rem;">
+        </div>
+        <div class="sk-chips" style="margin:0" id="feedFilter">
+          <button type="button" class="sk-chip active" data-f="semua" style="padding:4px 10px;font-size:0.75rem;">Semua</button>
+          <button type="button" class="sk-chip" data-f="bencana" style="padding:4px 10px;font-size:0.75rem;">Bencana</button>
+          <button type="button" class="sk-chip" data-f="laporan" style="padding:4px 10px;font-size:0.75rem;">Laporan</button>
+          <button type="button" class="sk-chip" data-f="evakuasi" style="padding:4px 10px;font-size:0.75rem;">Evakuasi</button>
+        </div>
+        <small style="display:block;margin-top:6px;color:var(--sk-text-subtle);font-size:0.74rem;">
+          Klik 1× untuk fokus peta · Klik 2× untuk detail &amp; navigasi
+        </small>
+      </div>
+      <div class="sk-feed-list" id="feedList"></div>
+    </aside>
+  </section>
+  </main>
+
+  <div class="sk-modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <div class="sk-modal" style="border-top-color:var(--sk-navy)">
+      <h3 id="dmTitle" style="color:var(--sk-navy)">Detail Kejadian</h3>
+      <div id="dmBody" style="font-size:0.9rem;color:var(--sk-text-muted);line-height:1.55;margin-bottom:16px;"></div>
+      <div style="display:grid;gap:8px;">
+        <a id="dmNav" class="sk-btn sk-btn-navy sk-btn-full" href="#" target="_blank" rel="noopener noreferrer">🧭 Buka Rute Google Maps</a>
+        <button type="button" class="sk-btn sk-btn-ghost sk-btn-full" onclick="document.getElementById('detailModal').classList.remove('open')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sk-footer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    SIAGA.init("/live");
+    SIAGA.bindModal("detailModal");
+
+    const mapShell = document.getElementById("liveMapShell");
+    const map = L.map("liveMap", { preferCanvas: true }).setView([-3.08, 115.18], 8);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap", maxZoom: 18 }).addTo(map);
+
+    const layers = {
+      bencana: L.layerGroup().addTo(map),
+      rute: L.layerGroup().addTo(map),
+      laporan: L.layerGroup().addTo(map),
+      evakuasi: L.layerGroup(),
+      radar: L.layerGroup(),
+    };
+
+    let soundOn = false, forceLabels = false, myPos = null, myMarker = null, feedFilter = "semua", feedQuery = "", lastSelectedKey = null, combinedFeed = [], lastCount = null, lastLiveSig = "";
+
+    function syncCompact() {
+      const show = forceLabels || map.getZoom() >= 10;
+      mapShell.classList.toggle("sk-map-compact", !show);
+      const b = document.getElementById("btnLiveLabels");
+      b.classList.toggle("active", show);
+      b.setAttribute("aria-pressed", String(show));
+    }
+    map.on("zoomend", syncCompact);
+    syncCompact();
+
+    document.getElementById("btnLiveLabels").onclick = () => { forceLabels = !forceLabels; syncCompact(); };
+    document.getElementById("btnSound").onclick = function () {
+      soundOn = !soundOn;
+      this.classList.toggle("active", soundOn);
+      this.setAttribute("aria-pressed", String(soundOn));
+      this.textContent = soundOn ? "🔔 Bunyi: Aktif" : "🔔 Bunyi: Mati";
+      if (soundOn) SIAGA.beepAlert();
+    };
+    document.getElementById("btnFullscreen").onclick = () => {
+      const el = document.getElementById("liveWorkspace");
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    document.getElementById("btnMyDist").onclick = function () {
+      navigator.geolocation?.getCurrentPosition(
+        (p) => {
+          myPos = [p.coords.latitude, p.coords.longitude];
+          this.classList.add("active");
+          this.textContent = "📍 GPS Aktif";
+          if (myMarker) myMarker.setLatLng(myPos);
+          else myMarker = L.circleMarker(myPos, { radius: 8, color: "#163C60", fillColor: "#3B82F6", fillOpacity: 0.95 }).addTo(map).bindPopup("Lokasi Anda");
+          myMarker.openPopup();
+          renderFeed();
+        },
+        () => alert("Izin GPS ditolak.")
+      );
+    };
+
+    async function loadRainRadar() {
+      try {
+        const rv = await fetch("https://api.rainviewer.com/public/weather-maps.json").then((r) => r.json());
+        const latest = rv?.radar?.past?.slice(-1)[0];
+        if (latest?.path) {
+          layers.radar.clearLayers();
+          L.tileLayer(`${rv.host}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, { opacity: 0.55, zIndex: 20 }).addTo(layers.radar);
+        }
+      } catch {}
+    }
+
+    document.querySelectorAll("#layerToggles .sk-chip").forEach((btn) => {
+      btn.onclick = async () => {
+        const key = btn.dataset.layer;
+        const active = btn.classList.toggle("active");
+        btn.setAttribute("aria-pressed", String(active));
+        if (key === "radar" && active) await loadRainRadar();
+        if (active) layers[key].addTo(map);
+        else map.removeLayer(layers[key]);
+      };
+    });
+
+    document.querySelectorAll("#feedFilter .sk-chip").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#feedFilter .sk-chip").forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+        feedFilter = btn.dataset.f;
+        renderFeed();
+      };
+    });
+
+    function openDetail(item) {
+      document.getElementById("dmTitle").textContent = `${item.ikon} ${item.judul}`;
+      document.getElementById("dmBody").innerHTML = `
+        <p style="margin:0 0 8px;"><strong>Kategori:</strong> ${SIAGA.esc(item.sub)} · <strong>Wilayah:</strong> ${SIAGA.esc(item.kabupaten)}</p>
+        <p style="margin:0 0 8px;"><strong>Lokasi:</strong> ${SIAGA.esc(item.lokasi)}</p>
+        <p style="margin:0 0 8px;">${SIAGA.esc(item.deskripsi)}</p>
+        <p style="margin:0;color:var(--sk-text-subtle);font-size:0.82rem;">Koordinat: ${item.lat.toFixed(4)}, ${item.lng.toFixed(4)} · Waktu: ${SIAGA.esc(item.waktu)}</p>`;
+      document.getElementById("dmNav").href = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}`;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    document.getElementById("feedSearch").addEventListener("input", SIAGA.debounce((e) => {
+      feedQuery = e.target.value.trim().toLowerCase();
+      renderFeed();
+    }, 140));
+
+    function renderFeed() {
+      const list = combinedFeed.filter((i) => {
+        if (feedFilter !== "semua" && i.group !== feedFilter) return false;
+        if (!feedQuery) return true;
+        return `${i.judul} ${i.kabupaten} ${i.lokasi} ${i.sub} ${i.badge}`.toLowerCase().includes(feedQuery);
+      });
+      document.getElementById("feedList").innerHTML = list.map((it) => {
+        const dist = myPos ? ` · <strong>${SIAGA.haversineKm(myPos[0], myPos[1], it.lat, it.lng).toFixed(1)} km</strong>` : "";
+        return `<div class="sk-feed-item lv-${SIAGA.esc(it.levelClass)} ${lastSelectedKey === it.key ? "selected" : ""}" tabindex="0" role="button" data-key="${SIAGA.esc(it.key)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+            <strong style="font-size:0.85rem;">${SIAGA.esc(it.ikon)} ${SIAGA.esc(it.judul)}</strong>
+            <span class="sk-badge sk-badge-${SIAGA.esc(it.badgeClass)}">${SIAGA.esc(it.badge)}</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--sk-text-muted);">${SIAGA.esc(it.kabupaten)} · ${SIAGA.esc(it.lokasi)}${dist}</div>
+          <div style="font-size:0.72rem;color:var(--sk-text-subtle);margin-top:3px;">${SIAGA.esc(it.waktu)}</div>
+        </div>`;
+      }).join("") || '<p style="padding:14px;color:var(--sk-text-subtle)">Belum ada item untuk filter ini.</p>';
+
+      document.querySelectorAll(".sk-feed-item").forEach((el) => {
+        const activate = () => {
+          const item = combinedFeed.find((x) => x.key === el.dataset.key);
+          if (!item) return;
+          if (lastSelectedKey === item.key) openDetail(item);
+          else {
+            lastSelectedKey = item.key;
+            map.flyTo([item.lat, item.lng], 12, { duration: 0.7 });
+            // Toggle selected class in-place to preserve keyboard focus for double-Enter
+            document.querySelectorAll(".sk-feed-item.selected").forEach((x) => x.classList.remove("selected"));
+            el.classList.add("selected");
+          }
+        };
+        el.onclick = activate;
+        el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } };
+      });
+    }
+
+    async function refreshLive() {
+      try {
+        const [data, bmkg, cuaca] = await Promise.all([
+          SIAGA.apiJson("/api/data"),
+          SIAGA.apiJson("/api/bmkg"),
+          SIAGA.apiJson("/api/cuaca"),
+        ]);
+
+        const curTotal = data.bencana.length + data.laporan.length;
+        if (lastCount !== null && curTotal > lastCount && soundOn) SIAGA.beepAlert();
+        lastCount = curTotal;
+
+        const liveSig = [
+          data.bencana.map((b) => `${b.id}:${b.tingkat}`).join(","),
+          data.laporan.map((l) => `${l.id}:${l.status}`).join(","),
+          data.evakuasi.map((e) => `${e.id}:${e.terisi}:${e.status}`).join(","),
+          bmkg.kalimantan?.[0]?.Magnitude,
+          cuaca.kota?.[0]?.suhu,
+        ].join("|");
+        if (liveSig === lastLiveSig) {
+          document.getElementById("feedSync").textContent = `Sinkron ${new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+          return;
+        }
+        lastLiveSig = liveSig;
+
+        SIAGA.animateNumber(document.getElementById("lkBencana"), data.kpi.bencanaAktif);
+        SIAGA.animateNumber(document.getElementById("lkProses"), data.kpi.penanganan);
+        SIAGA.animateNumber(document.getElementById("lkVerif"), data.kpi.terverifikasi);
+        document.getElementById("lkMenunggu").textContent = `${data.kpi.menunggu} menunggu verifikasi`;
+        SIAGA.animateNumber(document.getElementById("lkPosko"), data.kpi.poskoSiap);
+        const g = bmkg.kalimantan?.[0];
+        if (g) {
+          document.getElementById("lkGempa").textContent = `M ${g.Magnitude}`;
+          document.getElementById("lkGempaWil").textContent = g.Wilayah;
+          document.getElementById("lkGempaWil").title = g.Wilayah;
+        }
+        const bjm = cuaca.kota?.[0];
+        if (bjm) {
+          document.getElementById("lkCuaca").textContent = `${bjm.ikon} ${Math.round(bjm.suhu)}°C`;
+          document.getElementById("lkCuacaSub").textContent = `${bjm.kondisi} · ${bjm.hujanMm} mm`;
+        }
+
+        layers.bencana.clearLayers();
+        layers.rute.clearLayers();
+        layers.laporan.clearLayers();
+        layers.evakuasi.clearLayers();
+
+        const WARNA = { waspada: "#CA8A04", siaga: "#D97706", awas: "#C81E25" };
+        combinedFeed = [];
+
+        (data.ruteAman || []).forEach((r) => {
+          L.polyline(r.koordinat, { color: "#0C7A43", weight: 4.5, opacity: 0.9 })
+            .bindPopup(`<b>🛣️ ${SIAGA.esc(r.nama)}</b><br>${SIAGA.esc(r.keterangan)}`)
+            .addTo(layers.rute);
+        });
+
+        data.bencana.forEach((b) => {
+          const c = WARNA[b.tingkat] || "#C81E25";
+          L.circle([b.lat, b.lng], { radius: b.radius_km * 1000, color: c, weight: 1.5, fillOpacity: 0.15 }).addTo(layers.bencana);
+          const ic = L.divIcon({
+            className: "", iconSize: [28, 28], iconAnchor: [14, 14],
+            html: `<div class="sk-pin-wrap"><span class="sk-pin-circle" style="background:${SIAGA.esc(b.warna)}">${SIAGA.esc(b.ikon)}</span><span class="sk-pin-pill" style="background:${c}">${SIAGA.esc(b.nama_jenis)}</span></div>`,
+          });
+          L.marker([b.lat, b.lng], { icon: ic })
+            .bindTooltip(`${SIAGA.esc(b.nama_jenis)} · ${SIAGA.esc(b.kabupaten)}`, { direction: "top", offset: [0, -12] })
+            .bindPopup(`<b>${SIAGA.esc(b.judul)}</b><br>${SIAGA.esc(b.lokasi)} (${SIAGA.esc(b.kabupaten)})<br><small>${SIAGA.esc(b.deskripsi)}</small>`)
+            .addTo(layers.bencana);
+          combinedFeed.push({
+            key: `b-${b.id}`, group: "bencana", ikon: b.ikon, judul: b.judul, sub: b.nama_jenis,
+            kabupaten: b.kabupaten, lokasi: b.lokasi, deskripsi: b.deskripsi,
+            lat: b.lat, lng: b.lng, badge: b.tingkat, badgeClass: b.tingkat, levelClass: b.tingkat, waktu: b.created_at,
+          });
+        });
+
+        data.laporan.forEach((l) => {
+          const ic = L.divIcon({
+            className: "", iconSize: [26, 26], iconAnchor: [13, 13],
+            html: `<div class="sk-pin-circle" style="background:#163C60;font-size:11px;width:26px;height:26px">${SIAGA.esc(l.ikon)}</div>`,
+          });
+          L.marker([l.lat, l.lng], { icon: ic })
+            .bindTooltip(`Laporan ${SIAGA.esc(l.kode)} (${SIAGA.esc(l.status)})`, { direction: "top", offset: [0, -12] })
+            .bindPopup(`<b>Laporan ${SIAGA.esc(l.kode)} (${SIAGA.esc(l.status)})</b><br>${SIAGA.esc(l.nama_jenis)} · ${SIAGA.esc(l.lokasi)}<br><small>${SIAGA.esc(l.deskripsi)}</small>`)
+            .addTo(layers.laporan);
+          combinedFeed.push({
+            key: `l-${l.id}`, group: "laporan", ikon: l.ikon, judul: `${l.nama_jenis} (${l.kode})`, sub: "Laporan Masyarakat",
+            kabupaten: l.kabupaten, lokasi: l.lokasi, deskripsi: `${l.deskripsi}${l.catatan ? " · Catatan BPBD: " + l.catatan : ""}`,
+            lat: l.lat, lng: l.lng, badge: l.status, badgeClass: l.status, levelClass: "siaga", waktu: l.created_at,
+          });
+        });
+
+        data.evakuasi.forEach((e) => {
+          const ic = L.divIcon({
+            className: "", iconSize: [26, 26], iconAnchor: [13, 13],
+            html: `<div class="sk-pin-circle" style="background:#0C7A43;font-size:11px;width:26px;height:26px">🏕️</div>`,
+          });
+          L.marker([e.lat, e.lng], { icon: ic })
+            .bindTooltip(`${SIAGA.esc(e.nama)} (${SIAGA.esc(e.kabupaten)})`, { direction: "top", offset: [0, -12] })
+            .bindPopup(`<b>${SIAGA.esc(e.nama)}</b><br>${SIAGA.esc(e.kategori)} · ${SIAGA.esc(e.kabupaten)}<br>Kapasitas: ${e.terisi}/${e.kapasitas}`)
+            .addTo(layers.evakuasi);
+          combinedFeed.push({
+            key: `e-${e.id}`, group: "evakuasi", ikon: "🏕️", judul: e.nama, sub: e.kategori,
+            kabupaten: e.kabupaten, lokasi: e.alamat, deskripsi: `Kapasitas ${e.terisi}/${e.kapasitas} jiwa · Fasilitas: ${(e.fasilitas || []).join(", ")}`,
+            lat: e.lat, lng: e.lng, badge: e.status === "buka" ? "Posko Buka" : e.status, badgeClass: e.status, levelClass: "evakuasi", waktu: "Siaga 24 Jam",
+          });
+        });
+
+        document.getElementById("feedSync").textContent = `Sinkron ${new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+        renderFeed();
+      } catch (err) {
+        document.getElementById("feedSync").textContent = "Offline / Mencoba ulang…";
+      }
+    }
+
+    refreshLive();
+    SIAGA.createPoller(refreshLive, 15000);
+  </script>
+</body>
+</html>
